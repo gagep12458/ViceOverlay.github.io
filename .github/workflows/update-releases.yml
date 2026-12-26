@@ -1,0 +1,82 @@
+name: Update Discord releases
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-discord-releases
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch Discord release messages
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        shell: bash
+        run: |
+          # If the secret is missing, this authenticated request fails. Never print the token or headers in the Actions log.
+          set +x
+          status=$(curl --silent --show-error --output discord-messages.json --write-out '%{http_code}' \\
+            --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" \\
+            'https://discord.com/api/v10/channels/1586170976108945449/messages?limit=50')
+          if [ "$status" != "200" ]; then
+            echo "Discord API request failed with status code $status" >&2
+            exit 1
+          fi
+
+      - name: Build releases.json
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          with open('discord-messages.json', encoding='utf-8') as f:
+              messages = json.load(f)
+          releases = []
+          for m in messages:
+              content = m.get('content') or ''
+              attachments = [{
+                  'filename': a.get('filename', ''),
+                  'url': a.get('url', ''),
+                  'size': a.get('size', 0),
+                  'contentType': a.get('content_type')
+              } for a in (m.get('attachments') or [])]
+              if not attachments and not content.strip():
+                  continue
+              author = m.get('author') or {}
+              releases.append({
+                  'id': m.get('id'),
+                  'content': content,
+                  'timestamp': m.get('timestamp'),
+                  'author': author.get('global_name') or author.get('username', ''),
+                  'attachments': attachments,
+                  'embeds': [e['url'] for e in (m.get('embeds') or []) if e.get('url')]
+              })
+          releases.sort(key=lambda r: r.get('timestamp') or '', reverse=True)
+          with open('releases.json', 'w', encoding='utf-8') as f:
+              json.dump({'generatedAt': datetime.now(timezone.utc).isoformat(), 'releases': releases}, f, ensure_ascii=False, indent=2)
+              f.write('\n')
+          PY
+          rm -f discord-messages.json
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- releases.json; then
+            echo "No release changes to commit."
+          else
+            git add releases.json
+            git commit -m "Update Discord releases"
+            git push origin HEAD:main
+          fi
