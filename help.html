@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0510">
-  <meta name="description" content="ViceOverlay v1.1 beta help page — full PS5 installation guide, troubleshooting, ViceOverlayDiag.elf download, and Discord support.">
+  <meta name="description" content="ViceOverlay v1.1.1 beta help page — full PS5 installation guide, troubleshooting, ViceOverlayDiag.elf download, and Discord support.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ViceOverlay v1.1 beta — Help, Install Guide &amp; Diagnostics">
+  <meta property="og:title" content="ViceOverlay v1.1.1 beta — Help, Install Guide &amp; Diagnostics">
   <meta property="og:description" content="Step-by-step PS5 install instructions (pldmgr, nexHEN, elfldr :9021), common fixes, ViceOverlayDiag.elf read-only diagnostic payload, and Discord support.">
   <meta property="og:image" content="https://viceoverlay.netlify.app/og-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -204,7 +204,7 @@
       <a class="brand" href="index.html" aria-label="ViceOverlay home">
         <img class="brand-icon" src="icon.png" alt="ViceOverlay icon" width="36" height="36">
         <span>VICE <b>OVERLAY</b></span>
-        <span class="ver-pill">v1.1 beta</span>
+        <span class="ver-pill">v1.1.1 beta</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
@@ -245,7 +245,7 @@
             <h3>Payload Manager (<code>pldmgr</code>)</h3>
             <ol class="steps">
               <li>Download <code>viceoverlay.zip</code> from the <a href="index.html#download" style="color:var(--cyan);text-decoration:underline">Download page</a> and extract it.</li>
-              <li>Rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code> so it matches <code>meta.json</code>.</li>
+              <li>Rename <code>ViceOverlay_v1.1.1_beta.elf</code> to <code>ViceOverlay.elf</code> so it matches <code>meta.json</code>.</li>
               <li>Copy <code>ViceOverlay.elf</code> and <code>meta.json</code> to:<br><code>/data/pldmgr/payloads/local/viceoverlay/</code></li>
               <li>Load <code>ps5debug-NG.elf</code> first, then launch GTA VI <code>01.003.001</code> and enter gameplay.</li>
               <li>Run <strong>ViceOverlay</strong> from Payload Manager.</li>
@@ -256,7 +256,7 @@
             <span class="step-tag">Method 2</span>
             <h3><code>nexHEN</code> Payloads</h3>
             <ol class="steps">
-              <li>Extract <code>viceoverlay.zip</code> and rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code>.</li>
+              <li>Extract <code>viceoverlay.zip</code> and rename <code>ViceOverlay_v1.1.1_beta.elf</code> to <code>ViceOverlay.elf</code>.</li>
               <li>Copy the file to:<br><code>/data/nexHEN/payloads/ViceOverlay.elf</code></li>
               <li>Ensure <code>ps5debug-NG.elf</code> is loaded and running on TCP port <code>744</code>.</li>
               <li>Launch GTA VI <code>01.003.001</code> and load fully into gameplay.</li>
@@ -270,7 +270,7 @@
             <ol class="steps">
               <li>Load <code>ps5debug-NG.elf</code> on your PS5 first (TCP <code>744</code>).</li>
               <li>Launch GTA VI <code>01.003.001</code> and enter active gameplay (not the title screen).</li>
-              <li>From PC or mobile, send <code>ViceOverlay_v1.1_beta.elf</code> directly to <code>&lt;PS5_IP&gt;:9021</code> via your payload sender / elfldr tool.</li>
+              <li>From PC or mobile, send <code>ViceOverlay_v1.1.1_beta.elf</code> directly to <code>&lt;PS5_IP&gt;:9021</code> via your payload sender / elfldr tool.</li>
               <li>Check <code>/data/viceoverlay.log</code> if the overlay doesn't confirm immediately.</li>
             </ol>
           </article>
@@ -309,6 +309,10 @@
 
         <div class="faq">
           <div class="faq-item">
+            <h3>Log says: <code>abort: eboot mismatch (b0=0x00000000 op43=0x00 ...)</code></h3>
+            <p>Your <code>.text</code> section is reading as zeros (execute-only / XOM while <code>kstuff</code> is active). Update to <strong><code>ps5debug-NG v1.3.4</code></strong> (download button below) and the latest <code>ViceOverlay_v1.1.1_beta.elf</code>. Once GTA VI is loaded in gameplay, pause/disable <code>kstuff</code> before injecting ViceOverlay so <code>.text</code> can be read and hooked cleanly.</p>
+          </div>
+          <div class="faq-item">
             <h3>Log says: <code>ps5debug not reachable on 744 - load ps5debug first</code></h3>
             <p>ViceOverlay requires <code>ps5debug-NG.elf</code> running on TCP port <code>744</code>. Load <code>ps5debug-NG.elf</code> before launching ViceOverlay. If you rebooted your PS5, load <code>ps5debug-NG</code> again after HEN starts.</p>
           </div>
@@ -318,7 +322,7 @@
           </div>
           <div class="faq-item">
             <h3>Payload Manager doesn't show ViceOverlay</h3>
-            <p><code>meta.json</code> specifically expects the filename <code>ViceOverlay.elf</code>. Rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code> and keep both <code>ViceOverlay.elf</code> and <code>meta.json</code> inside <code>/data/pldmgr/payloads/local/viceoverlay/</code>.</p>
+            <p><code>meta.json</code> specifically expects the filename <code>ViceOverlay.elf</code>. Rename <code>ViceOverlay_v1.1.1_beta.elf</code> to <code>ViceOverlay.elf</code> and keep both <code>ViceOverlay.elf</code> and <code>meta.json</code> inside <code>/data/pldmgr/payloads/local/viceoverlay/</code>.</p>
           </div>
           <div class="faq-item">
             <h3>Focus, Consumables, Weapons, or Wanted mods aren't doing anything</h3>
@@ -330,7 +334,7 @@
           </div>
           <div class="faq-item">
             <h3>Mission fails for bringing cops / Wanted feels stuck</h3>
-            <p>Make sure you are on <strong>v1.1 beta</strong> or newer and keep <strong>Lock Profile</strong> turned <code>OFF</code> inside <em>Police &amp; Wanted</em> during story missions (for example, collecting rent from Mandy). Use <em>Clear Wanted Stars</em> or <em>Never Wanted</em> if you want heat suppressed.</p>
+            <p>Make sure you are on <strong>v1.1.1 beta</strong> or newer and keep <strong>Lock Profile</strong> turned <code>OFF</code> inside <em>Police &amp; Wanted</em> during story missions (for example, collecting rent from Mandy). Use <em>Clear Wanted Stars</em> or <em>Never Wanted</em> if you want heat suppressed.</p>
           </div>
         </div>
       </div>
@@ -356,7 +360,8 @@
           <div class="hash-box">SHA-256: 1bfaa45de5e0a41a746ab0ef59106563c3c0adeeb3ada66dec504413ed2830b5</div>
           <div class="actions" style="justify-content:flex-start;margin-top:0">
             <a class="btn btn-primary" href="./ViceOverlayDiag.elf" download="ViceOverlayDiag.elf">Download ViceOverlayDiag.elf ↓</a>
-            <a class="btn btn-cyan" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener">Open Support Discord ↗</a>
+            <a class="btn btn-cyan" href="./ps5debug-NG_v1.3.4.elf" download="ps5debug-NG_v1.3.4.elf">Download ps5debug-NG v1.3.4 ↓</a>
+            <a class="btn btn-secondary" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener">Open Support Discord ↗</a>
           </div>
         </div>
 
