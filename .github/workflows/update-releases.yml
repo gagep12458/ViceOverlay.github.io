@@ -2,57 +2,112 @@ name: Update Discord releases
 
 on:
   schedule:
-      - cron: "*/15 * * * *"
-        workflow_dispatch:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
-        permissions:
-          contents: write
+permissions:
+  contents: write
 
-          jobs:
-            update:
-                runs-on: ubuntu-latest
-                    steps:
-                      - name: Checkout
-                                uses: actions/checkout@v4
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-                              - name: Fetch Discord release messages
-                                env:
-                                  DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-                                          run: |
-                                              set +x
-                                                        status=$(curl --silent --show-error --output discord-messages.json --write-out '%{http_code}' \
-                                                          --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" \
-                                                          'https://discord.com/api/v10/channels/1586170976108945449/messages?limit=50')
-                                                        echo "STATUS: $status"
-                                                        if [ "$status" != "200" ]; then
-                                                          head -c 600 discord-messages.json
-                                                          exit 1
-                                                        fi
+      - name: Fetch Discord release messages
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          set +x
+          status=$(curl --silent --show-error --output discord-messages.json --write-out '%{http_code}' \
+            --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" \
+            'https://discord.com/api/v10/channels/1586170976108945449/messages?limit=50')
+          echo "STATUS: $status"
+          if [ "$status" != "200" ]; then
+            head -c 600 discord-messages.json
+            exit 1
+          fi
 
-                                                    - name: Build releases.json
-                                                      run: |
-                                                        jq --arg ch "1586170976108945449" '
-                                                          [ .[] | {m: ., a: ((.attachments // [])[]?)} ] as $p
-                                                          | [ ($p | map(select(.a.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not))) | sort_by(.m.timestamp) | last),
-                                                              ($p | map(select(.a.filename | test("ps5debug";"i"))) | sort_by(.m.timestamp) | last),
-                                                              ($p | map(select(.a.filename | test("^meta\\.json$";"i"))) | sort_by(.m.timestamp) | last) ]
-                                                          | map(select(. != null) | {
-                                                              id: .m.id,
-                                                              timestamp: .m.timestamp,
-                                                              author: (.m.author.global_name // .m.author.username // ""),
-                                                              filename: .a.filename, "url": .a.url,
-                                                              size: .a.size,
-                                                              channel: $ch
-                                                            })
-                                                          | { generatedAt: (now | todate), invite: "https://discord.gg/pDCDJYMs4y", releases: . }
-                                                        ' discord-messages.json > releases.json
-                                                        cat releases.json
+      - name: Build releases.json
+        run: |
+          jq --arg ch "1586170976108945449" '
+            [ .[] | {m: ., a: ((.attachments // [])[]?)} ] as $p
+            | [ ($p | map(select(.a.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not))) | sort_by(.m.timestamp) | last),
+                ($p | map(select(.a.filename | test("ps5debug";"i"))) | sort_by(.m.timestamp) | last),
+                ($p | map(select(.a.filename | test("^meta\\.json$";"i"))) | sort_by(.m.timestamp) | last) ]
+            | map(select(. != null) | {
+                id: .m.id,
+                timestamp: .m.timestamp,
+                author: (.m.author.global_name // .m.author.username // ""),
+                filename: .a.filename, "url": .a.url,
+                size: .a.size,
+                channel: $ch
+              })
+            | { generatedAt: (now | todate), invite: "https://discord.gg/pDCDJYMs4y", releases: ., bundle: null }
+          ' discord-messages.json > releases.json
+          cat releases.json
 
-                                                    - name: Commit
-                                                      run: |
-                                                        git config user.name "github-actions[bot]"
-                                                        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                                                        git add releases.json
-                                                        git diff --quiet --staged || git commit -m "Update releases.json"
-                                                        git push
-                                              
+      - name: Build ZIP bundle
+        run: |
+          set +e
+          tmpdir="$(mktemp -d)"
+          main_name=$(jq -r '.releases[] | select(.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not)) | .filename' releases.json | head -n1)
+          main_url=$(jq -r '.releases[] | select(.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not)) | .url' releases.json | head -n1)
+          main_size=$(jq -r '.releases[] | select(.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not)) | .size' releases.json | head -n1)
+          meta_url=$(jq -r '.releases[] | select(.filename | test("^meta\\.json$";"i")) | .url' releases.json | head -n1)
+          loader_name=$(jq -r '.releases[] | select(.filename | test("^ps5debug.*\\.elf$";"i")) | .filename' releases.json | head -n1)
+          loader_url=$(jq -r '.releases[] | select(.filename | test("^ps5debug.*\\.elf$";"i")) | .url' releases.json | head -n1)
+          zip_status="missing required release urls"
+          if [ -n "$main_name" ] && [ -n "$main_url" ] && [ -n "$meta_url" ]; then
+            if curl --fail --location --silent --show-error "$main_url" --output "$tmpdir/$main_name" && curl --fail --location --silent --show-error "$meta_url" --output "$tmpdir/meta.json"; then
+              actual_size=$(stat -c%s "$tmpdir/$main_name" 2>/dev/null)
+              echo "ATTACHMENT_ELF_SIZE_BYTES: $main_size"
+              echo "DOWNLOADED_ELF_SIZE_BYTES: $actual_size"
+              if [ "$actual_size" = "$main_size" ]; then
+                files=("$tmpdir/$main_name" "$tmpdir/meta.json")
+                if [ -n "$loader_name" ] && [ -n "$loader_url" ] && curl --fail --location --silent --show-error "$loader_url" --output "$tmpdir/$loader_name"; then
+                  files+=("$tmpdir/$loader_name")
+                fi
+                if zip -j "$tmpdir/viceoverlay.zip" "${files[@]}" && unzip -t "$tmpdir/viceoverlay.zip" >/dev/null; then
+                  if unzip -Z1 "$tmpdir/viceoverlay.zip" | grep -Fx "$main_name" >/dev/null && unzip -Z1 "$tmpdir/viceoverlay.zip" | grep -Fx "meta.json" >/dev/null; then
+                    unzip -l "$tmpdir/viceoverlay.zip"
+                    if mv "$tmpdir/viceoverlay.zip" viceoverlay.zip; then
+                      zip_status="produced"
+                    else
+                      zip_status="archive move failed; old archive retained"
+                    fi
+                  else
+                    zip_status="archive contents verification failed; old archive retained"
+                  fi
+                else
+                  zip_status="zip creation/test failed; old archive retained"
+                fi
+              else
+                zip_status="ELF size mismatch; old archive retained"
+              fi
+            else
+              zip_status="CDN download failed; old archive retained"
+            fi
+          fi
+          rm -rf "$tmpdir"
+          if [ -f viceoverlay.zip ]; then
+            zip_size=$(stat -c%s viceoverlay.zip 2>/dev/null)
+            jq --argjson size "$zip_size" '.bundle={filename:"viceoverlay.zip",url:"viceoverlay.zip",size:$size}' releases.json > releases.json.tmp && mv releases.json.tmp releases.json
+            echo "ZIP_SIZE_BYTES: $zip_size"
+            if [ "$zip_status" != "produced" ]; then zip_status="$zip_status; existing archive kept"; fi
+          else
+            jq '.bundle=null' releases.json > releases.json.tmp && mv releases.json.tmp releases.json
+            echo "ZIP_SIZE_BYTES: none"
+          fi
+          echo "ZIP_STATUS: $zip_status"
+          cat releases.json
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          if [ -f viceoverlay.zip ]; then git add viceoverlay.zip; fi
+          git diff --quiet --staged || git commit -m "Update releases.json"
+          git push
