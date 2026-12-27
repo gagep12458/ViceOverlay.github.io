@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0510">
-  <meta name="description" content="ViceOverlay v1.1 beta — native PS5 GTA VI 01.003.001 (PPSA38500) single-player mod menu overlay for FW 14.42 (AniketosHEN). Open in-game with L3 + Square.">
+  <meta name="description" content="ViceOverlay v1.1 beta — native PS5 GTA VI 01.003.001 (PPSA38500) single-player HUD mod menu overlay for FW 14.42 (AniketosHEN). Open in-game with L3 + Square. Explore every menu and mod interactively.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ViceOverlay v1.1 beta — PS5 GTA VI Mod Menu">
-  <meta property="og:description" content="Native PS5 in-game HUD mod menu for GTA VI 01.003.001 on FW 14.42 (AniketosHEN). Vehicles, upgrades, cosmetic car god mode, focus, consumables, money, wanted, ESP, world chaos &amp; live hot-reload.">
+  <meta property="og:description" content="Native PS5 HUD mod menu for GTA VI 01.003.001 on FW 14.42 (AniketosHEN). 10 categories, 59 weapons, 327 vehicles, 111 mod categories, cosmetic car god mode, infinite focus, money, wanted, ESP, world chaos &amp; live hot-reload.">
   <meta property="og:image" content="https://viceoverlay.netlify.app/og-banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ViceOverlay v1.1 beta — PS5 GTA VI Mod Menu">
-  <meta name="twitter:description" content="Native PS5 in-game HUD mod menu for GTA VI 01.003.001 on FW 14.42 (AniketosHEN). Open with L3 + Square.">
+  <meta name="twitter:description" content="Native PS5 HUD mod menu for GTA VI 01.003.001 on FW 14.42 (AniketosHEN). Open with L3 + Square.">
   <meta name="twitter:image" content="https://viceoverlay.netlify.app/og-banner.jpg">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -21,19 +21,24 @@
     :root{
       color-scheme:dark;
       --bg:#0a0510;
-      --panel:#110b19;
+      --panel:#0d051a;
       --panel2:#160d20;
+      --hdr:#4a0e5c;
+      --ftr:#380b4e;
+      --sel:#d91a9c;
       --pink:#ff2d95;
-      --cyan:#22e0ff;
+      --sec:#ff7ae6;
+      --cyan:#38e8ff;
+      --cyan2:#15d6f5;
       --gold:#ffbe6b;
       --mint:#8dffcf;
       --white:#f9f4ff;
       --muted:#a99bae;
       --line:rgba(255,255,255,.1);
-      --max:1160px;
+      --max:1180px;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
     body{
       margin:0;
       background:var(--bg);
@@ -47,7 +52,7 @@
       position:fixed;
       inset:0;
       pointer-events:none;
-      opacity:.14;
+      opacity:.13;
       z-index:-1;
       background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
       background-size:56px 56px;
@@ -56,389 +61,422 @@
     a{color:inherit;text-decoration:none}
     code{
       font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      font-size:.9em;
+      font-size:.88em;
       padding:2px 6px;
       border-radius:6px;
-      background:rgba(34,224,255,.08);
-      border:1px solid rgba(34,224,255,.2);
+      background:rgba(56,232,255,.08);
+      border:1px solid rgba(56,232,255,.22);
       color:#b8f6ff;
     }
-    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    button{font:inherit;color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
 
     /* Nav */
     .nav{
-      position:sticky;
-      top:0;
-      z-index:20;
-      background:rgba(10,5,16,.82);
+      position:sticky;top:0;z-index:30;
+      background:rgba(10,5,16,.86);
       backdrop-filter:blur(18px);
       border-bottom:1px solid rgba(255,255,255,.08);
     }
-    .nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:900;letter-spacing:.14em;color:#fff}
-    .brand-icon{
-      width:36px;
-      height:36px;
-      border-radius:10px;
-      object-fit:cover;
-      border:1px solid rgba(255,45,149,.45);
-      box-shadow:0 0 18px rgba(255,45,149,.28);
-    }
+    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:900;letter-spacing:.13em;color:#fff;white-space:nowrap}
+    .brand-icon{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,45,149,.45);box-shadow:0 0 18px rgba(255,45,149,.28)}
     .brand b{color:var(--pink)}
-    .ver-pill{
-      font-size:10px;
-      font-weight:800;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      padding:3px 8px;
-      border-radius:999px;
-      background:rgba(34,224,255,.1);
-      border:1px solid rgba(34,224,255,.32);
-      color:var(--cyan);
-    }
-    .nav-links{display:flex;align-items:center;gap:26px;color:#c7b9ca;font-size:13px;font-weight:650}
-    .nav-links a{transition:color .2s}
+    .ver-pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(56,232,255,.1);border:1px solid rgba(56,232,255,.32);color:var(--cyan)}
+    .nav-links{display:flex;align-items:center;gap:22px;color:#c7b9ca;font-size:13px;font-weight:650}
+    .nav-links a{transition:color .2s;white-space:nowrap}
     .nav-links a:hover{color:var(--cyan)}
-    .nav-links .nav-cta{
-      padding:9px 16px;
-      border:1px solid rgba(255,45,149,.58);
-      border-radius:8px;
-      color:#fff;
-      background:rgba(255,45,149,.1);
-      box-shadow:0 0 18px rgba(255,45,149,.16);
-    }
+    .nav-links .nav-cta{padding:8px 15px;border:1px solid rgba(255,45,149,.58);border-radius:8px;color:#fff;background:rgba(255,45,149,.12);box-shadow:0 0 18px rgba(255,45,149,.16)}
 
     /* Hero */
     .hero{
-      min-height:700px;
-      display:grid;
-      place-items:center;
-      position:relative;
-      text-align:center;
-      padding:88px 0 96px;
-      isolation:isolate;
-      overflow:hidden;
+      position:relative;text-align:center;
+      padding:70px 0 64px;
+      isolation:isolate;overflow:hidden;
     }
     .hero-bg{
-      position:absolute;
-      inset:0;
-      z-index:-3;
+      position:absolute;inset:0;z-index:-3;
       background:url('og-banner.jpg') center 35%/cover no-repeat;
-      opacity:.18;
-      filter:blur(4px) saturate(1.15);
-      transform:scale(1.04);
+      opacity:.18;filter:blur(4px) saturate(1.15);transform:scale(1.04);
     }
     .hero:before{
-      content:"";
-      position:absolute;
-      inset:0;
-      z-index:-2;
+      content:"";position:absolute;inset:0;z-index:-2;
       background:
-        radial-gradient(ellipse at 50% 34%,rgba(255,45,149,.28),transparent 42%),
-        radial-gradient(ellipse at 52% 48%,rgba(34,224,255,.16),transparent 54%),
-        linear-gradient(180deg,rgba(10,5,16,.55) 0%,rgba(10,5,16,.84) 68%,var(--bg) 100%);
+        radial-gradient(ellipse at 50% 34%,rgba(255,45,149,.28),transparent 45%),
+        radial-gradient(ellipse at 52% 48%,rgba(56,232,255,.14),transparent 56%),
+        linear-gradient(180deg,rgba(10,5,16,.52) 0%,rgba(10,5,16,.84) 70%,var(--bg) 100%);
     }
-    .hero:after{
-      content:"";
-      position:absolute;
-      z-index:-1;
-      width:680px;
-      height:210px;
-      bottom:44px;
-      left:50%;
-      transform:translateX(-50%);
-      border-radius:50%;
-      border-top:1px solid rgba(34,224,255,.24);
-      box-shadow:0 -16px 50px rgba(255,45,149,.1);
-      opacity:.8;
-    }
-    .hero-content{max-width:940px}
+    .hero-content{max-width:920px}
     .hero-emblem{
-      width:124px;
-      height:124px;
-      margin:0 auto 22px;
-      border-radius:26px;
-      padding:3px;
+      width:112px;height:112px;margin:0 auto 20px;border-radius:24px;padding:3px;
       background:linear-gradient(135deg,var(--cyan),var(--pink));
-      box-shadow:0 14px 44px rgba(255,45,149,.34),0 0 36px rgba(34,224,255,.22);
+      box-shadow:0 14px 42px rgba(255,45,149,.34),0 0 34px rgba(56,232,255,.22);
     }
-    .hero-emblem img{
-      width:100%;
-      height:100%;
-      display:block;
-      border-radius:23px;
-      object-fit:cover;
-      background:#0a0510;
-    }
+    .hero-emblem img{width:100%;height:100%;display:block;border-radius:21px;object-fit:cover;background:#0a0510}
     .eyebrow{
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      border:1px solid rgba(255,255,255,.14);
-      background:rgba(14,8,21,.72);
-      border-radius:999px;
-      padding:7px 14px;
-      color:#e6d9ea;
-      font-size:11px;
-      letter-spacing:.1em;
-      text-transform:uppercase;
+      display:inline-flex;align-items:center;gap:9px;
+      border:1px solid rgba(255,255,255,.14);background:rgba(14,8,21,.76);
+      border-radius:999px;padding:6px 14px;color:#e6d9ea;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
     }
     .dot{height:7px;width:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}
     h1{
-      margin:20px 0 12px;
-      font-size:clamp(52px,10.5vw,118px);
-      line-height:.9;
-      letter-spacing:-.07em;
-      font-weight:950;
-      text-transform:uppercase;
+      margin:18px 0 10px;font-size:clamp(48px,9.4vw,108px);line-height:.9;letter-spacing:-.07em;font-weight:950;text-transform:uppercase;
       text-shadow:0 0 42px rgba(255,45,149,.16);
     }
     h1 .vice{background:linear-gradient(115deg,#fff 0%,#ff82c2 28%,var(--pink) 68%,#fe61b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
     h1 .overlay{background:linear-gradient(105deg,#e4fbff 0%,var(--cyan) 48%,#70a8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .tagline{font-size:clamp(17px,2vw,21px);font-weight:560;margin:20px 0 8px;color:#f5edf7}
-    .subtag{max-width:650px;margin:0 auto;color:var(--muted);font-size:15px}
-    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:9px;
-      min-width:152px;
-      padding:12px 22px;
-      border-radius:9px;
-      font-size:14px;
-      font-weight:750;
-      transition:transform .2s,box-shadow .2s,border-color .2s;
-    }
+    .tagline{font-size:clamp(16px,2vw,20px);font-weight:600;margin:16px 0 6px;color:#f5edf7}
+    .subtag{max-width:670px;margin:0 auto;color:var(--muted);font-size:14.5px}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:152px;padding:11px 20px;border-radius:9px;font-size:14px;font-weight:750;transition:transform .2s,box-shadow .2s,border-color .2s}
     .btn:hover{transform:translateY(-2px)}
     .btn-primary{background:linear-gradient(105deg,#ff2d95,#d925bc);color:#fff;box-shadow:0 8px 28px rgba(255,45,149,.32)}
-    .btn-secondary{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#eee}
-    .btn-secondary:hover{border-color:var(--cyan);box-shadow:0 0 22px rgba(34,224,255,.16)}
-    .hero-note{
-      margin-top:24px;
-      color:#9f92a6;
-      font-size:11px;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
+    .btn-secondary{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.045);color:#eee}
+    .btn-secondary:hover{border-color:var(--cyan);box-shadow:0 0 22px rgba(56,232,255,.16)}
+    .hero-note{margin-top:20px;color:#9f92a6;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
     .hero-note strong{color:var(--cyan)}
 
-    /* Sections */
-    section{padding:78px 0}
-    .section-head{margin-bottom:30px}
-    .kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .section-title{font-size:clamp(28px,4.6vw,44px);letter-spacing:-.045em;line-height:1.12;margin:9px 0 9px}
-    .section-copy{color:var(--muted);max-width:660px;margin:0;font-size:14px}
-
-    /* Features */
-    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .card{
-      position:relative;
+    /* Real counts strip */
+    .stats-strip{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+      margin:28px auto 0;max-width:860px;
+    }
+    .stat-pill{
       border:1px solid rgba(255,255,255,.09);
-      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.014));
-      border-radius:13px;
-      padding:19px;
-      overflow:hidden;
-      transition:transform .24s,border-color .24s,box-shadow .24s;
+      background:rgba(13,5,26,.72);
+      border-radius:11px;padding:10px 12px;text-align:center;
     }
-    .card:hover{
-      transform:translateY(-4px);
-      border-color:rgba(34,224,255,.38);
-      box-shadow:0 12px 35px rgba(0,0,0,.25),0 0 24px rgba(34,224,255,.07);
-    }
-    .feature-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-    .icon{
-      width:36px;
-      height:36px;
+    .stat-pill strong{display:block;font-size:18px;font-weight:900;color:var(--cyan);line-height:1.15}
+    .stat-pill span{font-size:10.5px;color:#b8abc0;text-transform:uppercase;letter-spacing:.07em}
+
+    /* Sections */
+    section{padding:72px 0}
+    .section-head{margin-bottom:26px}
+    .kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .section-title{font-size:clamp(26px,4.4vw,42px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 8px}
+    .section-copy{color:var(--muted);max-width:700px;margin:0;font-size:14px}
+
+    /* Interactive In-Game Menu Explorer */
+    .explorer-shell{
       display:grid;
-      place-items:center;
-      border-radius:9px;
-      border:1px solid rgba(255,45,149,.26);
-      background:rgba(255,45,149,.09);
-      color:#ff8cc6;
-      font-size:16px;
+      grid-template-columns:minmax(320px,430px) 1fr;
+      gap:22px;
+      align-items:start;
     }
-    .badge{
-      border:1px solid rgba(34,224,255,.28);
-      color:var(--cyan);
-      border-radius:999px;
-      padding:2px 8px;
-      font-size:9px;
-      font-weight:800;
-      letter-spacing:.09em;
-      text-transform:uppercase;
+    .vo-hud{
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(217,26,156,.5);
+      box-shadow:0 22px 60px rgba(0,0,0,.62),0 0 38px rgba(217,26,156,.16);
+      background:var(--panel);
+      outline:none;
     }
-    .badge.new{
-      border-color:rgba(255,45,149,.45);
-      background:rgba(255,45,149,.12);
-      color:#ff8cc6;
+    .vo-hud:focus-visible{box-shadow:0 22px 60px rgba(0,0,0,.62),0 0 0 2px var(--cyan),0 0 36px rgba(56,232,255,.28)}
+    .vo-banner{
+      position:relative;
+      height:148px;
+      background:#140724 url('og-banner.jpg') center 38%/cover no-repeat;
+      border-bottom:2px solid rgba(217,26,156,.65);
     }
-    .card h3{font-size:14px;margin:0 0 6px;letter-spacing:-.01em}
-    .card p{font-size:12px;color:#b2a7b8;margin:0;line-height:1.56}
+    .vo-banner:after{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(13,5,26,.08) 45%,rgba(13,5,26,.65) 100%);
+    }
+    .vo-subhdr{
+      height:44px;
+      padding:0 14px;
+      background:var(--hdr);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .vo-subhdr-left{display:flex;align-items:center;gap:8px;min-width:0}
+    .vo-back-btn{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      color:#fff;
+      font-size:11px;font-weight:700;
+      padding:3px 8px;border-radius:6px;cursor:pointer;
+      transition:background .15s,border-color .15s;
+    }
+    .vo-back-btn:hover{background:rgba(56,232,255,.18);border-color:var(--cyan)}
+    .vo-title{
+      font-size:15px;font-weight:850;letter-spacing:.03em;color:#fff;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .vo-counter{font-size:12px;font-weight:800;color:var(--cyan);white-space:nowrap;font-variant-numeric:tabular-nums}
+    .vo-list{
+      background:var(--panel);
+      max-height:468px;
+      overflow-y:auto;
+      padding:2px 0;
+      scrollbar-width:thin;
+      scrollbar-color:#5e247f #0d051a;
+    }
+    .vo-list::-webkit-scrollbar{width:7px}
+    .vo-list::-webkit-scrollbar-track{background:#0d051a}
+    .vo-list::-webkit-scrollbar-thumb{background:#5e247f;border-radius:4px}
+    .vo-row{
+      min-height:36px;
+      padding:6px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-size:13.5px;font-weight:600;
+      color:#f4eafa;
+      cursor:pointer;
+      border:0;width:100%;text-align:left;background:transparent;
+      transition:background .1s;
+    }
+    .vo-row:hover:not(.hdr):not(.sel){background:rgba(217,26,156,.22)}
+    .vo-row.sel{background:var(--sel);color:#fff}
+    .vo-row.hdr{
+      min-height:28px;
+      padding:6px 14px 4px;
+      justify-content:center;
+      font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+      color:var(--sec);
+      cursor:default;
+      border-top:1px solid rgba(255,122,230,.15);
+      margin-top:2px;
+    }
+    .vo-row.hdr:first-child{border-top:0;margin-top:0}
+    .vo-row-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+    .vo-row-right{
+      display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+      font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+    }
+    .vo-arrow{color:#b86bd6;font-size:15px;line-height:1}
+    .vo-row.sel .vo-arrow{color:var(--cyan)}
+    .vo-tog{
+      width:18px;height:18px;border:2px solid #757582;border-radius:3px;
+      display:grid;place-items:center;background:#1e1628;
+    }
+    .vo-tog.on{border-color:#fff;background:#4a4a52}
+    .vo-tog.on:after{content:"";width:9px;height:9px;background:#fff;display:block}
+    .vo-row.sel .vo-tog.on{border-color:#fff;background:#220d38}
+    .vo-row.sel .vo-tog.on:after{background:var(--cyan2)}
+    .vo-slider-wrap{display:inline-flex;align-items:center;gap:6px}
+    .vo-slider-track{
+      width:68px;height:9px;border-radius:2px;
+      background:#220d38;border:1px solid rgba(255,255,255,.16);
+      position:relative;overflow:hidden;
+    }
+    .vo-slider-fill{position:absolute;top:0;bottom:0;left:0;background:#e21d9e}
+    .vo-row.sel .vo-slider-fill{background:var(--cyan2)}
+    .vo-val{color:#d8c6e4;font-size:12px;min-width:24px;text-align:right}
+    .vo-row.sel .vo-val{color:#fff}
+    .vo-opt{color:var(--cyan);font-size:12px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .vo-row.sel .vo-opt{color:#fff}
+    .vo-inf{color:#9ff4ff;font-size:12px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .vo-row.sel .vo-inf{color:#fff}
+    .vo-footer{
+      height:46px;padding:0 14px;background:var(--ftr);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .vo-footer-author{font-size:12px;font-weight:750;color:#7fe6f5;letter-spacing:.03em}
+    .vo-footer-ver{font-size:11.5px;font-weight:800;color:#5cebff;background:rgba(56,232,255,.1);padding:2px 8px;border-radius:999px;border:1px solid rgba(56,232,255,.26)}
+
+    /* Controller bar */
+    .vo-controls{
+      display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;
+    }
+    .vo-ctrl{
+      flex:1;min-width:44px;
+      background:#150a24;border:1px solid rgba(255,255,255,.14);border-radius:8px;
+      padding:7px 8px;font-size:12px;font-weight:750;color:#e7daf0;cursor:pointer;
+      transition:border-color .15s,background .15s;
+    }
+    .vo-ctrl:hover{border-color:var(--cyan);background:rgba(56,232,255,.12);color:#fff}
+    .vo-ctrl.accent{border-color:rgba(217,26,156,.5);background:rgba(217,26,156,.16)}
+    .vo-hint{font-size:11.5px;color:#92829d;margin:8px 2px 0;text-align:center}
+
+    /* Right Inspector Panel (UI_PREVIEW style) */
+    .vo-inspector{
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(56,232,255,.28);
+      background:var(--panel);
+      box-shadow:0 20px 55px rgba(0,0,0,.5);
+      display:flex;flex-direction:column;min-height:100%;
+    }
+    .insp-search-bar{
+      padding:12px 16px;
+      background:#140826;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      position:relative;
+    }
+    .insp-search{
+      width:100%;
+      background:#090412;
+      border:1px solid rgba(56,232,255,.32);
+      border-radius:8px;
+      padding:9px 12px;
+      color:#fff;
+      font-size:13.5px;
+      outline:none;
+    }
+    .insp-search:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(56,232,255,.16)}
+    .insp-results{
+      display:none;
+      position:absolute;left:16px;right:16px;top:54px;z-index:15;
+      max-height:260px;overflow-y:auto;
+      background:#110620;border:1px solid rgba(56,232,255,.4);border-radius:9px;
+      box-shadow:0 16px 36px rgba(0,0,0,.72);
+    }
+    .insp-results.open{display:block}
+    .insp-res-item{
+      width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.06);
+      background:transparent;padding:9px 12px;text-align:left;cursor:pointer;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+    }
+    .insp-res-item:last-child{border-bottom:0}
+    .insp-res-item:hover{background:rgba(217,26,156,.26)}
+    .insp-res-name{font-size:13px;font-weight:700;color:#fff}
+    .insp-res-path{font-size:11px;color:#9f91aa}
+    .insp-hdr{
+      background:var(--hdr);
+      padding:13px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .insp-hdr-title{font-size:13px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+    .insp-mode-pill{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mint);background:rgba(141,255,207,.1);border:1px solid rgba(141,255,207,.32);padding:2px 8px;border-radius:999px}
+    .insp-body{padding:22px 22px 18px;flex:1}
+    .insp-crumb{font-size:11.5px;color:var(--cyan);font-weight:700;margin-bottom:10px;word-spacing:2px}
+    .insp-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:10px}
+    .insp-title{font-size:24px;font-weight:900;letter-spacing:-.025em;margin:0;color:#fff}
+    .insp-badge{
+      font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#e4d6ee;background:rgba(255,255,255,.06);
+    }
+    .insp-badge.new{border-color:rgba(255,45,149,.5);background:rgba(255,45,149,.16);color:#ff9cd0}
+    .insp-badge.fix{border-color:rgba(141,255,207,.45);background:rgba(141,255,207,.12);color:var(--mint)}
+    .insp-badge.unlock{border-color:rgba(255,190,107,.5);background:rgba(255,190,107,.12);color:var(--gold)}
+    .insp-desc{font-size:15px;line-height:1.65;color:#e7dce9;margin:0 0 18px}
+    .insp-meta{
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(255,255,255,.025);
+      border-radius:10px;
+      padding:13px 15px;
+      display:grid;gap:7px;
+      font-size:12.5px;color:#c8bad2;
+      margin-bottom:16px;
+    }
+    .insp-meta strong{color:#fff}
+    .insp-sub-btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 15px;border-radius:8px;border:1px solid rgba(56,232,255,.45);
+      background:rgba(56,232,255,.12);color:#fff;font-size:13px;font-weight:750;
+      cursor:pointer;margin-bottom:14px;
+    }
+    .insp-sub-btn:hover{background:rgba(56,232,255,.22)}
+    .insp-chips-lbl{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9b8ba8;margin:12px 0 8px}
+    .insp-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .insp-chip{
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:#d6c7e0;cursor:pointer;
+      transition:border-color .15s,background .15s,color .15s;
+    }
+    .insp-chip:hover,.insp-chip.active{border-color:var(--pink);background:rgba(217,26,156,.22);color:#fff}
+    .insp-ftr{
+      padding:11px 18px;background:var(--ftr);
+      border-top:1px solid rgba(255,255,255,.08);
+      font-size:11.5px;color:#c5b4d1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    }
+
+    /* Feature cards */
+    .feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .card{
+      position:relative;border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.014));
+      border-radius:13px;padding:17px;overflow:hidden;text-align:left;cursor:pointer;
+      transition:transform .2s,border-color .2s,box-shadow .2s;
+    }
+    .card:hover{transform:translateY(-3px);border-color:rgba(56,232,255,.42);box-shadow:0 12px 32px rgba(0,0,0,.3),0 0 22px rgba(56,232,255,.08)}
+    .feature-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(255,45,149,.26);background:rgba(255,45,149,.09);color:#ff8cc6;font-size:15px}
+    .badge{border:1px solid rgba(56,232,255,.28);color:var(--cyan);border-radius:999px;padding:2px 7px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .badge.new{border-color:rgba(255,45,149,.45);background:rgba(255,45,149,.12);color:#ff8cc6}
+    .card h3{font-size:13.5px;margin:0 0 5px;color:#fff}
+    .card p{font-size:12px;color:#b2a7b8;margin:0;line-height:1.5}
 
     /* Changelog */
     .changelog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .cl-card{
-      border:1px solid rgba(255,255,255,.09);
-      border-radius:13px;
-      padding:20px;
-      background:linear-gradient(145deg,rgba(25,15,34,.84),rgba(14,8,21,.74));
-    }
+    .cl-card{border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:19px;background:linear-gradient(145deg,rgba(25,15,34,.84),rgba(14,8,21,.74))}
     .cl-card h3{font-size:14px;margin:0 0 8px;color:#fff;display:flex;align-items:center;gap:8px}
-    .cl-tag{
-      font-size:9px;
-      font-weight:800;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      padding:2px 7px;
-      border-radius:999px;
-      background:rgba(141,255,207,.1);
-      border:1px solid rgba(141,255,207,.32);
-      color:var(--mint);
-    }
+    .cl-tag{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(141,255,207,.1);border:1px solid rgba(141,255,207,.32);color:var(--mint)}
     .cl-card p{font-size:12.5px;color:#b4a8ba;margin:0;line-height:1.58}
 
     /* Compatibility */
     .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-    .glass{
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:14px;
-      padding:26px;
-      background:linear-gradient(145deg,rgba(25,15,34,.88),rgba(15,9,22,.82));
-      box-shadow:0 16px 55px rgba(0,0,0,.18);
-    }
-    .glass h3{font-size:18px;margin:0 0 16px;letter-spacing:-.025em}
-    .compat-list{display:grid;gap:0}
-    .compat-row{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      padding:12px 0;
-      border-bottom:1px solid rgba(255,255,255,.075);
-      font-size:13px;
-    }
+    .glass{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:25px;background:linear-gradient(145deg,rgba(25,15,34,.88),rgba(15,9,22,.82));box-shadow:0 16px 55px rgba(0,0,0,.18)}
+    .glass h3{font-size:18px;margin:0 0 15px;letter-spacing:-.02em}
+    .compat-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.075);font-size:13px}
     .compat-row:last-child{border-bottom:0}
     .compat-row span:first-child{color:#b6aaba}
     .compat-row strong{font-size:13px;color:#fff;text-align:right}
     .supported{color:var(--mint)!important}
     .planned{color:var(--gold)!important}
-    .note{color:#9d909f;font-size:12px;margin:16px 0 0}
-    .requirements{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+    .note{color:#9d909f;font-size:12px;margin:15px 0 0}
+    .requirements{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     .requirements li{font-size:13px;color:#c9bdd0;display:flex;align-items:flex-start;gap:10px}
     .check{color:var(--cyan);font-weight:900;font-size:14px;line-height:1.4}
-
-    /* Callout boxes */
-    .callout{
-      margin-top:20px;
-      border:1px solid rgba(34,224,255,.28);
-      border-left:3px solid var(--cyan);
-      background:rgba(34,224,255,.055);
-      border-radius:10px;
-      padding:16px 18px;
-      color:#d9edf4;
-      font-size:13px;
-    }
+    .callout{margin-top:20px;border:1px solid rgba(56,232,255,.28);border-left:3px solid var(--cyan);background:rgba(56,232,255,.055);border-radius:10px;padding:16px 18px;color:#d9edf4;font-size:13px}
     .callout strong{color:#fff}
 
     /* Install */
     .install{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .step{
-      padding:23px 21px;
-      border-radius:13px;
-      border:1px solid rgba(255,255,255,.09);
-      background:rgba(255,255,255,.025);
-    }
+    .step{padding:22px 20px;border-radius:13px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
     .step-num{font-size:11px;font-weight:850;letter-spacing:.13em;color:var(--pink)}
-    .step h3{font-size:15px;margin:12px 0 6px}
+    .step h3{font-size:15px;margin:11px 0 6px}
     .step p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
 
     /* Releases / Download */
     .release-list{display:grid;gap:14px}
-    .release-card{
-      border:1px solid rgba(255,45,149,.25);
-      border-radius:16px;
-      padding:24px;
-      background:linear-gradient(115deg,rgba(255,45,149,.07),rgba(34,224,255,.035) 78%),#100a17;
-    }
-    .release-card.bundle-card{
-      border-color:rgba(255,45,149,.62);
-      background:linear-gradient(115deg,rgba(255,45,149,.16),rgba(34,224,255,.075) 78%),#100a17;
-      box-shadow:0 10px 35px rgba(255,45,149,.14);
-    }
+    .release-card{border:1px solid rgba(255,45,149,.25);border-radius:16px;padding:24px;background:linear-gradient(115deg,rgba(255,45,149,.07),rgba(56,232,255,.035) 78%),#100a17}
+    .release-card.bundle-card{border-color:rgba(255,45,149,.62);background:linear-gradient(115deg,rgba(255,45,149,.16),rgba(56,232,255,.075) 78%),#100a17;box-shadow:0 10px 35px rgba(255,45,149,.14)}
     .release-card.bundle-card .release-text{font-size:16px;font-weight:850}
     .release-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white);margin:0 0 10px}
     .release-date{font-size:12px;color:var(--muted);margin-bottom:14px}
     .release-links{display:flex;flex-wrap:wrap;gap:10px}
-    .release-link{
-      display:inline-flex;
-      max-width:min(100%,360px);
-      align-items:center;
-      border:1px solid rgba(34,224,255,.32);
-      border-radius:9px;
-      padding:9px 13px;
-      color:var(--cyan);
-      font-weight:700;
-      font-size:13px;
-      text-decoration:none;
-      background:rgba(34,224,255,.06);
-    }
-    .release-link:hover{border-color:var(--cyan);background:rgba(34,224,255,.12)}
+    .release-link{display:inline-flex;max-width:min(100%,360px);align-items:center;border:1px solid rgba(56,232,255,.32);border-radius:9px;padding:9px 13px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none;background:rgba(56,232,255,.06)}
+    .release-link:hover{border-color:var(--cyan);background:rgba(56,232,255,.12)}
     .release-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .release-status{color:var(--muted);margin:0;padding:24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
     .release-status.error{color:#d7bccd}
     .release-sync{font-size:11px;color:#897e8e;margin:10px 2px 0}
-
-    .disclaimer{
-      border:1px solid rgba(255,45,149,.26);
-      border-left:3px solid var(--pink);
-      background:rgba(255,45,149,.055);
-      border-radius:8px;
-      padding:15px 18px;
-      color:#ddcbd9;
-      font-size:13px;
-    }
+    .disclaimer{border:1px solid rgba(255,45,149,.26);border-left:3px solid var(--pink);background:rgba(255,45,149,.055);border-radius:8px;padding:15px 18px;color:#ddcbd9;font-size:13px}
     .disclaimer strong{color:#fff}
-
-    .footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0 36px;color:#897e8e;font-size:11px}
+    .footer{border-top:1px solid rgba(255,255,255,.08);padding:26px 0 34px;color:#897e8e;font-size:11px}
     .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .footer p{margin:3px 0}
     .footer strong{color:#d6c9d9;font-weight:600}
-
-    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
     .reveal.visible{opacity:1;transform:none}
 
-    @media(max-width:960px){
+    @media(max-width:1040px){
       .feature-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:900px){
+      .explorer-shell{grid-template-columns:1fr}
+      .vo-list{max-height:360px}
       .changelog-grid{grid-template-columns:repeat(2,1fr)}
-      .hero{min-height:640px}
     }
     @media(max-width:720px){
-      .wrap{width:min(var(--max),calc(100% - 34px))}
+      .wrap{width:min(var(--max),calc(100% - 30px))}
       .nav-inner{height:64px}
       .ver-pill{display:none}
-      .nav-links{gap:14px;font-size:11.5px}
-      .nav-links .nav-cta{padding:7px 10px}
-      .brand{font-size:13px}
-      .brand-icon{width:30px;height:30px;border-radius:8px}
-      .hero{min-height:600px;padding:74px 0 82px}
-      .hero-emblem{width:104px;height:104px;border-radius:22px}
-      .hero-emblem img{border-radius:19px}
-      h1{font-size:clamp(46px,13vw,82px)}
-      .feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-      .changelog-grid{grid-template-columns:1fr}
-      .card{padding:15px}
-      .card h3{font-size:13px}
-      section{padding:58px 0}
-      .split,.install{grid-template-columns:1fr}
-      .step{padding:18px}
-      .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+      .nav-links{gap:12px;font-size:11.5px}
+      .nav-links a:nth-child(4),.nav-links a:nth-child(5){display:none}
+      .stats-strip{grid-template-columns:repeat(2,1fr)}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .changelog-grid,.split,.install{grid-template-columns:1fr}
+      section{padding:52px 0}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:10px}
     }
-    @media(max-width:420px){
-      .nav-links a:not(.nav-cta):nth-child(2),
-      .nav-links a:not(.nav-cta):nth-child(4){display:none}
+    @media(max-width:440px){
       .feature-grid{grid-template-columns:1fr}
-      .btn{min-width:136px}
+      .nav-links a:nth-child(3){display:none}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -456,7 +494,8 @@
         <span class="ver-pill">v1.1 beta</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a>
+        <a href="#menu-explorer">Menu Explorer</a>
+        <a href="#features">Categories</a>
         <a href="#changelog">v1.1 Notes</a>
         <a href="#compatibility">Compatibility</a>
         <a href="#install">Install</a>
@@ -470,89 +509,153 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-content wrap">
         <div class="hero-emblem">
-          <img src="icon.png" alt="ViceOverlay Emblem" width="124" height="124">
+          <img src="icon.png" alt="ViceOverlay Emblem" width="112" height="112">
         </div>
-        <div class="eyebrow"><span class="dot"></span> v1.1 beta live · PS5 FW 14.42 · GTA VI 01.003.001</div>
+        <div class="eyebrow"><span class="dot"></span> v1.1 beta · PS5 FW 14.42 (AniketosHEN) · GTA VI 01.003.001</div>
         <h1><span class="vice">VICE</span><br><span class="overlay">OVERLAY</span></h1>
         <p class="tagline">Native in-game HUD mod menu overlay for GTA VI on PS5.</p>
-        <p class="subtag">Built for PPSA38500 (01.003.001) on FW 14.42 AniketosHEN with live hot-reload, full vehicle &amp; paint customization, cosmetic vehicle god mode, infinite focus, consumables, money, world chaos, and 3D ESP.</p>
+        <p class="subtag">Built directly for <code>PPSA38500</code> (<code>01.003.001</code>) using <code>ps5debug-NG</code>. Supports live hot-reload without restarting the game — toggle anytime with <strong>L3 + Square</strong>.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#download">Download v1.1 beta <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-secondary" href="https://discord.gg/pDCDJYMs4y" aria-label="Join the ViceOverlay Discord" target="_blank" rel="noopener">Discord <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-secondary" href="#features">Explore Features</a>
+          <a class="btn btn-primary" href="#menu-explorer">Explore Interactive Menu <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondary" href="#download">Download v1.1 beta <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener">Discord <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-note">PPSA38500 · 01.003.001 · OPEN WITH <strong>L3 + SQUARE</strong> · BY SMRFOFDOOM</div>
+        <div class="hero-note">MADE BY <strong>SMRFOFDOOM</strong> · SINGLE-PLAYER ONLY · OPEN WITH <strong>L3 + SQUARE</strong></div>
+        <div class="stats-strip">
+          <div class="stat-pill"><strong>10</strong><span>Main Categories</span></div>
+          <div class="stat-pill"><strong>327</strong><span>Vehicles</span></div>
+          <div class="stat-pill"><strong>59</strong><span>Weapons</span></div>
+          <div class="stat-pill"><strong>111</strong><span>Mod Categories</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu-explorer">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Interactive Preview</div>
+          <h2 class="section-title">Browse the real in-game menu.</h2>
+          <p class="section-copy">Styled after the exact PS5 HUD overlay colors and layout. Click any row, use the controller buttons, or focus the menu and use arrow keys / Enter / Backspace — instead of triggering cheats, every option displays its real description on the right.</p>
+        </div>
+
+        <div class="explorer-shell reveal">
+          <div>
+            <div id="vo-hud" class="vo-hud" tabindex="0" role="region" aria-label="Interactive ViceOverlay Menu">
+              <div class="vo-banner" aria-hidden="true"></div>
+              <div class="vo-subhdr">
+                <div class="vo-subhdr-left">
+                  <button type="button" id="vo-top-back" class="vo-back-btn" style="display:none">← Back</button>
+                  <span id="vo-title" class="vo-title">Main Menu</span>
+                </div>
+                <span id="vo-counter" class="vo-counter">1 / 10</span>
+              </div>
+              <div id="vo-list" class="vo-list" role="listbox" aria-label="Menu items"></div>
+              <div class="vo-footer">
+                <span class="vo-footer-author">Made By SMRFOFDOOM</span>
+                <span class="vo-footer-ver">v1.1 beta</span>
+              </div>
+            </div>
+            <div class="vo-controls" aria-label="Menu navigation buttons">
+              <button type="button" class="vo-ctrl" id="btn-up" title="Up (ArrowUp)">▲ Up</button>
+              <button type="button" class="vo-ctrl" id="btn-down" title="Down (ArrowDown)">▼ Down</button>
+              <button type="button" class="vo-ctrl" id="btn-left" title="Left (ArrowLeft)">◀</button>
+              <button type="button" class="vo-ctrl" id="btn-right" title="Right (ArrowRight)">▶</button>
+              <button type="button" class="vo-ctrl accent" id="btn-ok" title="Select / Open (Enter)">✕ Open</button>
+              <button type="button" class="vo-ctrl" id="btn-back" title="Back (Backspace / Esc)">○ Back</button>
+              <button type="button" class="vo-ctrl" id="btn-home" title="Return to Main Menu">Main</button>
+            </div>
+            <p class="vo-hint">In-game controls: <code>L3 + Square</code> Open/Close · <code>D-Pad</code> Move / Adjust · <code>✕</code> Select · <code>○</code> Back</p>
+          </div>
+
+          <aside class="vo-inspector" aria-live="polite">
+            <div class="insp-search-bar">
+              <input id="insp-search" class="insp-search" type="search" placeholder="Search any mod, weapon, vehicle option, or submenu..." autocomplete="off" aria-label="Search mods">
+              <div id="insp-results" class="insp-results"></div>
+            </div>
+            <div class="insp-hdr">
+              <span class="insp-hdr-title">Mod Description</span>
+              <span class="insp-mode-pill">Preview Mode · Read Only</span>
+            </div>
+            <div class="insp-body">
+              <div id="insp-crumb" class="insp-crumb">Main Menu</div>
+              <div class="insp-title-row">
+                <h3 id="insp-title" class="insp-title">Player</h3>
+                <span id="insp-type" class="insp-badge">Submenu</span>
+                <span id="insp-tags" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span>
+              </div>
+              <p id="insp-desc" class="insp-desc"></p>
+              <div id="insp-meta" class="insp-meta"></div>
+              <button type="button" id="insp-open-sub" class="insp-sub-btn" style="display:none">Open Submenu ✕</button>
+              <div class="insp-chips-lbl">Jump to category</div>
+              <div id="insp-chips" class="insp-chips"></div>
+            </div>
+            <div class="insp-ftr">
+              <span>GTA VI 01.003.001 (PPSA38500)</span>
+              <span>FW 14.42 · AniketosHEN</span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section id="features">
       <div class="wrap">
         <div class="section-head reveal">
-          <div class="kicker">10 Menu Categories</div>
-          <h2 class="section-title">Built directly for Leonida.</h2>
-          <p class="section-copy">Everything inside ViceOverlay v1.1 beta runs natively inside GTA VI's HUD with smooth D-pad navigation, instant feedback tickers, and live payload hot-reload.</p>
+          <div class="kicker">10 Top-Level Menus</div>
+          <h2 class="section-title">Everything actually inside v1.1 beta.</h2>
+          <p class="section-copy">Click any category card to open it directly inside the interactive Menu Explorer above.</p>
         </div>
         <div class="feature-grid">
-          <article class="card reveal">
+          <button type="button" class="card reveal" data-jump="player">
             <div class="feature-top"><span class="icon">◉</span><span class="badge new">Updated</span></div>
-            <h3>Player, Focus &amp; Consumables</h3>
-            <p>God Mode, Infinite Focus &amp; Sensing, Stamina, Breath, No Ragdoll, Fast Run, Super Jump, Superman, Spidey Swing, NoClip, plus 14 verified Item Wheel consumables.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">✧</span><span class="badge new">Updated</span></div>
+            <h3>Player</h3>
+            <p>God Mode, Infinite Focus &amp; Sensing, Stamina, No Ragdoll, Invisibility, Powers, 14 Consumables, Models &amp; 1,404 Outfits.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="combat">
+            <div class="feature-top"><span class="icon">✧</span><span class="badge">59 Guns</span></div>
             <h3>Weapons &amp; Combat</h3>
-            <p>Give All or Individual Weapons with components &amp; ammo, Infinite Ammo &amp; Clip, Rapid Fire, Explosive/Bullet Modifiers, configurable Aimbot, and Fun Guns.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">▱</span><span class="badge">327+ Cars</span></div>
-            <h3>Vehicle Spawner &amp; Flight</h3>
-            <p>Browse and spawn 327+ vehicles by class right ahead or seated inside, Fly Car &amp; Hover, Drift, Nitro, Boost, Auto-Flip, and Remove / Auto-Untrack trackers.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">◈</span><span class="badge new">v1.1</span></div>
-            <h3>Cosmetic Car God Mode</h3>
-            <p>Complete physical &amp; visual invincibility: bulletproof tires, visible-damage &amp; hit-counter detection with instant repair, deformation fix, and wash polish.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">✦</span><span class="badge new">Overhauled</span></div>
-            <h3>Vehicle Upgrade &amp; Paint Studio</h3>
-            <p>One-click Max Performance, Max All, Randomize, and Reset to Stock, Live Preview on Scroll, [ON] markers, Performance-first groups, Quick Paint Presets &amp; RGB Mixer.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">⌁</span><span class="badge">Map</span></div>
-            <h3>Teleport &amp; Story Progression</h3>
-            <p>Teleport to Waypoint, curated Leonida locations &amp; secrets, Saved Position, Forward/Up hops, Full Minimap FOW Reveal, and Story / Chapter controls.</p>
-          </article>
-          <article class="card reveal">
+            <p>All &amp; individual weapons, Infinite Ammo &amp; Clip, Bullet Mods, Explosive Punch, Aimbot, Gore &amp; Dismemberment.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="vehicles">
+            <div class="feature-top"><span class="icon">▱</span><span class="badge new">v1.1</span></div>
+            <h3>Vehicles</h3>
+            <p>327 vehicles, Saved Garage, cosmetic God Mode, Quick Upgrades &amp; 111 mod categories, Paint/RGB, Driving, Flight &amp; Doors.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="teleport">
+            <div class="feature-top"><span class="icon">⌁</span><span class="badge">566 Secrets</span></div>
+            <h3>Teleport</h3>
+            <p>Waypoint, Auto-TP, Objective, Short hops, Space (4 km), Personal Vehicles, Places, Secrets &amp; 16 IPL/Interior sets.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="wanted">
             <div class="feature-top"><span class="icon">★</span><span class="badge new">Fixed</span></div>
-            <h3>Police, Wanted &amp; Criminal Profile</h3>
-            <p>Set or clear 0–6 Wanted Stars cleanly, Never Wanted, Freeze Wanted, Max Wanted clamp, and Jason / Lucia Criminal Profile level control without mission interference.</p>
-          </article>
-          <article class="card reveal">
+            <h3>Police &amp; Wanted</h3>
+            <p>0–6 Wanted Stars, Never Wanted, Clear / Set 5 Stars, Jason &amp; Lucia Criminal Profile level &amp; Profile Lock.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="money">
             <div class="feature-top"><span class="icon">＄</span><span class="badge new">Fixed</span></div>
-            <h3>Money &amp; Cash Lock</h3>
-            <p>Add +$1,000 up to +$10,000,000, remove or clear cash through native inventory transactions with wallet/bank support, live balance display, and Cash Lock.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">♙</span><span class="badge">50m Radius</span></div>
-            <h3>Peds, Animals &amp; Physics</h3>
-            <p>Spawn 12 live animals &amp; pets, continuously Freeze/Unfreeze, Calm, Bring, Launch, or Delete nearby peds within 50m, plus enhanced impact &amp; physics modifiers.</p>
-          </article>
-          <article class="card reveal">
+            <h3>Money</h3>
+            <p>Live balance, Lock Cash, add +$1K to +$10M, remove -$1K to -$1M, or Clear All Cash using native inventory transactions.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="peds">
+            <div class="feature-top"><span class="icon">♙</span><span class="badge">12 Animals</span></div>
+            <h3>Peds &amp; Animals</h3>
+            <p>Spawn 12 live animals &amp; pets, Freeze/Unfreeze, Calm, Bring, Launch, Clear/Delete nearby peds (50m) &amp; Gore actions.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="spooner">
             <div class="feature-top"><span class="icon">◫</span><span class="badge">16 Props</span></div>
-            <h3>Objects &amp; Prop Spooner</h3>
-            <p>Spawn 16 verified world objects and props in front of your character, Clone Nearest world object, and toggle prop freeze directly in-game.</p>
-          </article>
-          <article class="card reveal">
+            <h3>Objects &amp; Spooner</h3>
+            <p>Spawn 16 world props, Clone Nearest world prop, Freeze Spawned Props, Rotate Last 90° &amp; Delete Last Prop.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="world">
             <div class="feature-top"><span class="icon">☼</span><span class="badge">Sandbox</span></div>
-            <h3>World, Weather &amp; Chaos</h3>
-            <p>Weather, Wind &amp; Clouds, Time of Day &amp; Freeze Clock, Blackout, Water Flood &amp; Waves, Walk on Water, IPL Loader, Whirlwind, Black Hole, Magnet &amp; Dancing Cars.</p>
-          </article>
-          <article class="card reveal">
-            <div class="feature-top"><span class="icon">▤</span><span class="badge">Hot-Reload</span></div>
-            <h3>ESP, Visuals &amp; Wardrobe</h3>
-            <p>3D Ped ESP (boxes, bones, lines, distance), Free Camera &amp; FOV, Coords HUD, Vignette / DoF / Lens Flare toggles, Outfits &amp; Wardrobe, and zero-restart hot-reload.</p>
-          </article>
+            <h3>World &amp; Missions</h3>
+            <p>14 Weather presets, Time &amp; Console Sync, Water Flood &amp; Walk on Water, Blackout, Fun &amp; Chaos &amp; Story/Map Discovery.</p>
+          </button>
+          <button type="button" class="card reveal" data-jump="visuals">
+            <div class="feature-top"><span class="icon">▤</span><span class="badge">377 FX</span></div>
+            <h3>Visuals &amp; Settings</h3>
+            <p>Free Cam &amp; FOV, Coords HUD, NPC ESP, 377 Post Effects, Lens toggles, Notifications, 1,609 Blips &amp; 68 HUD Sounds.</p>
+          </button>
         </div>
       </div>
     </section>
@@ -561,33 +664,33 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div class="kicker">Release Highlights</div>
-          <h2 class="section-title">What's new in v1.1 beta.</h2>
-          <p class="section-copy">Major stability fixes, rebuilt native inventory &amp; ability paths, full cosmetic vehicle protection, and an overhauled vehicle customization experience.</p>
+          <h2 class="section-title">What changed in v1.1 beta.</h2>
+          <p class="section-copy">Matches the actual <code>ViceOverlay_v1.1_beta_changelog.txt</code> shipped with this build.</p>
         </div>
         <div class="changelog-grid">
           <article class="cl-card reveal">
             <h3>Money System Rebuilt <span class="cl-tag">Fixed</span></h3>
-            <p>Switched add, remove, and clear to native inventory transactions with wallet/bank slot-aware fallbacks, working cleanly even from $0, plus inventory sync and fixed Lock Cash.</p>
+            <p>Add, Remove, and Clear Cash now use native inventory transactions (<code>GAME_INV_ADD_ITEM</code> / <code>GAME_INV_REMOVE_ITEM_AUTO</code>) with wallet (<code>0xf8248dc6</code>) and bank (<code>0xce548cf5</code>) slot-aware fallbacks, sync bit, HUD ticker, and fixed Lock Cash.</p>
           </article>
           <article class="cl-card reveal">
-            <h3>Cosmetic Car God Mode <span class="cl-tag">New</span></h3>
-            <p>Added bulletproof tires, periodic invincibility re-assertion, visible-damage &amp; hit-counter polling every 4 frames for instant dent/scratch/glass repair, plus continuous wash polish.</p>
+            <h3>Cosmetic Vehicle God Mode <span class="cl-tag">New</span></h3>
+            <p>Bulletproof tires, periodic invincibility re-assert, <code>IS_VEHICLE_VISIBLY_DAMAGED</code> &amp; <code>CVehicleDamage</code> counter polling every 4 frames with instant repair, deformation fix, and periodic wash polish.</p>
           </article>
           <article class="cl-card reveal">
-            <h3>Upgrade &amp; Paint Overhaul <span class="cl-tag">New</span></h3>
-            <p>Added Max Performance, Max All, Randomize, Reset to Stock, Live Preview on Scroll, [ON] installed badges, Remove/Stock rows, part counts, and one-click Quick Paint Presets.</p>
+            <h3>Customize &amp; Paint Studio <span class="cl-tag">New</span></h3>
+            <p>Quick Upgrades (Max Performance, Max All, Randomize, Reset to Stock), Live Preview on Scroll, Performance-first ordering, part counts, <code>[ON]</code> badge + Remove/Stock row, and Quick Paint Presets.</p>
           </article>
           <article class="cl-card reveal">
             <h3>Infinite Focus &amp; Sensing <span class="cl-tag">Fixed</span></h3>
-            <p>Rebuilt on the real special ability component using native no-drain and charge refill handlers without interfering with NPC weakspot targeting or aiming.</p>
+            <p>Rebuilt on the real special ability component (<code>0x41</code>) using native no-drain and charge refill handlers for both Focus (slot 0) and Sensing (slot 1), restoring weakspot tracking.</p>
           </article>
           <article class="cl-card reveal">
-            <h3>14 Verified Item Wheel Items <span class="cl-tag">Fixed</span></h3>
-            <p>Replaced stash-only hashes with all 14 real Item Wheel consumables (Adrenaline, Trauma Kit, First Aid Kit, Energy Bar, Manifesticks, Pet Snacks &amp; more) with max-stack clamping.</p>
+            <h3>14 Item Wheel Consumables <span class="cl-tag">Fixed</span></h3>
+            <p>Replaced stash-only food hashes with all 14 real Item Wheel (<code>0xdfb35a06</code>) consumables and exact names, max-stack clamping, fallback reason hashes, and <code>(+N)/(max)</code> HUD tickers.</p>
           </article>
           <article class="cl-card reveal">
-            <h3>Wanted &amp; Criminal Profile <span class="cl-tag">Fixed</span></h3>
-            <p>Stopped unwanted Criminal Profile re-linking during story missions, removed the 30-frame wanted lock loop so stars clear naturally, and synced clear/never-wanted heat.</p>
+            <h3>Wanted, Peds &amp; Dismemberment <span class="cl-tag">Fixed</span></h3>
+            <p>Fixed Criminal Profile re-linking on story missions, removed the 30-frame wanted re-apply loop, added 50m radius + continuous Freeze Nearby Peds, fixed Delete entity type, and fixed Mode 1 dismemberment.</p>
           </article>
         </div>
       </div>
@@ -598,34 +701,33 @@
         <div class="section-head reveal">
           <div class="kicker">Check your setup</div>
           <h2 class="section-title">Compatibility &amp; requirements.</h2>
-          <p class="section-copy">Built specifically for PS5 GTA VI single-player on firmware 14.42 using ps5debug-NG.</p>
+          <p class="section-copy">Tested directly against live PS5 hardware running GTA VI <code>01.003.001</code>.</p>
         </div>
         <div class="split">
           <div class="glass reveal">
             <h3>Target Environment</h3>
-            <div class="compat-list">
-              <div class="compat-row"><span>Game Title &amp; Build</span><strong class="supported">GTA VI 01.003.001 (PPSA38500)</strong></div>
-              <div class="compat-row"><span>PS5 Firmware</span><strong class="supported">14.42 (AniketosHEN)</strong></div>
-              <div class="compat-row"><span>Required Debug Payload</span><strong class="supported">ps5debug-NG v1.3.4 (TCP 744)</strong></div>
-              <div class="compat-row"><span>Open / Close Hotkey</span><strong class="supported">L3 + Square</strong></div>
-              <div class="compat-row"><span>Live Hot-Reload</span><strong class="supported">Supported</strong></div>
-              <div class="compat-row"><span>Future Game Builds</span><strong class="planned">Planned</strong></div>
-            </div>
+            <div class="compat-row"><span>Game Title &amp; Build</span><strong class="supported">GTA VI 01.003.001 (PPSA38500)</strong></div>
+            <div class="compat-row"><span>PS5 Firmware</span><strong class="supported">14.42 (AniketosHEN)</strong></div>
+            <div class="compat-row"><span>Required Debug Payload</span><strong class="supported">ps5debug-NG v1.3.4 (TCP 744)</strong></div>
+            <div class="compat-row"><span>Payload Injection</span><strong class="supported">pldmgr / nexHEN / elfldr (:9021)</strong></div>
+            <div class="compat-row"><span>Open / Close Hotkey</span><strong class="supported">L3 + Square</strong></div>
+            <div class="compat-row"><span>Live Hot-Reload</span><strong class="supported">Supported</strong></div>
+            <div class="compat-row"><span>Future Game Builds</span><strong class="planned">Planned</strong></div>
           </div>
           <div class="glass reveal">
             <h3>Requirements</h3>
             <ul class="requirements">
-              <li><span class="check">✓</span> PS5 running FW 14.42 with AniketosHEN</li>
-              <li><span class="check">✓</span> GTA VI version 01.003.001 (PPSA38500)</li>
-              <li><span class="check">✓</span> <code>ps5debug-NG.elf</code> loaded before injecting ViceOverlay</li>
-              <li><span class="check">✓</span> Payload Manager (<code>pldmgr</code>), <code>nexHEN</code>, or <code>elfldr</code> (port 9021)</li>
-              <li><span class="check">✓</span> Loader logs available at <code>/data/viceoverlay.log</code></li>
+              <li><span class="check">✓</span> PS5 on FW <code>14.42</code> running <code>AniketosHEN</code></li>
+              <li><span class="check">✓</span> GTA VI <code>01.003.001</code> (<code>PPSA38500</code>)</li>
+              <li><span class="check">✓</span> <code>ps5debug-NG.elf</code> running on port <code>744</code> before loading ViceOverlay</li>
+              <li><span class="check">✓</span> Payload Manager (<code>/data/pldmgr/payloads/local/viceoverlay/</code>), <code>nexHEN</code> (<code>/data/nexHEN/payloads/</code>), or <code>elfldr</code> (<code>:9021</code>)</li>
+              <li><span class="check">✓</span> Loader log written to <code>/data/viceoverlay.log</code></li>
             </ul>
-            <p class="note">Re-sending the payload while GTA VI is running hot-reloads the menu cleanly without restarting the game.</p>
+            <p class="note">Re-injecting <code>ViceOverlay.elf</code> while GTA VI is running hot-reloads the menu cleanly without restarting the game.</p>
           </div>
         </div>
         <div class="callout reveal">
-          <strong>Important Note — Story Unlocks:</strong> Several mods rely on in-game mechanics that are locked early in the story (such as Aiming Focus / weakspot targeting, the Item Wheel / inventory pockets, weapons / holster slots, and Wanted / Criminal Profile systems). Unlock those mechanics in-game first before their corresponding menu options will take effect.
+          <strong>Important Note — Story Unlocks Required:</strong> Several mods rely on in-game systems that are locked early in the story (Aiming Focus / weakspot targeting, the Item Wheel / inventory pockets, weapons / holster slots, and Wanted / Criminal Profile systems). You must unlock those mechanics in-game first before their corresponding menu options will take effect.
         </div>
       </div>
     </section>
@@ -640,17 +742,17 @@
           <article class="step reveal">
             <div class="step-num">01 / DOWNLOAD</div>
             <h3>Get the release bundle</h3>
-            <p>Download <code>viceoverlay.zip</code> below — it includes <code>ViceOverlay_v1.1_beta.elf</code>, <code>meta.json</code>, and <code>ps5debug-NG.elf</code>.</p>
+            <p>Download <code>viceoverlay.zip</code> below — it contains <code>ViceOverlay_v1.1_beta.elf</code>, <code>meta.json</code>, and <code>ps5debug-NG.elf</code>.</p>
           </article>
           <article class="step reveal">
-            <div class="step-num">02 / LOAD &amp; DEPLOY</div>
-            <h3>Run ps5debug-NG &amp; place files</h3>
-            <p>Load <code>ps5debug-NG.elf</code> first. Copy <code>ViceOverlay.elf</code> + <code>meta.json</code> to <code>/data/pldmgr/payloads/local/viceoverlay/</code> (or <code>/data/nexHEN/payloads/</code>), or inject directly to port <code>9021</code>.</p>
+            <div class="step-num">02 / DEPLOY &amp; LOAD</div>
+            <h3>Start ps5debug-NG first</h3>
+            <p>Load <code>ps5debug-NG.elf</code>, then place <code>ViceOverlay.elf</code> + <code>meta.json</code> into <code>/data/pldmgr/payloads/local/viceoverlay/</code> (or <code>/data/nexHEN/payloads/</code>), or send directly via <code>elfldr</code> TCP <code>9021</code>.</p>
           </article>
           <article class="step reveal">
-            <div class="step-num">03 / LAUNCH IN-GAME</div>
-            <h3>Open with L3 + Square</h3>
-            <p>Launch GTA VI <code>01.003.001</code>, load into gameplay, run ViceOverlay, and press <strong>L3 + Square</strong> to toggle the HUD overlay.</p>
+            <div class="step-num">03 / OPEN IN-GAME</div>
+            <h3>Press L3 + Square</h3>
+            <p>Load into GTA VI <code>01.003.001</code> gameplay, run ViceOverlay, and press <strong>L3 + Square</strong> to open the native HUD overlay.</p>
           </article>
         </div>
       </div>
@@ -685,15 +787,919 @@
     <div class="wrap footer-inner">
       <div>
         <p><strong>ViceOverlay by SMRFOFDOOM — not affiliated with Rockstar Games or Take-Two Interactive.</strong></p>
-        <p>For single-player / story mode only on PS5 FW 14.42 (GTA VI 01.003.001). No online use.</p>
+        <p>Built for single-player / story mode on PS5 FW 14.42 (GTA VI 01.003.001 / PPSA38500). No online use.</p>
       </div>
       <p>© 2026 ViceOverlay. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
+    /* ================= Interactive ViceOverlay HUD Menu Explorer ================= */
+    (() => {
+      const H = (lbl) => ({ t: 'hdr', lbl });
+      const S = (lbl, target, desc, tags = [], meta = '') => ({ t: 'sub', lbl, target, desc, tags, meta });
+      const T = (lbl, desc, def = false, tags = [], meta = '') => ({ t: 'tog', lbl, def, desc, tags, meta });
+      const A = (lbl, desc, tags = [], meta = '') => ({ t: 'act', lbl, desc, tags, meta });
+      const SL = (lbl, min, max, val, step, unit, desc, tags = [], meta = '') => ({ t: 'sld', lbl, min, max, val, step, unit, desc, tags, meta });
+      const O = (lbl, opts, idx, desc, tags = [], meta = '') => ({ t: 'opt', lbl, opts, idx, desc, tags, meta });
+      const I = (lbl, val, desc, tags = [], meta = '') => ({ t: 'inf', lbl, val, desc, tags, meta });
+
+      const WEAPON_LIST = [
+        'Duke 1922','Fairview Kalinga .50','Girardi ES18','Girardi ES9','Klose K17','Klose K17 MCD','Schlamm DRX','Scorpio Nipper .38','Duke Mustang .357','Hawk & Little .38','Hawk & Little Morgan','Scorpio Akulus','Wortham WCR1','AdB PD-90','BZI Vatra','Deever Tech DSG','Schlamm DW-9','Vom Feuer VF5','Vom Feuer VF5C','Wortham W-10','Zhang Wu Type 9','Fortune & Son Gorse 425','Fortune & Son Moreland 850','Girardi AZ1200','Girardi Super400','Girardi Verro','Goodwin Comshot 12','Kozlov KVGA-12','Mason & Keen Longshot','Mason & Keen Shortstraw','Shrewsbury Drifter','Shrewsbury Hobo','AdB FRA','Duke 556','Hillinger Heathen','Kozlov Hind','Kozlov KZ-59','Vom Feuer VF-G1','Hawk & Little Mediator','Hillinger M306','Hillinger M306 TMR','Wortham W-14','Wortham W-22','Fairview FF-50','Fairview FF-SR','Fortune & Son Laird 350','Shrewsbury SM-69','Shrewsbury SMS-01','AdB M350','Goodwin LMG 6','Heavy LMG (0x5DDF8E20)','Arras Bullhead','Deever Tech GLR40','Hauners H-AT','Hillinger Boomer','Flash Grenade','Frag Grenade','Molotov','Sticky Bomb'
+      ];
+
+      const CONSUMABLES = [
+        ['First Aid Kit', 10, 'Restores health using a verified Item Wheel (0xdfb35a06) medical kit.'],
+        ['Trauma Kit', 10, 'High-tier emergency medical kit added directly to your Item Wheel pocket.'],
+        ['Adrenaline', 3, 'Adrenaline booster shot added to your Item Wheel pocket (max stack 3).'],
+        ['Energy Bar', 10, 'Restorative snack added to your Item Wheel pocket.'],
+        ['Vitality Manifestick', 10, 'Verified vitality consumable for the Item Wheel.'],
+        ['Pure Manifestick', 10, 'Verified pure manifestick consumable for the Item Wheel.'],
+        ['Veterinary Pills', 10, 'Verified pill item added to your Item Wheel pocket.'],
+        ['Zombix', 5, 'Verified Zombix stimulant item added to your Item Wheel pocket.'],
+        ['Coke Baggie', 5, 'Verified Item Wheel consumable with pocket max-stack clamping.'],
+        ['Cigarettes', 40, 'Pack of cigarettes added directly to your Item Wheel pocket (max stack 40).'],
+        ['Macizo Cigar', 10, 'Cigar consumable added directly to your Item Wheel pocket.'],
+        ['Joint', 3, 'Joint consumable added directly to your Item Wheel pocket (max stack 3).'],
+        ['Driip Vape', 3, 'Driip Vape consumable added directly to your Item Wheel pocket (max stack 3).'],
+        ['Pet Snacks x10', 10, 'Pet snacks added directly to your Item Wheel pocket.']
+      ];
+
+      const ANIMALS = [
+        'Rottweiler','German Shepherd','Labrador Retriever','French Bulldog','Cat','American Alligator','Florida Panther','Legendary Boar','Deer','Black Bear','Tiger Shark','Bottlenose Dolphin'
+      ];
+
+      const PROPS = [
+        'Small Prop 1 (0.3x0.5m)','Small Prop 2 (0.5x0.4m)','Cube Prop (0.5x0.5m)','Crate Prop (0.6x0.3m)','Compact Prop (0.3x0.4m)','Post / Pole (1.2m)','Narrow Bar (1.3m)','Panel 1 (1.5x0.7m)','Panel 2 (1.5x0.7m)','Wide Barrier (1.8x0.7m)','Long Beam (2.6x0.5m)','Long Rail (3.1m)','Large Barrier (5.2x1.2m)','Large Structure (5.0x2.4m)','Long Wall (6.1x1.4m)','Tall Tower / Pole (6.1m)'
+      ];
+
+      const IPLS = [
+        'Set: Area A','Set: Area B','Set: Area C','Set: Area D','Set: Area E','Set: Area F','Set: Area G','Set: Area H','Interior 1','Interior 2','Interior 3','Interior 4','Interior 5','Interior 6','Interior 7','Interior 8'
+      ];
+
+      const PAGES = {
+        main: {
+          title: 'Main Menu',
+          items: [
+            S('Player', 'player', 'Survival toggles (God Mode, Infinite Focus, Stamina, No Ragdoll, Invisibility), quick health/armor actions, Movement & Powers, 14 Item Wheel consumables, Model Changer, and Outfit/Wardrobe tools.'),
+            S('Weapons & Combat', 'combat', 'Grant all or any of 59 individual weapons, Infinite Ammo & Clip, Bullet Mods, Explosive Punch, configurable Aimbot, and Gore & Dismemberment settings.'),
+            S('Vehicles', 'vehicles', 'Spawn any of 327 vehicles, manage your Saved Garage, enable full physical + cosmetic Vehicle God Mode, customize 111 mod categories & RGB paint, and control Driving, Boost, Flight, Doors & Lights.'),
+            S('Teleport', 'teleport', 'Teleport to your map Waypoint, Objective, Short hops, Space (4 km), Personal Vehicles, curated Leonida Places, 566 Secrets, or 16 Hidden IPLs & Interiors.'),
+            S('Police & Wanted', 'wanted', 'Control 0–6 Wanted Stars, Never Wanted, Clear/Set 5 Stars, and Jason/Lucia Criminal Profile levels without breaking story missions.', ['v1.1 Fixed', 'Story Unlock']),
+            S('Money', 'money', 'View live balance, Lock Cash, add +$1,000 up to +$10,000,000, remove cash, or clear all cash using native inventory transactions with wallet/bank support.', ['v1.1 Fixed']),
+            S('Peds & Animals', 'peds', 'Spawn 12 live animals & pets, freeze/unfreeze, calm, bring, launch, or delete nearby peds within 50m, and trigger Gore actions.', ['v1.1 Fixed']),
+            S('Objects & Spooner', 'spooner', 'Spawn 16 verified world props ahead of your character, clone the nearest world object, freeze spawned props, rotate 90°, or delete the last prop.'),
+            S('World & Missions', 'world', 'Control Weather (14 presets), Time of Day, Water level & Walk on Water, City Blackout, Fun & Chaos modes, and Story Progression / Map Discovery.'),
+            S('Visuals & Settings', 'visuals', 'Free Camera & FOV, live Coordinates HUD, 3D NPC ESP, 377 Post Effects, lens toggles, HUD Notifications, 1,609 Blip Sprites, Fonts, and 68 HUD Sounds.')
+          ]
+        },
+        player: {
+          title: 'Player',
+          items: [
+            H('Survival'),
+            T('God Mode', 'Makes your player ped invincible, disables incoming damage, and keeps health & stamina topped up continuously.'),
+            T('Infinite Focus', 'Locks both Focus (slot 0) and Sensing (slot 1) on the real comp 0x41 special ability system with native no-drain and charge refill without breaking NPC weakspot tracking.', false, ['v1.1 Fixed', 'Story Unlock']),
+            T('Infinite Stamina', 'Continuously restores player stamina so sprinting, swimming, and climbing never drain your bar.'),
+            T('No Ragdoll', 'Prevents your character from entering ragdoll from impacts, gunfire, or vehicle collisions.'),
+            T('Invisibility', 'Hides your player ped visually from rendering while keeping full movement and controls.'),
+            H('Quick Actions'),
+            A('Restore Health', 'Instantly refills your player health back to maximum.'),
+            A('Full Armor', 'Immediately restores your player armor bar to full.'),
+            A('Ragdoll Now', 'Forces an immediate manual ragdoll impulse on your character.'),
+            A('Respawn Character', 'Resets/respawns your active character back into normal play.'),
+            H('Abilities & Gear'),
+            S('Movement & Powers', 'movement', 'Noclip (Air Walk), Superman Flight, Jetpack, Super Jump, Hulk Mode, Psychokinesis (Cars), and Spider-Man Mod.'),
+            S('Consumables & Items', 'consumables', 'Grants any of the 14 verified 01.003.001 Item Wheel (0xdfb35a06) consumables with pocket max-stack clamping and (+N)/(max) HUD ticker feedback.', ['v1.1 Fixed', 'Story Unlock']),
+            H('Appearance'),
+            S('Model Changer', 'models', 'Switch your playable ped model across categorized Leonida character & animal model lists or spawn a selected model ahead of the camera.'),
+            S('Outfit Changer', 'outfits', 'Browse 1,404 ready outfits, inspect variants of currently worn items, adjust body shape sliders, or browse 515 wardrobe categories.'),
+            A('Remove Outfit', 'Strips the current outfit back to the base drawable model.')
+          ]
+        },
+        movement: {
+          title: 'Movement & Powers',
+          items: [
+            H('Flight & Noclip'),
+            T('Noclip (Air Walk)', 'Free-flight through walls, terrain, and buildings along your camera direction with collision disabled.'),
+            SL('Noclip Speed', 5, 120, 30, 5, '', 'Controls flight speed while Noclip (Air Walk) is enabled.', [], 'Range: 5 – 120'),
+            T('Superman Flight', 'Super-powered aerial flight directly oriented by your camera angle and stick input.'),
+            T('Jetpack', 'Sustained upward thruster boost and controlled airborne movement.'),
+            H('Super Powers'),
+            T('Super Jump', 'Multiplies vertical jump height whenever you jump on foot.'),
+            SL('Jump Multiplier', 1, 10, 2, 1, 'x', 'Adjusts the height multiplier applied by Super Jump.', [], 'Range: 1x – 10x'),
+            T('Hulk Mode', 'Enhances melee/physical impact force for launching nearby targets and vehicles.'),
+            T('Psychokinesis (Cars)', 'Levitate and hurl nearby vehicles with telekinetic force.'),
+            S('Spider-Man Mod', 'spidey', 'Swing across Leonida with grapple lines, optional swing camera, adjustable range, and vehicle tether pull.')
+          ]
+        },
+        spidey: {
+          title: 'Spider-Man Mod',
+          items: [
+            T('Enable Spider-Man', 'Activates web-grapple swinging and pull mechanics while on foot.'),
+            T('Swing Camera', 'Automatically shifts/tracks the gameplay camera dynamically during a swing.', true),
+            SL('Grapple Range (m)', 15, 120, 45, 5, 'm', 'Maximum anchor distance in meters for firing a grapple line.', [], 'Range: 15m – 120m'),
+            T('Vehicle Tether Pull', 'Allows latching onto nearby vehicles to pull yourself toward them or yank them.', true)
+          ]
+        },
+        consumables: {
+          title: 'Consumables & Items',
+          items: CONSUMABLES.map(([nm, max, desc]) =>
+            A(nm, desc, ['v1.1 Fixed', 'Story Unlock'], `Container: 0xdfb35a06 (Item Wheel) · Max stack: ${max}`)
+          )
+        },
+        models: {
+          title: 'Model Changer',
+          items: [
+            I('Catalog', 'Categorized Peds', 'In-game this opens categorized model submenus (protagonists, story NPCs, civilians, animals) pulled directly from the game model table. Choose any model to become it or restore your previous ped.')
+          ]
+        },
+        outfits: {
+          title: 'Outfit Changer',
+          items: [
+            I('Ready outfits', '1,404 outfits', 'Browse ready-to-wear outfits registered for the current character model.'),
+            I('Variants of worn items', 'Live scan', 'Inspects currently worn clothing pieces and switches between available texture/color variants.'),
+            I('Body shape', '39 sliders', 'Adjust Build, Muscle, and individual body-part morph sliders.'),
+            I('Wardrobe categories', '515 categories', 'Browse individual wearable clothing items sorted by category and sex.')
+          ]
+        },
+        combat: {
+          title: 'Weapons & Combat',
+          items: [
+            H('Weapons'),
+            A('All Weapons & Upgrades', 'Grants the full weapon loadout with attachments and max ammunition.', ['Story Unlock']),
+            S('Give Individual Weapon', 'weapons', 'Pick any of the 59 verified 01.003.001 weapons to receive with 250 firearm rounds / 5 throwables, auto component attach, and equip.', ['v1.1 Fixed', 'Story Unlock']),
+            H('Ammo'),
+            T('Infinite Ammo & Clip', 'Prevents both reserve ammunition and the current magazine clip from depleting.'),
+            A('Refill Ammo Now', 'Immediately tops up ammunition for your currently equipped weapon.'),
+            A('Max All Ammo', 'Refills ammunition across all unlocked weapon ammo pools.'),
+            H('Combat Mods'),
+            O('Bullet Mods', ['Off','Explosive','Fire','Teleport','EMP'], 0, 'Modifies bullets fired by your weapon to trigger special impact effects.'),
+            T('Explosive Punch', 'Turns melee punches into explosive impacts on hit.'),
+            S('Aimbot', 'aimbot', 'Configurable aim-assist targeting FOV, bone, smoothing, and activation bind.'),
+            H('Gore & Dismemberment'),
+            SL('Dismemberment (%)', 0, 100, 0, 10, '%', 'Overrides the engine dismemberment chance threshold via patched trampoline sites.', [], 'Range: 0% – 100%'),
+            T('Always Pop Heads', 'Forces head-pop dismemberment behavior on lethal head hits.'),
+            T('Gore Dead Bodies', 'Allows dismemberment triggers to continue applying to downed/dead peds.'),
+            T('Explosion Dismemberment', 'Enables dismemberment reactions when peds are hit by explosions.')
+          ]
+        },
+        weapons: {
+          title: 'Give Individual Weapon',
+          items: WEAPON_LIST.map((w, idx) =>
+            A(w, `Grants ${w} directly to your ped inventory with ${idx >= 55 ? '5 throwables' : '250 rounds'}, inventory sync bit, 2-frame delayed component attach & auto-equip, and HUD confirmation ticker.`, ['v1.1 Fixed', 'Story Unlock'], `Weapon ${idx + 1} of 59`)
+          )
+        },
+        aimbot: {
+          title: 'Aimbot',
+          items: [
+            T('Enable Aimbot', 'Smoothly guides gameplay camera aim toward eligible targets inside your chosen FOV radius.'),
+            SL('FOV Radius', 5, 90, 25, 5, '°', 'Maximum angle/screen radius in which targets are considered.', [], 'Range: 5 – 90'),
+            O('Target Bone', ['Head','Neck','Chest','Pelvis'], 0, 'Selects which skeletal bone the aimbot tracks on target peds.'),
+            SL('Smooth Factor', 1, 15, 4, 1, '', 'Higher values produce slower, smoother camera movement toward the target.', [], 'Range: 1 – 15'),
+            O('Activation Bind', ['L2 (Aim)','R2 (Fire)','Always'], 0, 'Chooses which controller button activates aim tracking.')
+          ]
+        },
+        vehicles: {
+          title: 'Vehicles',
+          items: [
+            H('Spawner'),
+            S('Spawn Vehicle', 'veh_spawn', 'Browse 327 vehicles grouped by class and spawn them cleanly in front of your character.'),
+            T('Spawn Inside', 'Automatically warps your character into the driver seat once a spawned vehicle finishes loading.', true),
+            T('Replace Previous Spawn', 'Automatically deletes your last spawned vehicle when spawning a new one (waits if you are still seated inside).', true),
+            A('Delete Last Spawned', 'Deletes the most recent vehicle created by the spawner.'),
+            S('Saved Garage', 'veh_garage', 'Save, respawn, or delete custom favorite vehicles across numbered garage slots.'),
+            H('Protection & Maintenance'),
+            T('Vehicle God Mode', 'Full physical + cosmetic invincibility: bulletproof tires, invincibility re-assert every 30 frames, visible-damage & CVehicleDamage hit-counter repair every 4 frames, plus deformation fix & wash polish.', false, ['v1.1 New']),
+            T('Bulletproof Tires', 'Prevents tires on your current vehicle from bursting under gunfire or spikes.'),
+            T('Keep Engine On', 'Prevents your vehicle engine from shutting off when exiting or idling.'),
+            A('Repair Vehicle', 'Fully repairs engine, chassis, glass, and deformation damage on your current vehicle.'),
+            A('Wash Vehicle', 'Immediately clears mud, dust, blood decals, and scorch marks and resets Dirt to 0%.'),
+            SL('Dirt (%)', 0, 100, 0, 5, '%', 'Sets the visual dirt level on your current vehicle from spotless (0%) to filthy (100%).', [], 'Range: 0% – 100%'),
+            A('Remove Car Trackers', 'Strips tracker mod items matching category 0x8c570222 from your vehicle and nearby pool vehicles.'),
+            T('Auto Remove Trackers', 'Periodically scans your current vehicle and removes any attached tracker automatically.'),
+            H('Customization & Controls'),
+            S('Customize', 'veh_custom', 'Overhauled upgrade studio with Quick Upgrades (Max Performance, Max All, Randomize, Reset to Stock), Live Preview on Scroll, Performance-first groups, part counts, [ON] markers & Remove/Stock row across 111 categories.', ['v1.1 New']),
+            S('Paint & RGB', 'veh_paint', 'Paint individual zones or the whole car, pick one-click Quick Paint Presets or Random Paint, or mix a custom RGB color.', ['v1.1 New']),
+            S('Driving, Boost & Gravity', 'veh_driving', 'Auto-Drive to Waypoint, Auto Flip Upright, Drift Mode, No Contact, Unlock Parked Cars, Nitro Boost (L3), Vehicle Jump (L3), R2 Boost, and Car Gravity.'),
+            S('Flying Cars', 'veh_flight', 'Turn any car into an aircraft with configurable speed and Auto-Hover.'),
+            S('Doors, Lights & Actions', 'veh_extras', 'Flip Upright, Instant Stop, Launch Upward, Spin, Disable Engine, Freeze Vehicle, Open/Close Doors, Lock Doors, and Lights Mode.')
+          ]
+        },
+        veh_spawn: {
+          title: 'Spawn Vehicle',
+          items: [
+            I('Total Vehicles', '327 models', 'In-game this menu organizes all 327 GTA VI vehicles into class submenus. Highlight any vehicle and press ✕ to stream and spawn it directly ahead (or seated inside if Spawn Inside is ON).')
+          ]
+        },
+        veh_garage: {
+          title: 'Saved Garage',
+          items: [
+            SL('Slot', 0, 9, 0, 1, '', 'Selects which saved garage slot to write, spawn, or clear.', [], 'Range: 0 – 9'),
+            A('Save Current Vehicle', 'Saves your current vehicle model into the active garage slot.'),
+            A('Spawn Saved Vehicle', 'Spawns the vehicle stored in the active garage slot.'),
+            A('Delete Saved Slot', 'Clears the saved vehicle stored in the active garage slot.')
+          ]
+        },
+        veh_custom: {
+          title: 'Customize',
+          items: [
+            H('Quick Upgrades'),
+            A('Max Upgrade Performance', 'Installs the highest tier in every Performance category (Engine, Brakes, Transmission, Suspension, Boost, Boat Engine), adds bulletproof tires, repairs, washes, and refreshes category counts.', ['v1.1 New']),
+            A('Max Upgrade All', 'Installs top-tier parts across Performance, Bodywork, Lights & Windows, Cosmetics, and Interior (safely skipping attachment-matched wheel slots), plus bulletproof tires, repair & wash.', ['v1.1 New']),
+            A('Randomize Upgrades', 'Randomly picks parts across every compatible non-wheel-matched category, then repairs and washes your vehicle.', ['v1.1 New']),
+            A('Reset Upgrades to Stock', 'Restores installed aftermarket mods back to stock/first options (keeping Wheels, Chassis, Bodyshell, Doors, and Seats intact).', ['v1.1 New']),
+            T('Live Preview on Scroll', 'Automatically applies parts on your vehicle as you scroll up and down inside a category submenu (skips the Remove/Stock row).', false, ['v1.1 New']),
+            H('Categories'),
+            I('Styles (Whole Car)', 'Preset styles', 'Applies complete factory/preset whole-car style configurations.'),
+            I('Groups (7)', '111 categories', 'Dynamic per-vehicle groups shown in Performance-first order with live category counts: Performance, Bodywork, Wheels, Lights & Windows, Cosmetics, Interior, Extras. Inside each part list, the installed mod shows a cyan [ON] tag plus a Remove / Stock row.')
+          ]
+        },
+        veh_paint: {
+          title: 'Paint & RGB',
+          items: [
+            H('Paint Zones'),
+            I('Whole Car', 'Browse paints', 'Applies the chosen finish and paint token across all body zones together.'),
+            I('Primary (Zone 1)', 'Browse paints', 'Paints Zone 1 (primary body color).'),
+            I('Secondary (Zone 2)', 'Browse paints', 'Paints Zone 2 (secondary body color).'),
+            I('Accent (Zone 3)', 'Browse paints', 'Paints Zone 3 (accent trim/stripes).'),
+            I('Trim (Zone 4)', 'Browse paints', 'Paints Zone 4 (interior/exterior trim).'),
+            I('Zone 5', 'Browse paints', 'Paints Zone 5 when supported by the current vehicle.'),
+            H('Quick Paint Presets'),
+            A('Random Paint', 'Generates a random RGB color and immediately matches & applies the closest game paint to the Target Zone.', ['v1.1 New']),
+            A('Matte Black', 'One-click preset (RGB 12, 12, 14) applied to Target Zone.', ['v1.1 New']),
+            A('Pure White', 'One-click preset (RGB 245, 245, 245) applied to Target Zone.', ['v1.1 New']),
+            A('Silver Chrome', 'One-click preset (RGB 190, 195, 205) applied to Target Zone.', ['v1.1 New']),
+            A('Crimson Red', 'One-click preset (RGB 210, 18, 28) applied to Target Zone.', ['v1.1 New']),
+            A('Vice Cyan', 'One-click preset (RGB 25, 220, 245) applied to Target Zone.', ['v1.1 New']),
+            A('Hot Pink', 'One-click preset (RGB 255, 45, 165) applied to Target Zone.', ['v1.1 New']),
+            A('Gold', 'One-click preset (RGB 215, 170, 35) applied to Target Zone.', ['v1.1 New']),
+            A('Midnight Blue', 'One-click preset (RGB 18, 40, 145) applied to Target Zone.', ['v1.1 New']),
+            H('Custom RGB Mixer'),
+            SL('Red', 0, 255, 255, 5, '', 'Red channel for nearest-paint RGB matching.', [], 'Range: 0 – 255'),
+            SL('Green', 0, 255, 0, 5, '', 'Green channel for nearest-paint RGB matching.', [], 'Range: 0 – 255'),
+            SL('Blue', 0, 255, 0, 5, '', 'Blue channel for nearest-paint RGB matching.', [], 'Range: 0 – 255'),
+            O('Target Zone', ['Whole body','Zone 1','Zone 2','Zone 3','Zone 4','Zone 5'], 0, 'Selects which zone receives Quick Paint Presets and Custom RGB.'),
+            A('Apply Custom RGB', 'Scans the vehicle paint registry for the closest weighted RGB match and applies it immediately.')
+          ]
+        },
+        veh_driving: {
+          title: 'Driving, Boost & Gravity',
+          items: [
+            H('Handling & Assists'),
+            T('Auto-Drive to Waypoint', 'Tasks your character to drive the current vehicle toward the active map waypoint automatically.'),
+            T('Auto Flip Upright', 'Automatically rights your vehicle whenever it rolls upside down.'),
+            T('Drift Mode', 'Reduces tire grip for extended sideways slides and controlled drifting.'),
+            T('No Contact (Ghost)', 'Disables collisions against other vehicles/entities for ghost driving.'),
+            T('Unlock Parked Cars', 'Forces nearby locked parked vehicles open so you can enter them freely.'),
+            H('Boost & Physics'),
+            T('Nitro Boost (L3)', 'Press L3 while driving to trigger a forward speed boost.'),
+            T('Vehicle Jump (L3)', 'Press L3 while driving to launch the vehicle upward on hydraulics.'),
+            SL('R2 Boost (km/h)', 0, 300, 0, 20, ' km/h', 'Adds forward acceleration boost while holding R2.', [], 'Range: 0 – 300'),
+            O('Car Gravity', ['Normal','Low','Zero','Heavy'], 0, 'Overrides gravity behavior applied to your current vehicle.')
+          ]
+        },
+        veh_flight: {
+          title: 'Flying Cars',
+          items: [
+            T('Flying Cars', 'Enables full aerial flight control for whichever vehicle you are driving.'),
+            SL('Flight Speed', 10, 150, 45, 5, '', 'Controls cruising thrust speed while Flying Cars is active.', [], 'Range: 10 – 150'),
+            T('Auto-Hover', 'Holds altitude automatically when you release vertical input.')
+          ]
+        },
+        veh_extras: {
+          title: 'Doors, Lights & Actions',
+          items: [
+            H('Actions'),
+            A('Flip Upright', 'Immediately snaps your current vehicle upright on all four wheels.'),
+            A('Instant Stop', 'Zeroes linear and angular velocity immediately.'),
+            A('Launch Upward', 'Applies a vertical impulse launching your current vehicle into the air.'),
+            A('Spin Vehicle', 'Applies high angular yaw velocity to spin your vehicle in place.'),
+            A('Disable Engine', 'Turns off the vehicle engine immediately.'),
+            T('Freeze Vehicle', 'Locks your vehicle position and physics completely in place.'),
+            H('Doors & Lights'),
+            A('Open All Doors', 'Swings open all doors, hood, and trunk on your current vehicle.'),
+            A('Close All Doors', 'Shuts all open doors, hood, and trunk.'),
+            T('Lock Doors', 'Locks doors on your current vehicle.'),
+            O('Lights Mode', ['Default','Off','On','Force'], 0, 'Overrides headlight state on your current vehicle.')
+          ]
+        },
+        teleport: {
+          title: 'Teleport',
+          items: [
+            H('Quick Teleport'),
+            A('Teleport to Waypoint', 'Streams terrain collision and teleports you (or your vehicle) directly to your active map waypoint.'),
+            T('Auto Teleport to Waypoint', 'Automatically teleports to any new waypoint you place on the map.'),
+            A('Teleport to Objective', 'Teleports straight to the active mission objective blip.'),
+            S('Short Teleports', 'tp_short', 'Quick forward hops, vertical altitude jumps, and 4 km space launch.'),
+            A('Save Current Position', 'Saves your current coordinates for quick return teleporting.'),
+            H('Vehicles'),
+            O('Nearest Vehicle', ['Warp In','Bring'], 0, 'Jump into the nearest vehicle or pull it to your location.'),
+            O('Last Used Vehicle', ['Warp In','Bring'], 0, 'Jump into or retrieve your last driven vehicle.'),
+            S('Personal Vehicles', 'tp_personal', 'Lists tracked personal vehicles currently active in the world pool.'),
+            H('Locations'),
+            S('Places', 'tp_places', 'Categorized curated Leonida map locations with game label lookups.'),
+            S('Secrets', 'tp_secrets', '566 categorized secret & collectible locations across Leonida.'),
+            S('Hidden IPLs & Interiors', 'tp_ipls', 'Load, unload, and teleport across 16 verified IPL / Interior sets.')
+          ]
+        },
+        tp_short: {
+          title: 'Short Teleports',
+          items: [
+            SL('Forward Distance (m)', 5, 200, 25, 5, 'm', 'Distance forward used by Teleport Forward.', [], 'Range: 5m – 200m'),
+            A('Teleport Forward', 'Blinks forward along your heading by Forward Distance.'),
+            SL('Up Altitude (m)', 10, 500, 100, 10, 'm', 'Vertical height offset used by Teleport Up.', [], 'Range: 10m – 500m'),
+            A('Teleport Up', 'Lifts your character or vehicle upward by Up Altitude.'),
+            A('Teleport to Space (4 km)', 'Teleports 4,000 meters straight into the upper atmosphere.')
+          ]
+        },
+        tp_personal: {
+          title: 'Personal Vehicles',
+          items: [
+            I('Live Pool Scan', 'Up to 16 tracked', 'Displays your active personal vehicles from the parked blip pool so you can teleport directly to them.')
+          ]
+        },
+        tp_places: {
+          title: 'Places',
+          items: [
+            I('Curated Locations', 'Categorized', 'Organized categories of landmarks, interiors, POIs, and fast-travel destinations around Leonida.')
+          ]
+        },
+        tp_secrets: {
+          title: 'Secrets',
+          items: [
+            I('Secret Locations', '566 entries', 'Categorized database of 566 secret spots and collectibles across the map.')
+          ]
+        },
+        tp_ipls: {
+          title: 'Hidden IPLs & Interiors',
+          items: IPLS.map((nm, i) => A(nm, `Streams/requests interior or area IPL set "${nm}" using verified 01.003.001 IPL hashes.`, [], `Set ${i + 1} of 16`))
+        },
+        wanted: {
+          title: 'Police & Wanted',
+          items: [
+            I('Status', 'Lv 0 | Wanted 0', 'Displays live Criminal Profile level and active Wanted star count pulled every 16 frames.'),
+            H('Wanted Level'),
+            SL('Wanted Level', 0, 6, 0, 1, ' ★', 'Sets Wanted stars from 0 to 6 via native SET_PLAYER_WANTED_LEVEL with guarded state fallback. No forced 30-frame lock loop so stars decay naturally.', ['v1.1 Fixed', 'Story Unlock'], 'Range: 0 – 6'),
+            T('Never Wanted', 'Keeps Wanted stars cleared and suppresses active police response state and linked CP heat.', false, ['v1.1 Fixed']),
+            A('Clear Wanted Stars', 'Immediately clears stars, response state (wanted+0x5f04), and linked Criminal Profile heat (cp+0xb214).', ['v1.1 Fixed']),
+            A('Set 5 Stars', 'Temporarily disables Never Wanted if on, raises max wanted level if needed, and sets Wanted Level to 5.', ['v1.1 Fixed', 'Story Unlock']),
+            H('Criminal Profile'),
+            O('Target Character', ['Jason','Lucia','Both'], 2, 'Selects which protagonist stat hash receives Criminal Profile updates.'),
+            O('Profile Level', ['Lv 0','Lv 1','Lv 2','Lv 3'], 0, 'Adjusts the Criminal Profile level stat for the selected protagonist.', ['Story Unlock']),
+            T('Lock Profile', 'Only when ON does ViceOverlay re-link/maintain Criminal Profile every 15 frames — keeping it OFF prevents mission conflicts (e.g. Mandy rent collection).', false, ['v1.1 Fixed']),
+            A('Clear Criminal Profile', 'Clears active Criminal Profile entries for the player ped and resets heat.')
+          ]
+        },
+        money: {
+          title: 'Money',
+          items: [
+            I('Current Cash', '$150,020,000', 'Reads total cash live via GAME_GET_INV_TOTAL_CASH across all active protagonist currency accounts (example balance shown).'),
+            T('Lock Cash', 'Freezes your current cash balance every 8 frames using native inventory add/remove deltas and resets cleanly when toggled OFF or changed manually.', false, ['v1.1 Fixed']),
+            H('Add Cash'),
+            A('+$1,000', 'Adds $1,000 via GAME_INV_ADD_ITEM (reason 0x694cf143 HUD event) with wallet (0xf8248dc6) / bank (0xce548cf5) fallback.', ['v1.1 Fixed']),
+            A('+$10,000', 'Adds $10,000 via native inventory transaction + wallet/bank slot-aware fallback.', ['v1.1 Fixed']),
+            A('+$100,000', 'Adds $100,000 via native inventory transaction + wallet/bank slot-aware fallback.', ['v1.1 Fixed']),
+            A('+$1,000,000', 'Adds $1,000,000 via native inventory transaction + wallet/bank slot-aware fallback.', ['v1.1 Fixed']),
+            A('+$10,000,000', 'Adds $10,000,000 via native inventory transaction + wallet/bank slot-aware fallback.', ['v1.1 Fixed']),
+            H('Remove Cash'),
+            A('-$1,000', 'Removes $1,000 via GAME_INV_REMOVE_ITEM_AUTO with wallet/bank clamping fallback.', ['v1.1 Fixed']),
+            A('-$10,000', 'Removes $10,000 via native inventory removal with wallet/bank clamping fallback.', ['v1.1 Fixed']),
+            A('-$100,000', 'Removes $100,000 via native inventory removal with wallet/bank clamping fallback.', ['v1.1 Fixed']),
+            A('-$1,000,000', 'Removes $1,000,000 via native inventory removal with wallet/bank clamping fallback.', ['v1.1 Fixed']),
+            A('Clear All Cash', 'Removes the full balance via GAME_INV_REMOVE_ITEM_AUTO and zeroes any remaining 0x7c407083 cash stacks to cleanly hit $0.', ['v1.1 Fixed'])
+          ]
+        },
+        peds: {
+          title: 'Peds & Animals',
+          items: [
+            H('Spawning'),
+            S('Animal Spawner', 'animals', 'Spawn any of 12 verified live animals and pets directly in front of your character.'),
+            H('Nearby Peds'),
+            A('Freeze Nearby Peds', 'Enables continuous Freeze maintenance every 8 frames on NPCs within 50m (clears tasks, zeroes velocity, freezes position).', ['v1.1 Fixed']),
+            A('Unfreeze Nearby Peds', 'Turns off continuous Freeze maintenance and unfreezes nearby NPCs.'),
+            A('Calm / Clear Tasks', 'Clears combat/flee tasks on nearby NPCs within 50m so they calm down.'),
+            A('Bring In Front', 'Teleports nearby NPCs within 50m into a cluster directly ahead of you.'),
+            A('Launch Nearby Peds', 'Launches nearby NPCs within 50m skyward with upward impulse.'),
+            A('Clear Nearby', 'Clears and resets nearby non-player peds in range.'),
+            A('Delete Nearby Peds', 'Deletes nearby NPCs within 50m using the fixed entity type 3 check.', ['v1.1 Fixed']),
+            H('Gore Actions'),
+            A('Pop Nearby Heads', 'Triggers Mode 1 dismemberment requests (fixed packed ID mask, vectors & 0x3 flags) on nearby peds.', ['v1.1 Fixed']),
+            A('Explode & Decapitate Heads', 'Triggers combined explosive + Mode 1 dismemberment requests on nearby peds.', ['v1.1 Fixed'])
+          ]
+        },
+        animals: {
+          title: 'Animal Spawner',
+          items: ANIMALS.map((nm, i) => A(nm, `Streams and spawns a live ${nm} using verified kModels indices in front of your player.`, [], `Animal ${i + 1} of 12`))
+        },
+        spooner: {
+          title: 'Objects & Spooner',
+          items: [
+            H('Spawn'),
+            S('Spawn Props', 'props', 'Spawn any of 16 verified pool[4] world object/prop hashes directly ahead of your character.'),
+            A('Clone Nearest World Prop', 'Finds the nearest world object and spawns an identical clone at your position.'),
+            H('Last Prop'),
+            T('Freeze Spawned Props', 'Locks physics on spawned props so barriers, walls, and beams stay suspended in place.'),
+            A('Rotate Last 90 deg', 'Rotates your most recently spawned prop by 90 degrees.'),
+            A('Delete Last Prop', 'Deletes your most recently spawned prop.')
+          ]
+        },
+        props: {
+          title: 'Spawn Props',
+          items: PROPS.map((nm, i) => A(nm, `Spawns verified CObject prop "${nm}" from pool[4] ahead of your player.`, [], `Prop ${i + 1} of 16`))
+        },
+        world: {
+          title: 'World & Missions',
+          items: [
+            H('Environment'),
+            S('Weather', 'weather', 'Pick from 14 weather presets, hold picked weather, adjust Waves & wind, and change Clouds.'),
+            S('Time', 'time', 'Sync clock to PS5 console time, set Hour/Minute manually, freeze clock, or jump to 7 presets.'),
+            S('Water', 'water', 'Adjust flood Water level, Water look, Wave height, and Walk on Water.'),
+            T('City Blackout', 'Overrides world lighting via GAME_BLACKOUT_GLOBAL to plunge the city into darkness.'),
+            H('Chaos & Missions'),
+            S('Fun & Chaos', 'chaos', 'Chaos Mode, Whirlwind (Cars), Black Hole, Magnetic Field, Dancing Cars, Horn Clears Way (L3), No Gravity Nearby & one-shot car launches.'),
+            S('Story & Map', 'story', 'Auto Story Advance, Advance Current Objective, Clear Hostiles, Keep Map Revealed & Unlock All Map Discovery.')
+          ]
+        },
+        weather: {
+          title: 'Weather',
+          items: [
+            A('Natural weather', 'Clears forced weather overrides so dynamic weather resumes.'),
+            T('Hold the picked weather', 'Locks the chosen weather preset so the engine does not transition away.', true),
+            O('Waves & wind', ['Default','Calm','Breezy','Storm','Hurricane'], 0, 'Overrides wind speed and ocean wave intensity.'),
+            O('Clouds', ['Default','Clear','Scattered','Heavy','Storm'], 0, 'Switches the sky cloud preset row.'),
+            H('Weather'),
+            ...['Sunny','Clear','Clouds','Overcast','Dark overcast','Misty','Fog','Drizzle','Shower','Rain','Thunder','Thunderstorm','Hurricane','Sandstorm'].map(w =>
+              A(w, `Applies the "${w}" weather preset hash immediately.`)
+            )
+          ]
+        },
+        time: {
+          title: 'Time',
+          items: [
+            T('Sync with console clock', 'Synchronizes in-game clock time with your PS5 system clock.'),
+            I('Console time', 'Live readout', 'Shows local PS5 time read via sceKernelConvertUtcToLocaltime.'),
+            SL('Hour', 0, 23, 12, 1, 'h', 'Sets the in-game clock hour (0–23).', [], 'Range: 0 – 23'),
+            SL('Minute', 0, 59, 0, 5, 'm', 'Sets the in-game clock minute (0–59).', [], 'Range: 0 – 59'),
+            T('Freeze time', 'Prevents the in-game clock from advancing.'),
+            A('+1 hour', 'Advances world time by one hour.'),
+            A('-1 hour', 'Rewinds world time by one hour.'),
+            H('Presets'),
+            ...['Midnight 00:00','Dawn 05:00','Morning 08:00','Noon 12:00','Afternoon 16:00','Sunset 19:00','Night 22:00'].map(p =>
+              A(p, `Sets the in-game clock directly to ${p}.`)
+            )
+          ]
+        },
+        water: {
+          title: 'Water',
+          items: [
+            SL('Water level (m)', -50, 200, 0, 5, 'm', 'Raises or lowers the global flood height (GAME_FLOOD_HEIGHT).', [], 'Range: -50m – 200m'),
+            O('Water look', ['Default','Calm','Clear','Dark'], 0, 'Changes water surface appearance preset.'),
+            SL('Wave height', 0, 20, 1, 1, '', 'Overrides ocean wave height multiplier.', [], 'Range: 0 – 20'),
+            T('Walk on Water', 'Creates collision beneath your feet so you can walk and run across ocean water.')
+          ]
+        },
+        chaos: {
+          title: 'Fun & Chaos',
+          items: [
+            H('Active Chaos'),
+            T('Chaos Mode', 'Activates chaotic world physics and vehicle mayhem around you.'),
+            T('Whirlwind (Cars)', 'Spins nearby vehicles upward into a swirling vortex.'),
+            T('Black Hole', 'Pulls nearby vehicles forcefully inward toward a single point.'),
+            T('Magnetic Field', 'Attracts nearby metallic vehicles toward your player.'),
+            T('Dancing Cars', 'Makes nearby vehicles bounce and hop rhythmically.'),
+            T('Horn Clears Way (L3)', 'Pressing L3 blasts nearby traffic out of your path.'),
+            T('No Gravity Nearby', 'Disables gravity on nearby vehicles so they float upward.'),
+            H('One-Shot Actions'),
+            A('Launch Cars Skyward', 'Immediately rockets nearby vehicles straight into the sky.'),
+            A('Impact Strike Waypoint', 'Drops an explosive impact strike at your active map waypoint.'),
+            A('Throw Nearby Cars', 'Flings nearby vehicles radially outward away from you.')
+          ]
+        },
+        story: {
+          title: 'Story & Map',
+          items: [
+            H('Missions'),
+            T('Auto Story Advance', 'Automatically progresses active story objectives when enabled.'),
+            A('Advance Current Objective', 'Attempts to advance the current story/mission objective state.'),
+            A('Clear Hostiles', 'Clears nearby hostile targets tied to the encounter.'),
+            H('Map Discovery'),
+            T('Keep Map Revealed', 'Continuously suppresses minimap fog-of-war so the whole map stays visible.'),
+            A('Unlock All Map Discovery', 'Reveals all minimap fog-of-war regions immediately.')
+          ]
+        },
+        visuals: {
+          title: 'Visuals & Settings',
+          items: [
+            H('Display & Camera'),
+            S('Camera & HUD', 'cam_hud', 'Free Camera, FOV slider, Show Coords overlay, live coordinates readout, and menu version (v1.1 beta).'),
+            S('NPC ESP', 'esp', '3D ped ESP with snap lines, bounding boxes, skeletons, head circles, custom colors, distance, and animal/dead filters.'),
+            S('Post Effects', 'postfx', 'Browse 377 post-processing effects (196 screen, 173 camera & grading, 8 fog & haze) plus vignette, dark edges, DoF, and lens flare toggles.'),
+            H('Tools'),
+            S('Notifications', 'notify', 'Test and trigger GTA VI native help text, right-hand tickers, toasts, banners, central messages, and objective text.'),
+            S('Debug & Preview', 'debug', 'Overlay UI preview controls, 31 header/footer/option fonts, 68 HUD sounds, 1,609 blip sprites, 54 image dicts, and 36 animations.')
+          ]
+        },
+        cam_hud: {
+          title: 'Camera & HUD',
+          items: [
+            T('Free Camera', 'Detaches a scripted free-roam camera so you can fly around for screenshots and cinematics.'),
+            SL('Camera FOV', 20, 110, 50, 5, '°', 'Adjusts the camera field of view in degrees.', [], 'Range: 20° – 110°'),
+            T('Show Coords', 'Displays your live X / Y / Z coordinates on screen.'),
+            I('Coordinates', '0.0, 0.0, 0.0', 'Live world coordinates updated continuously during gameplay.'),
+            I('Version', 'v1.1 beta', 'Currently loaded ViceOverlay payload version.')
+          ]
+        },
+        esp: {
+          title: 'NPC ESP',
+          items: [
+            T('NPC ESP', 'Enables 3D screen-space ESP overlays drawn over nearby peds.'),
+            H('Parts'),
+            T('Snap lines', 'Draws tracer lines from the anchor point to each NPC.', true),
+            T('Box', 'Draws bounding boxes around detected NPCs.', true),
+            T('Skeleton', 'Draws bone-to-bone skeleton overlays on NPCs.', true),
+            T('Head circle', 'Draws a circle highlight over each NPC head.', true),
+            H('Look'),
+            O('Snap line colour', ['Cyan','Pink','White','Green','Red'], 0, 'Selects color for ESP snap lines.'),
+            O('Box colour', ['Pink','Cyan','White','Green','Red'], 1, 'Selects color for ESP bounding boxes.'),
+            O('Skeleton colour', ['Cyan','Pink','White','Green','Red'], 0, 'Selects color for ESP skeleton lines.'),
+            SL('Line thickness (px)', 1, 6, 2, 1, 'px', 'Stroke thickness in pixels for ESP lines and boxes.', [], 'Range: 1px – 6px'),
+            H('Filter'),
+            T('Animals too', 'Includes animals in ESP detection.'),
+            T('Dead NPCs too', 'Includes deceased peds in ESP detection.'),
+            T('Only NPCs on screen', 'Hides off-screen NPCs to reduce screen clutter.', true),
+            SL('Max distance (m)', 20, 300, 100, 10, 'm', 'Maximum range in meters to draw ESP overlays.', [], 'Range: 20m – 300m'),
+            H('Sync'),
+            T('Anchor to the world', 'Stabilizes ESP drawing against camera motion.', true),
+            SL('Lag compensation (frames)', 0, 20, 10, 1, 'f', 'Fine-tunes frame lead compensation for ESP projection.', [], 'Range: 0 – 20')
+          ]
+        },
+        postfx: {
+          title: 'Post Effects',
+          items: [
+            A('Clear effect', 'Clears any active post-processing screen effect immediately.'),
+            I('Screen effects', '196 presets', 'Full list of 196 native screen post-effects.'),
+            I('Camera & grading', '173 presets', 'Full list of 173 camera color-grading presets.'),
+            I('Fog & haze', '8 presets', 'Atmosphere, fog, and haze override presets.'),
+            H('Lens & screen'),
+            T('No vignette', 'Disables edge vignette darkening across the viewport.'),
+            T('No dark edges', 'Removes screen-border darkening overlays.'),
+            T('No depth of field', 'Disables camera depth-of-field blur.'),
+            T('No lens flare', 'Disables bright camera lens flare glares.')
+          ]
+        },
+        notify: {
+          title: 'Notifications',
+          items: [
+            H('Help (top left)'),
+            A('Help text', 'Displays a sample native top-left help prompt.'),
+            A('Help text, timed 10 s', 'Displays a timed 10-second help prompt.'),
+            H('Feed (right)'),
+            A('Ticker', 'Pushes a sample feed ticker message on the right side of the HUD.'),
+            A('Toast', 'Displays a standard native toast notification.'),
+            A('Toast, skinny', 'Displays a compact single-line toast notification.'),
+            A('Toast, special', 'Displays a highlighted special toast notification.'),
+            H('Centre'),
+            A('Game update banner', 'Triggers the centered game update banner.'),
+            A('Central message', 'Triggers a centered overlay message.'),
+            H('Bottom'),
+            A('Objective text', 'Displays sample mission objective text at the bottom.'),
+            H('Clear'),
+            A('Clear help and objective', 'Clears active help prompts and bottom objective text.')
+          ]
+        },
+        debug: {
+          title: 'Debug & Preview',
+          items: [
+            I('Preview', 'Widget gallery', 'Interactive UI gallery testing toggles, sliders, option lists, actions, and nested menus.'),
+            I('Notification Menu', '15 actions', 'Quick link to native HUD notification tests.'),
+            I('ESP', '19 options', 'Quick link to NPC ESP settings.'),
+            H('Fonts'),
+            I('Header font', '31 fonts', 'Choose any of 31 GTA VI Scaleform fonts for the ViceOverlay header.'),
+            I('Footer font', '31 fonts', 'Choose any of 31 GTA VI Scaleform fonts for the footer.'),
+            I('Options font', '31 fonts', 'Choose any of 31 GTA VI Scaleform fonts for menu rows.'),
+            H('Media'),
+            I('Sounds', '68 HUD sounds', 'Preview 68 named GTA VI HUD audio hashes directly through GAME_PLAY_SOUND.'),
+            I('Textures', '1,609 blips · 54 dicts', 'Browse 1,609 blip sprites, 54 image dictionaries (887 textures), and 36 animated entries.')
+          ]
+        }
+      };
+
+      const state = { page: 'main', sel: 0, stack: [], vals: {} };
+      const elHud = document.getElementById('vo-hud');
+      const elTitle = document.getElementById('vo-title');
+      const elCounter = document.getElementById('vo-counter');
+      const elList = document.getElementById('vo-list');
+      const elTopBack = document.getElementById('vo-top-back');
+      const elCrumb = document.getElementById('insp-crumb');
+      const elITitle = document.getElementById('insp-title');
+      const elIType = document.getElementById('insp-type');
+      const elITags = document.getElementById('insp-tags');
+      const elIDesc = document.getElementById('insp-desc');
+      const elIMeta = document.getElementById('insp-meta');
+      const elOpenSub = document.getElementById('insp-open-sub');
+      const elChips = document.getElementById('insp-chips');
+      const elSearch = document.getElementById('insp-search');
+      const elResults = document.getElementById('insp-results');
+
+      const keyFor = (pg, i) => pg + ':' + i;
+      const getVal = (pg, i, item) => {
+        const k = keyFor(pg, i);
+        if (!(k in state.vals)) {
+          if (item.t === 'tog') state.vals[k] = !!item.def;
+          else if (item.t === 'sld') state.vals[k] = item.val;
+          else if (item.t === 'opt') state.vals[k] = item.idx || 0;
+        }
+        return state.vals[k];
+      };
+      const firstSelectable = (pg) => {
+        const items = PAGES[pg].items;
+        const idx = items.findIndex(it => it.t !== 'hdr');
+        return idx < 0 ? 0 : idx;
+      };
+      const typeLabel = (t) => ({ sub:'Submenu', tog:'Toggle', act:'Action', sld:'Slider', opt:'Option List', inf:'Info' }[t] || t);
+
+      /* Build flat search index */
+      const searchIndex = [];
+      const pageParent = {};
+      Object.entries(PAGES).forEach(([pid, p]) => {
+        p.items.forEach((it, idx) => {
+          if (it.t === 'sub' && it.target && !pageParent[it.target]) pageParent[it.target] = pid;
+          if (it.t !== 'hdr') {
+            searchIndex.push({ pid, idx, lbl: it.lbl, desc: it.desc || '', pageTitle: p.title, hay: (it.lbl + ' ' + (it.desc || '') + ' ' + p.title).toLowerCase() });
+          }
+        });
+      });
+
+      const buildBreadcrumb = (pg) => {
+        const chain = [];
+        let cur = pg, guard = 0;
+        while (cur && guard++ < 8) {
+          chain.unshift(PAGES[cur] ? PAGES[cur].title : cur);
+          if (cur === 'main') break;
+          cur = pageParent[cur] || 'main';
+        }
+        return chain;
+      };
+
+      const renderChips = () => {
+        elChips.replaceChildren();
+        PAGES.main.items.forEach((it) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'insp-chip' + ((state.page === it.target || buildBreadcrumb(state.page).includes(it.lbl)) ? ' active' : '');
+          btn.textContent = it.lbl;
+          btn.addEventListener('click', () => jumpToPage(it.target));
+          elChips.append(btn);
+        });
+      };
+
+      const renderInspector = () => {
+        const page = PAGES[state.page];
+        const item = page.items[state.sel];
+        if (!item) return;
+        const crumb = buildBreadcrumb(state.page);
+        elCrumb.textContent = [...crumb, item.lbl].join(' › ');
+        elITitle.textContent = item.lbl;
+        elIType.textContent = typeLabel(item.t);
+        elITags.replaceChildren();
+        (item.tags || []).forEach(tg => {
+          const sp = document.createElement('span');
+          const lc = tg.toLowerCase();
+          sp.className = 'insp-badge ' + (lc.includes('new') ? 'new' : lc.includes('fix') ? 'fix' : 'unlock');
+          sp.textContent = tg;
+          elITags.append(sp);
+        });
+        elIDesc.textContent = item.desc || 'Menu item inside ViceOverlay.';
+
+        const lines = [];
+        if (item.t === 'sub') {
+          const sub = PAGES[item.target];
+          lines.push(`<strong>Action on ✕:</strong> Opens submenu <code>${sub ? sub.title : item.target}</code> (${sub ? sub.items.filter(x => x.t !== 'hdr').length : 0} options)`);
+          elOpenSub.style.display = 'inline-flex';
+          elOpenSub.textContent = `Open "${sub ? sub.title : item.lbl}" ✕`;
+          elOpenSub.onclick = () => enterSub(item.target);
+        } else {
+          elOpenSub.style.display = 'none';
+        }
+        if (item.t === 'tog') {
+          lines.push(`<strong>Preview state:</strong> ${getVal(state.page, state.sel, item) ? 'ON' : 'OFF'} (press ✕ or ◀/▶ to preview toggle)`);
+        } else if (item.t === 'sld') {
+          lines.push(`<strong>Preview value:</strong> ${getVal(state.page, state.sel, item)}${item.unit || ''} &nbsp;·&nbsp; Range: ${item.min}–${item.max} (step ${item.step})`);
+        } else if (item.t === 'opt') {
+          lines.push(`<strong>Options:</strong> ${item.opts.join(' · ')} (selected: <strong>${item.opts[getVal(state.page, state.sel, item)]}</strong>)`);
+        } else if (item.t === 'inf') {
+          lines.push(`<strong>Sample / Value:</strong> ${item.val}`);
+        } else if (item.t === 'act') {
+          lines.push(`<strong>Behavior:</strong> One-shot action in-game (read-only preview on web — no action executed)`);
+        }
+        if (item.meta) lines.push(`<strong>Details:</strong> ${item.meta}`);
+        elIMeta.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+        renderChips();
+      };
+
+      const render = () => {
+        const page = PAGES[state.page];
+        elTitle.textContent = page.title;
+        elTopBack.style.display = state.stack.length ? 'inline-flex' : 'none';
+        const selectable = page.items.map((it, i) => it.t !== 'hdr' ? i : -1).filter(i => i >= 0);
+        const pos = Math.max(1, selectable.indexOf(state.sel) + 1);
+        elCounter.textContent = `${pos} / ${selectable.length}`;
+        elList.replaceChildren();
+        page.items.forEach((it, idx) => {
+          if (it.t === 'hdr') {
+            const d = document.createElement('div');
+            d.className = 'vo-row hdr';
+            d.textContent = it.lbl;
+            elList.append(d);
+            return;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'vo-row' + (idx === state.sel ? ' sel' : '');
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', idx === state.sel ? 'true' : 'false');
+          const lbl = document.createElement('span');
+          lbl.className = 'vo-row-lbl';
+          lbl.textContent = it.lbl;
+          btn.append(lbl);
+
+          const right = document.createElement('span');
+          right.className = 'vo-row-right';
+          if (it.t === 'sub') {
+            right.innerHTML = '<span class="vo-arrow">›</span>';
+          } else if (it.t === 'tog') {
+            const tog = document.createElement('span');
+            tog.className = 'vo-tog' + (getVal(state.page, idx, it) ? ' on' : '');
+            right.append(tog);
+          } else if (it.t === 'sld') {
+            const v = getVal(state.page, idx, it);
+            const pct = Math.max(0, Math.min(100, ((v - it.min) / Math.max(1, it.max - it.min)) * 100));
+            const wrap = document.createElement('span');
+            wrap.className = 'vo-slider-wrap';
+            wrap.innerHTML = `<span class="vo-slider-track"><span class="vo-slider-fill" style="width:${pct}%"></span></span><span class="vo-val">${v}${it.unit || ''}</span>`;
+            right.append(wrap);
+          } else if (it.t === 'opt') {
+            const sp = document.createElement('span');
+            sp.className = 'vo-opt';
+            sp.textContent = `‹ ${it.opts[getVal(state.page, idx, it)]} ›`;
+            right.append(sp);
+          } else if (it.t === 'inf') {
+            const sp = document.createElement('span');
+            sp.className = 'vo-inf';
+            sp.textContent = it.val;
+            right.append(sp);
+          }
+          btn.append(right);
+          btn.addEventListener('click', () => {
+            if (state.sel === idx && it.t === 'sub') enterSub(it.target);
+            else if (state.sel === idx && it.t === 'tog') { adjust(1); }
+            else { state.sel = idx; render(); }
+          });
+          btn.addEventListener('dblclick', () => {
+            if (it.t === 'sub') enterSub(it.target);
+          });
+          elList.append(btn);
+        });
+        const activeBtn = elList.querySelector('.vo-row.sel');
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+        renderInspector();
+      };
+
+      const move = (dir) => {
+        const items = PAGES[state.page].items;
+        let idx = state.sel;
+        for (let i = 0; i < items.length; i++) {
+          idx = (idx + dir + items.length) % items.length;
+          if (items[idx].t !== 'hdr') { state.sel = idx; render(); return; }
+        }
+      };
+
+      const adjust = (dir) => {
+        const it = PAGES[state.page].items[state.sel];
+        if (!it) return;
+        const k = keyFor(state.page, state.sel);
+        if (it.t === 'tog') { state.vals[k] = !getVal(state.page, state.sel, it); render(); }
+        else if (it.t === 'sld') {
+          let v = getVal(state.page, state.sel, it) + dir * it.step;
+          v = Math.max(it.min, Math.min(it.max, v));
+          state.vals[k] = v;
+          render();
+        } else if (it.t === 'opt') {
+          const n = it.opts.length;
+          state.vals[k] = (getVal(state.page, state.sel, it) + dir + n) % n;
+          render();
+        }
+      };
+
+      const enterSub = (target) => {
+        if (!PAGES[target]) return;
+        state.stack.push({ page: state.page, sel: state.sel });
+        state.page = target;
+        state.sel = firstSelectable(target);
+        render();
+      };
+
+      const goBack = () => {
+        if (!state.stack.length) return;
+        const prev = state.stack.pop();
+        state.page = prev.page;
+        state.sel = prev.sel;
+        render();
+      };
+
+      const goHome = () => {
+        state.stack = [];
+        state.page = 'main';
+        state.sel = 0;
+        render();
+      };
+
+      const jumpToPage = (target, selIdx) => {
+        if (!PAGES[target]) return;
+        state.stack = target === 'main' ? [] : [{ page: 'main', sel: Math.max(0, PAGES.main.items.findIndex(x => x.target === target)) }];
+        state.page = target;
+        state.sel = (typeof selIdx === 'number' && PAGES[target].items[selIdx]) ? selIdx : firstSelectable(target);
+        render();
+      };
+
+      document.getElementById('btn-up').onclick = () => move(-1);
+      document.getElementById('btn-down').onclick = () => move(1);
+      document.getElementById('btn-left').onclick = () => adjust(-1);
+      document.getElementById('btn-right').onclick = () => adjust(1);
+      document.getElementById('btn-ok').onclick = () => {
+        const it = PAGES[state.page].items[state.sel];
+        if (it && it.t === 'sub') enterSub(it.target);
+        else adjust(1);
+      };
+      document.getElementById('btn-back').onclick = goBack;
+      elTopBack.onclick = goBack;
+      document.getElementById('btn-home').onclick = goHome;
+
+      elHud.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); adjust(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); adjust(1); }
+        else if (e.key === 'Enter') {
+          e.preventDefault();
+          const it = PAGES[state.page].items[state.sel];
+          if (it && it.t === 'sub') enterSub(it.target);
+          else adjust(1);
+        } else if (e.key === 'Backspace' || e.key === 'Escape') {
+          e.preventDefault();
+          goBack();
+        }
+      });
+
+      /* Category cards jump straight into Explorer */
+      document.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          jumpToPage(btn.getAttribute('data-jump'));
+          document.getElementById('menu-explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      /* Instant search */
+      elSearch.addEventListener('input', () => {
+        const q = elSearch.value.trim().toLowerCase();
+        elResults.replaceChildren();
+        if (!q) { elResults.classList.remove('open'); return; }
+        const hits = searchIndex.filter(x => x.hay.includes(q)).slice(0, 18);
+        if (!hits.length) {
+          const empty = document.createElement('div');
+          empty.className = 'insp-res-item';
+          empty.innerHTML = '<span class="insp-res-path">No matching mods found</span>';
+          elResults.append(empty);
+        } else {
+          hits.forEach(h => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'insp-res-item';
+            b.innerHTML = `<span class="insp-res-name"></span><span class="insp-res-path"></span>`;
+            b.children[0].textContent = h.lbl;
+            b.children[1].textContent = h.pageTitle;
+            b.addEventListener('click', () => {
+              elResults.classList.remove('open');
+              elSearch.value = '';
+              jumpToPage(h.pid, h.idx);
+            });
+            elResults.append(b);
+          });
+        }
+        elResults.classList.add('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.insp-search-bar')) elResults.classList.remove('open');
+      });
+
+      render();
+    })();
+  </script>
+
+  <script>
+    /* ================= Synced Discord Releases ================= */
     (async()=>{const container=document.getElementById('releases'),sync=document.getElementById('release-sync'),dialog=document.getElementById('discord-modal'),close=document.getElementById('discord-close');if(close&&dialog)close.addEventListener('click',()=>dialog.close());const status=(text,kind='')=>{container.replaceChildren();const p=document.createElement('p');p.className='release-status'+(kind?' '+kind:'');p.textContent=text;container.append(p)};const setSync=d=>{const date=new Date(d);sync.textContent='Synced from Discord · '+(Number.isNaN(date.getTime())?'just now':date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))};const formatSize=bytes=>{const n=Number(bytes);if(!Number.isFinite(n)||n<0)return 'size unavailable';if(n>=1048576)return (n/1048576).toFixed(2)+' MiB';if(n>=1024)return (n/1024).toFixed(1)+' KiB';return n+' B'};const popup=a=>{if(dialog)a.addEventListener('click',()=>{setTimeout(()=>{if(!dialog.open)dialog.showModal()},200)})};try{const response=await fetch('releases.json',{cache:'no-store'});if(!response.ok)throw new Error('fetch');const data=await response.json();setSync(data.generatedAt||new Date().toISOString());const releases=Array.isArray(data.releases)?data.releases:[];if(!releases.length&&!data.bundle){status('No releases posted yet.');return}container.replaceChildren();if(data.bundle){const card=document.createElement('article');card.className='release-card bundle-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent='Bundle · ViceOverlay + meta.json + ps5debug-NG';card.append(heading);const meta=document.createElement('div');meta.className='release-date';meta.textContent='viceoverlay.zip · '+formatSize(data.bundle.size);card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href='./viceoverlay.zip';a.download='viceoverlay.zip';a.rel='noopener';const span=document.createElement('span');span.textContent='Download viceoverlay.zip';a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}for(const release of releases){const filename=release.filename||'Release',name=filename.toLowerCase(),isMain=name.startsWith('viceoverlay')&&name.endsWith('.elf'),isLoader=name.startsWith('ps5debug')&&name.endsWith('.elf'),isMeta=name==='meta.json';const card=document.createElement('article');card.className='release-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent=isMeta?'Metadata · meta.json':(isMain?'Main download':isLoader?'Loader':'Release')+' · '+filename;card.append(heading);const meta=document.createElement('div');meta.className='release-date';const parsed=new Date(release.timestamp);meta.textContent='Size: '+formatSize(release.size)+(Number.isNaN(parsed.getTime())?'':' · '+parsed.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}));card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href=release.url;a.download=filename;a.rel='noopener';const span=document.createElement('span');span.textContent='Download '+filename;a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}}catch(e){setSync(new Date().toISOString());status("Couldn't load releases right now.",'error')}})();
-    (()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('visible'));return}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -24px 0px'});items.forEach(el=>observer.observe(el))})();
+    (()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('visible'));return}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});items.forEach(el=>observer.observe(el))})();
   </script>
 </body>
 </html>
