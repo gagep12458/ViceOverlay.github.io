@@ -1,4 +1,109 @@
 {
-  "generatedAt": "2026-12-27T00:15:15Z",
-  "releases": []
+  "generatedAt": "2026-12-27T00:20:32Z",
+  "releases": [
+    {
+      "id": "1586485545910145116",
+      "content": "",
+      "timestamp": "2026-12-26T20:47:09.621000+00:00",
+      "author": "Andy327",
+      "attachments": [
+        {
+          "filename": "ViceOverlay_v1.0_beta.elf",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586485545368948899/ViceOverlay_v1.0_beta.elf?ex=6b31794d&is=6b3027cd&hm=ebcc98728f96a6d7d7fbf4f275e768ac95f68166c2d86e260300a1dbbedfc8bf&",
+          "size": 1242856,
+          "contentType": null
+        },
+        {
+          "filename": "ViceOverlayDiag.elf",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586485545641705612/ViceOverlayDiag.elf?ex=6b31794d&is=6b3027cd&hm=e3fb7ea2e677e794e964806623f5b9ab533d3b7629486710cf526397b31a29c8&",
+          "size": 111896,
+          "contentType": null
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1586485457364058217",
+      "content": "",
+      "timestamp": "2026-12-26T20:46:48.510000+00:00",
+      "author": "Andy327",
+      "attachments": [
+        {
+          "filename": "RELEASE_v1.0_beta.txt",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586485457322254427/RELEASE_v1.0_beta.txt?ex=6b317938&is=6b3027b8&hm=1f8f24ffc63a213e10449d0df604b010ff7c1bcaef2563d2e90ac87528efe019&",
+          "size": 5995,
+          "contentType": "text/plain; charset=utf-8"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1586448478714724537",
+      "content": "",
+      "timestamp": "2026-12-26T18:19:52.113000+00:00",
+      "author": "Andy327",
+      "attachments": [
+        {
+          "filename": "ViceOverlay.elf",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586448478467399832/ViceOverlay.elf?ex=6b3156c8&is=6b300548&hm=57079bdd4fea5c9dc73089461244734283269abe28984b595a6358dc8369da1a&",
+          "size": 1062360,
+          "contentType": null
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1586439857939550330",
+      "content": "",
+      "timestamp": "2026-12-26T17:45:36.760000+00:00",
+      "author": "Andy327",
+      "attachments": [
+        {
+          "filename": "meta.json",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586439857646080140/meta.json?ex=6b314ec0&is=6b2ffd40&hm=44c0ae85ae03e1a8b3608e60db30ae943e2fabe65e0ff2a683d79e79efc843dc&",
+          "size": 220,
+          "contentType": "application/json; charset=utf-8"
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1586439584286253106",
+      "content": "# ViceOverlay v0.3 Beta — Changelog\n**Author:** SMRFOFDOOM | **Target:** GTA VI `01.003.001` (PS5)\n\n### Loader & Stability Fixes\n- **Aligned Memory Allocation Retry:** Added 16 KiB page-alignment validation and retry logic to `dbg_alloc()` to fix intermittent injection failures/crashes caused by unaligned addresses returned by `ps5debug-NG`.\n- **Chunked Memory Transfers:** Switched `dbg_write()` to 64 KiB chunks for more reliable injection of the embedded menu image.\n- **Hot-Reload Support:** Re-sending `ViceOverlay.elf` now cleanly unhooks existing hooks, preserves scratch memory, and refreshes the UI cache instead of forcing a game restart.\n- **Dynamic Base Resolution (ASLR):** Resolves `eboot.bin` base via `CMD_PROC_MAPS` with no Title ID/region lock (compatible with any region sharing the `01.003.001` binary layout).\n\n### Rebranding & Packaging\n- Rebranded loader, binaries, and PS5 Payload Manager metadata (`meta.json`) from `LeonidaLoader` to **ViceOverlay** (`v0.3 beta`).\n- Updated loader log path to `/data/viceoverlay.log` (final line: `ViceOverlay installed: L3 + Square`).\n- Built on the stable `v0.1 beta` menu base for maximum reliability.\n\n### How to Use\n1. Load **ps5debug-NG** first (port `744`).\n2. Launch GTA VI (`01.003.001`) and load fully into gameplay.\n3. Send `ViceOverlay.elf` (or place `ViceOverlay.elf` + `meta.json` in `/data/pldmgr/payloads/local/viceoverlay/`).\n4. Press **L3 + Square** to open/close the menu.\n5. If it fails to open, check `/data/viceoverlay.log`.",
+      "timestamp": "2026-12-26T17:44:31.516000+00:00",
+      "author": "Andy327",
+      "attachments": [],
+      "embeds": []
+    },
+    {
+      "id": "1586180336977449064",
+      "content": "",
+      "timestamp": "2026-12-26T00:34:22.141000+00:00",
+      "author": "zen_maypole_98944",
+      "attachments": [
+        {
+          "filename": "ps5debug-NG.elf",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586180336797360198/ps5debug-NG.elf?ex=6b3105ce&is=6b2fb44e&hm=606ac85251e1d2fd3d5d621e64311367cc8cfe874d45e0e64d4d4f97fb6d0063&",
+          "size": 4059584,
+          "contentType": null
+        }
+      ],
+      "embeds": []
+    },
+    {
+      "id": "1586180230500847799",
+      "content": "Use this HEN",
+      "timestamp": "2026-12-26T00:33:56.755000+00:00",
+      "author": "zen_maypole_98944",
+      "attachments": [
+        {
+          "filename": "AniketosHEN.elf",
+          "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586180230106849351/AniketosHEN.elf?ex=6b3105b4&is=6b2fb434&hm=4010ac7dcc85c6ca07123cff2c9855c07dbebb656b37932e710c204f188bfaf3&",
+          "size": 8215520,
+          "contentType": null
+        }
+      ],
+      "embeds": []
+    }
+  ]
 }
