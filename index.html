@@ -1,49 +1,699 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta name="google-site-verification" content="eKqv-itWDzBUy-Qy3sre-zUEc7_mGJoK3aTA1ATYpSY" />
-      <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="theme-color" content="#0a0510">
-            <meta name="description" content="ViceOverlay — a fictional GTA 6 single-player mod menu for Leonida. In development.">
-              <title>ViceOverlay — Leonida, beyond the map</title>
-                <style>
-                      :root{color-scheme:dark;--bg:#0a0510;--panel:#110b19;--panel2:#160d20;--pink:#ff2d95;--cyan:#22e0ff;--white:#f9f4ff;--muted:#a99bae;--line:rgba(255,255,255,.1);--max:1160px}
-                      *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 88%)}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.nav{position:sticky;top:0;z-index:20;background:rgba(10,5,16,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}.nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:15px;font-weight:900;letter-spacing:.16em;color:#fff}.brand b{color:var(--pink)}.nav-links{display:flex;align-items:center;gap:32px;color:#c7b9ca;font-size:13px;font-weight:650}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--cyan)}.nav-links .nav-cta{padding:9px 16px;border:1px solid rgba(255,45,149,.58);border-radius:8px;color:#fff;box-shadow:0 0 18px rgba(255,45,149,.13)}
-                      .hero{min-height:710px;display:grid;place-items:center;position:relative;text-align:center;padding:100px 0 108px;isolation:isolate;overflow:hidden}.hero:before{content:"";position:absolute;inset:-15% -10% 0;z-index:-2;background:radial-gradient(ellipse at 50% 38%,rgba(255,45,149,.26),transparent 35%),radial-gradient(ellipse at 52% 46%,rgba(34,224,255,.14),transparent 51%),linear-gradient(180deg,transparent 50%,var(--bg) 100%)}.hero:after{content:"";position:absolute;z-index:-1;width:660px;height:210px;bottom:54px;left:50%;transform:translateX(-50%);border-radius:50%;border-top:1px solid rgba(34,224,255,.22);box-shadow:0 -16px 50px rgba(255,45,149,.09);opacity:.8}.hero-content{max-width:950px}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.13);background:rgba(14,8,21,.66);border-radius:999px;padding:7px 13px;color:#dfd1e2;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.dot{height:7px;width:7px;background:var(--pink);border-radius:50%;box-shadow:0 0 12px var(--pink)}h1{margin:26px 0 13px;font-size:clamp(56px,11.6vw,132px);line-height:.89;letter-spacing:-.075em;font-weight:950;text-transform:uppercase;text-shadow:0 0 42px rgba(255,45,149,.13)}h1 .vice{background:linear-gradient(115deg,#fff 0%,#ff82c2 28%,var(--pink) 68%,#fe61b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}h1 .overlay{background:linear-gradient(105deg,#e4fbff 0%,var(--cyan) 48%,#70a8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.tagline{font-size:clamp(17px,2vw,21px);font-weight:560;margin:26px 0 8px;color:#f5edf7}.subtag{max-width:600px;margin:0 auto;color:var(--muted);font-size:15px}.actions{display:flex;justify-content:center;gap:13px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:142px;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:750;transition:transform .2s,box-shadow .2s,border-color .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:linear-gradient(105deg,#ff2d95,#d925bc);color:white;box-shadow:0 8px 28px rgba(255,45,149,.28)}.btn-secondary{border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.035);color:#eee}.btn-secondary:hover{border-color:var(--cyan);box-shadow:0 0 22px rgba(34,224,255,.14)}.hero-note{margin-top:22px;color:#85798b;font-size:11px;letter-spacing:.05em}
-                      section{padding:82px 0}.section-head{margin-bottom:30px}.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.section-title{font-size:clamp(29px,5vw,46px);letter-spacing:-.045em;line-height:1.13;margin:9px 0 9px}.section-copy{color:var(--muted);max-width:620px;margin:0;font-size:14px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{position:relative;border:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.014));border-radius:12px;padding:19px;overflow:hidden;transition:transform .24s,border-color .24s,box-shadow .24s}.card:hover{transform:translateY(-4px);border-color:rgba(34,224,255,.38);box-shadow:0 12px 35px rgba(0,0,0,.25),0 0 24px rgba(34,224,255,.055)}.feature-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.icon{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(255,45,149,.23);background:rgba(255,45,149,.075);color:#ff8cc6;font-size:16px}.badge{border:1px solid rgba(34,224,255,.25);color:var(--cyan);border-radius:999px;padding:2px 7px;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.card h3{font-size:14px;margin:0 0 5px;letter-spacing:-.01em}.card p{font-size:12px;color:#a99eae;margin:0;line-height:1.55}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.glass{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:26px;background:linear-gradient(145deg,rgba(25,15,34,.88),rgba(15,9,22,.8));box-shadow:0 16px 55px rgba(0,0,0,.18)}.glass h3{font-size:18px;margin:0 0 17px;letter-spacing:-.025em}.compat-list{display:grid;gap:0}.compat-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.075);font-size:13px}.compat-row:last-child{border-bottom:0}.compat-row span:first-child{color:#b6aaba}.compat-row strong{font-size:13px;color:#fff}.supported{color:#a3ffdc!important}.planned{color:#ffbe6b!important}.note{color:#9d909f;font-size:12px;margin:17px 0 0}.requirements{list-style:none;margin:0;padding:0;display:grid;gap:11px}.requirements li{font-size:13px;color:#c5b9c9;display:flex;align-items:center;gap:10px}.check{color:var(--cyan);font-weight:900;font-size:14px}.install{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:23px 21px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}.step-num{font-size:11px;font-weight:850;letter-spacing:.13em;color:var(--pink)}.step h3{font-size:15px;margin:13px 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}.download-box{position:relative;overflow:hidden;border:1px solid rgba(255,45,149,.25);border-radius:16px;padding:34px;background:linear-gradient(115deg,rgba(255,45,149,.09),rgba(34,224,255,.045) 78%),#100a17;display:flex;align-items:center;justify-content:space-between;gap:24px}.download-box:after{content:"";position:absolute;width:230px;height:230px;right:20%;top:-160px;border-radius:50%;background:rgba(255,45,149,.15);filter:blur(45px);pointer-events:none}.download-box>*{position:relative;z-index:1}.version{font-size:11px;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:.13em}.download-box h3{font-size:24px;margin:7px 0 3px;letter-spacing:-.035em}.download-box p{margin:0;color:var(--muted);font-size:13px}.btn-disabled{background:rgba(255,255,255,.075);color:#938999;border:1px solid rgba(255,255,255,.09);cursor:not-allowed;box-shadow:none}.disclaimer{border:1px solid rgba(255,45,149,.26);border-left:3px solid var(--pink);background:rgba(255,45,149,.055);border-radius:8px;padding:15px 18px;color:#ddcbd9;font-size:13px}.disclaimer strong{color:#fff}.footer{border-top:1px solid rgba(255,255,255,.08);padding:27px 0 35px;color:#897e8e;font-size:11px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer p{margin:3px 0}.footer strong{color:#d6c9d9;font-weight:600}.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-                      @media(max-width:900px){.feature-grid{grid-template-columns:repeat(3,1fr)}.hero{min-height:640px}}@media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 34px))}.nav-inner{height:64px}.nav-links{gap:14px;font-size:11px}.nav-links .nav-cta{padding:7px 10px}.brand{font-size:13px}.hero{min-height:620px;padding:86px 0 90px}h1{font-size:clamp(53px,14vw,88px)}.feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:15px}.card h3{font-size:13px}section{padding:63px 0}.split{grid-template-columns:1fr}.install{grid-template-columns:1fr}.step{padding:18px}.download-box{padding:25px 21px;align-items:flex-start;flex-direction:column}.download-box h3{font-size:21px}.footer-inner{align-items:flex-start;flex-direction:column;gap:12px}}@media(max-width:390px){.nav-links{gap:9px}.nav-links a{font-size:10px}.nav-links .nav-cta{padding:6px 8px}.brand{font-size:11px}.feature-grid{grid-template-columns:1fr}.actions{gap:9px}.btn{min-width:128px}}
-                      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.reveal{opacity:1;transform:none}}
-                      .release-list{display:grid;gap:14px}.release-card{border:1px solid rgba(255,45,149,.25);border-radius:16px;padding:24px;background:linear-gradient(115deg,rgba(255,45,149,.07),rgba(34,224,255,.035) 78%),#100a17}.release-card.bundle-card{border-color:rgba(255,45,149,.62);background:linear-gradient(115deg,rgba(255,45,149,.16),rgba(34,224,255,.075) 78%),#100a17;box-shadow:0 10px 35px rgba(255,45,149,.12)}.release-card.bundle-card .release-text{font-size:16px;font-weight:850}.release-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white);margin:0 0 10px}.release-date{font-size:12px;color:var(--muted);margin-bottom:14px}.release-links{display:flex;flex-wrap:wrap;gap:10px}.release-link{display:inline-flex;max-width:min(100%,360px);align-items:center;border:1px solid rgba(34,224,255,.32);border-radius:9px;padding:9px 13px;color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none;background:rgba(34,224,255,.06)}.release-link:hover{border-color:var(--cyan);background:rgba(34,224,255,.12)}.release-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.release-status{color:var(--muted);margin:0;padding:24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}.release-status.error{color:#d7bccd}.release-sync{font-size:11px;color:#897e8e;margin:10px 2px 0}
-                    </style>
-  </head>
-  <body>
-      <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#top" aria-label="ViceOverlay home">VICE <b>OVERLAY</b></a><nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a class="nav-cta" href="#download">Download</a></nav></div></header>
-        <main id="top">
-              <section class="hero"><div class="hero-content wrap"><div class="eyebrow"><span class="dot"></span> Coming soon — in development</div><h1><span class="vice">VICE</span><br><span class="overlay">OVERLAY</span></h1><p class="tagline">A GTA 6 mod menu with many features, and more to come.</p><p class="subtag">More than map mods: take your toolkit across Leonida with a full suite of single-player options.</p><div class="actions"><a class="btn btn-primary" href="#download">Download <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://discord.gg/pDCDJYMs4y" aria-label="Join the ViceOverlay Discord" target="_blank" rel="noopener">Discord <span aria-hidden="true">↗</span></a></div><div class="hero-note">BUILT FOR LEONIDA &nbsp;·&nbsp; SINGLE-PLAYER ONLY</div></div></section>
-                  <section id="features"><div class="wrap"><div class="section-head reveal"><div class="kicker">The toolkit</div><h2 class="section-title">More ways to play your way.</h2><p class="section-copy">A growing collection of options for your Leonida sandbox. Some features are still in development.</p></div><div class="feature-grid">
-                          <article class="card reveal"><div class="feature-top"><span class="icon">⌖</span><span class="badge">Soon</span></div><h3>Full Leonida map overlay</h3><p>See the world with a map layer built for exploration.</p></article>
-                                <article class="card reveal"><div class="feature-top"><span class="icon">◉</span></div><h3>Player options</h3><p>Fine-tune your character and moment-to-moment play.</p></article>Use the ps5debug loader with the PS5 version.
-                                      <article class="card reveal"><div class="feature-top"><span class="icon">▱</span><span class="badge">Soon</span></div><h3>Vehicle spawner</h3><p>Bring a ride into the scene whenever you need one.</p></article>
-                                            <article class="card reveal"><div class="feature-top"><span class="icon">⌁</span></div><h3>Teleport to marker</h3><p>Jump straight to your chosen map destination.</p></article>
-                                                  <article class="card reveal"><div class="feature-top"><span class="icon">✦</span><span class="badge">Soon</span></div><h3>Collectible tracker</h3><p>Track finds and automatically tick off collected items.</p></article>
-                                                        <article class="card reveal"><div class="feature-top"><span class="icon">◷</span></div><h3>World and time control</h3><p>Set the pace and shape the rhythm of the world.</p></article>
-                                                              <article class="card reveal"><div class="feature-top"><span class="icon">☼</span></div><h3>Weather control</h3><p>Shift the skies and set the atmosphere.</p></article>
-                                                                    <article class="card reveal"><div class="feature-top"><span class="icon">✧</span></div><h3>Weapon and ammo options</h3><p>Manage your loadout and ammunition in story mode.</p></article>
-                                                                          <article class="card reveal"><div class="feature-top"><span class="icon">＄</span></div><h3>Money and stats</h3><p>Adjust story-mode money and player statistics.</p></article>
-                                                                                <article class="card reveal"><div class="feature-top"><span class="icon">♙</span></div><h3>NPC and traffic options</h3><p>Change the feel and activity of the streets.</p></article>
-                                                                                      <article class="card reveal"><div class="feature-top"><span class="icon">▤</span></div><h3>HUD and overlay customization</h3><p>Make the on-screen experience your own.</p></article>
-                                                                                            <article class="card reveal"><div class="feature-top"><span class="icon">⌘</span><span class="badge">Soon</span></div><h3>Script hook plugin support</h3><p>Extend the menu with compatible plugin runtime tools.</p></article>
-                                                                                                  <article class="card reveal"><div class="feature-top"><span class="icon">⚙</span></div><h3>Config presets and hotkeys</h3><p>Save a setup and reach favorite options faster.</p></article>
-                                                                                                      </div></div></section>
-                                                                                                          <section id="compatibility"><div class="wrap"><div class="section-head reveal"><div class="kicker">Check your setup</div><h2 class="section-title">Compatibility & requirements.</h2><p class="section-copy">For the PS5 version of the game; uses the ps5debug loader.</p></div><div class="split"><div class="glass reveal"><h3>Version support</h3><div class="compat-list"><div class="compat-row"><span>Supported game version</span><strong class="supported">1.003.001</strong></div><div class="compat-row"><span>Supported firmware</span><strong class="supported">14.42</strong></div><div class="compat-row"><span>Future versions</span><strong class="planned">Planned</strong></div></div><p class="note">Requires the mod loader / plugin runtime. Compatibility may change as the project develops.</p></div><div class="glass reveal"><h3>Requirements</h3><ul class="requirements"><li><span class="check">✓</span> PS5 version of the game</li><li><span class="check">✓</span> Mod loader runtime</li><li><span class="check">✓</span> Game build 1.003.001</li><li><span class="check">✓</span> Firmware 14.42</li></ul><p class="note">Use the ps5debug loader with the PS5 version.</p></div></div></div></section>
-                                                                                                              <section id="install"><div class="wrap"><div class="section-head reveal"><div class="kicker">Quick start</div><h2 class="section-title">Three steps to get set.</h2></div><div class="install"><article class="step reveal"><div class="step-num">01 / DOWNLOAD</div><h3>Get ViceOverlay</h3><p>Download the release package when it becomes available.</p></article><article class="step reveal"><div class="step-num">02 / INSTALL</div><h3>Place the files</h3><p>Move the package files into your game's mods folder.</p></article><article class="step reveal"><div class="step-num">03 / LAUNCH</div><h3>Start with your loader</h3><p>Launch the game through the mod loader runtime.</p></article></div></div></section>
-                                                                                                                  <section id="download"><div class="wrap"><div class="section-head reveal"><div class="kicker">Get the latest</div><h2 class="section-title">Download</h2><p class="section-copy">The latest ViceOverlay releases, synced from Discord. If iOS refuses an .elf, use the zip or a PC to unzip it.</p></div><div id="releases" class="release-list reveal" aria-live="polite"><p class="release-status">Checking for releases…</p></div><p id="release-sync" class="release-sync">Synced from Discord · checking…</p><dialog id="discord-modal" aria-labelledby="discord-modal-title" style="border:1px solid rgba(255,45,149,.35);border-radius:16px;padding:24px;background:#100a17;color:#f9f4ff;max-width:420px;width:calc(100% - 48px)"><p id="discord-modal-title">Want updates and new builds first? Join the Discord.</p><div class="release-links"><a class="release-link" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener"><span>Join Discord</span></a><button type="button" id="discord-close" class="release-link" style="cursor:pointer">Close</button></div></dialog><div style="margin-top:22px" class="disclaimer reveal"><strong>Single-player use only.</strong> No online play. Do not use this menu in multiplayer.</div></div></section>
-          </main>
-            <footer class="footer"><div class="wrap footer-inner"><div><p><strong>ViceOverlay is not affiliated with Rockstar Games or Take-Two Interactive.</strong></p><p>For single-player / story mode only. No online use.</p></div><p>© 2026 ViceOverlay. All rights reserved.</p></div></footer>
-              <script>
-                    (async()=>{const container=document.getElementById('releases'),sync=document.getElementById('release-sync'),dialog=document.getElementById('discord-modal'),close=document.getElementById('discord-close');if(close&&dialog)close.addEventListener('click',()=>dialog.close());const status=(text,kind='')=>{container.replaceChildren();const p=document.createElement('p');p.className='release-status'+(kind?' '+kind:'');p.textContent=text;container.append(p)};const setSync=d=>{const date=new Date(d);sync.textContent='Synced from Discord · '+(Number.isNaN(date.getTime())?'just now':date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))};const formatSize=bytes=>{const n=Number(bytes);if(!Number.isFinite(n)||n<0)return 'size unavailable';if(n>=1048576)return (n/1048576).toFixed(2)+' MiB';if(n>=1024)return (n/1024).toFixed(1)+' KiB';return n+' B'};const popup=a=>{if(dialog)a.addEventListener('click',()=>{setTimeout(()=>{if(!dialog.open)dialog.showModal()},200)})};try{const response=await fetch('releases.json',{cache:'no-store'});if(!response.ok)throw new Error('fetch');const data=await response.json();setSync(data.generatedAt||new Date().toISOString());const releases=Array.isArray(data.releases)?data.releases:[];if(!releases.length&&!data.bundle){status('No releases posted yet.');return}container.replaceChildren();if(data.bundle){const card=document.createElement('article');card.className='release-card bundle-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent='Bundle · ViceOverlay + meta.json';card.append(heading);const meta=document.createElement('div');meta.className='release-date';meta.textContent='viceoverlay.zip · '+formatSize(data.bundle.size);card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href='./viceoverlay.zip';a.download='viceoverlay.zip';a.rel='noopener';const span=document.createElement('span');span.textContent='Download viceoverlay.zip';a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}for(const release of releases){const filename=release.filename||'Release',name=filename.toLowerCase(),isMain=name.startsWith('viceoverlay')&&name.endsWith('.elf'),isLoader=name.startsWith('ps5debug')&&name.endsWith('.elf'),isMeta=name==='meta.json';const card=document.createElement('article');card.className='release-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent=isMeta?'Metadata · meta.json':(isMain?'Main download':isLoader?'Loader':'Release')+' · '+filename;card.append(heading);const meta=document.createElement('div');meta.className='release-date';const parsed=new Date(release.timestamp);meta.textContent='Size: '+formatSize(release.size)+(Number.isNaN(parsed.getTime())?'':' · '+parsed.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}));card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href=release.url;a.download=filename;a.rel='noopener';const span=document.createElement('span');span.textContent='Download '+filename;a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}}catch(e){setSync(new Date().toISOString());status("Couldn't load releases right now.",'error')}})();
-                    (()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('visible'));return}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -24px 0px'});items.forEach(el=>observer.observe(el))})();
-                  </script>
-  </body>
+<head>
+  <meta name="google-site-verification" content="eKqv-itWDzBUy-Qy3sre-zUEc7_mGJoK3aTA1ATYpSY" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0510">
+  <meta name="description" content="ViceOverlay v1.1 beta — native PS5 GTA VI 01.003.001 (PPSA38500) single-player mod menu overlay for FW 14.42 (AniketosHEN). Open in-game with L3 + Square.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ViceOverlay v1.1 beta — PS5 GTA VI Mod Menu">
+  <meta property="og:description" content="Native PS5 in-game HUD mod menu for GTA VI 01.003.001 on FW 14.42 (AniketosHEN). Vehicles, upgrades, cosmetic car god mode, focus, consumables, money, wanted, ESP, world chaos &amp; live hot-reload.">
+  <meta property="og:image" content="https://viceoverlay.netlify.app/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ViceOverlay v1.1 beta — PS5 GTA VI Mod Menu">
+  <meta name="twitter:description" content="Native PS5 in-game HUD mod menu for GTA VI 01.003.001 on FW 14.42 (AniketosHEN). Open with L3 + Square.">
+  <meta name="twitter:image" content="https://viceoverlay.netlify.app/og-banner.jpg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <title>ViceOverlay v1.1 beta — PS5 GTA VI Mod Menu</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#0a0510;
+      --panel:#110b19;
+      --panel2:#160d20;
+      --pink:#ff2d95;
+      --cyan:#22e0ff;
+      --gold:#ffbe6b;
+      --mint:#8dffcf;
+      --white:#f9f4ff;
+      --muted:#a99bae;
+      --line:rgba(255,255,255,.1);
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--white);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.14;
+      z-index:-1;
+      background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+      background-size:56px 56px;
+      mask-image:linear-gradient(to bottom,black,transparent 88%);
+    }
+    a{color:inherit;text-decoration:none}
+    code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:.9em;
+      padding:2px 6px;
+      border-radius:6px;
+      background:rgba(34,224,255,.08);
+      border:1px solid rgba(34,224,255,.2);
+      color:#b8f6ff;
+    }
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+
+    /* Nav */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(10,5,16,.82);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:900;letter-spacing:.14em;color:#fff}
+    .brand-icon{
+      width:36px;
+      height:36px;
+      border-radius:10px;
+      object-fit:cover;
+      border:1px solid rgba(255,45,149,.45);
+      box-shadow:0 0 18px rgba(255,45,149,.28);
+    }
+    .brand b{color:var(--pink)}
+    .ver-pill{
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(34,224,255,.1);
+      border:1px solid rgba(34,224,255,.32);
+      color:var(--cyan);
+    }
+    .nav-links{display:flex;align-items:center;gap:26px;color:#c7b9ca;font-size:13px;font-weight:650}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--cyan)}
+    .nav-links .nav-cta{
+      padding:9px 16px;
+      border:1px solid rgba(255,45,149,.58);
+      border-radius:8px;
+      color:#fff;
+      background:rgba(255,45,149,.1);
+      box-shadow:0 0 18px rgba(255,45,149,.16);
+    }
+
+    /* Hero */
+    .hero{
+      min-height:700px;
+      display:grid;
+      place-items:center;
+      position:relative;
+      text-align:center;
+      padding:88px 0 96px;
+      isolation:isolate;
+      overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;
+      inset:0;
+      z-index:-3;
+      background:url('og-banner.jpg') center 35%/cover no-repeat;
+      opacity:.18;
+      filter:blur(4px) saturate(1.15);
+      transform:scale(1.04);
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      background:
+        radial-gradient(ellipse at 50% 34%,rgba(255,45,149,.28),transparent 42%),
+        radial-gradient(ellipse at 52% 48%,rgba(34,224,255,.16),transparent 54%),
+        linear-gradient(180deg,rgba(10,5,16,.55) 0%,rgba(10,5,16,.84) 68%,var(--bg) 100%);
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      width:680px;
+      height:210px;
+      bottom:44px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:50%;
+      border-top:1px solid rgba(34,224,255,.24);
+      box-shadow:0 -16px 50px rgba(255,45,149,.1);
+      opacity:.8;
+    }
+    .hero-content{max-width:940px}
+    .hero-emblem{
+      width:124px;
+      height:124px;
+      margin:0 auto 22px;
+      border-radius:26px;
+      padding:3px;
+      background:linear-gradient(135deg,var(--cyan),var(--pink));
+      box-shadow:0 14px 44px rgba(255,45,149,.34),0 0 36px rgba(34,224,255,.22);
+    }
+    .hero-emblem img{
+      width:100%;
+      height:100%;
+      display:block;
+      border-radius:23px;
+      object-fit:cover;
+      background:#0a0510;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(14,8,21,.72);
+      border-radius:999px;
+      padding:7px 14px;
+      color:#e6d9ea;
+      font-size:11px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+    .dot{height:7px;width:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}
+    h1{
+      margin:20px 0 12px;
+      font-size:clamp(52px,10.5vw,118px);
+      line-height:.9;
+      letter-spacing:-.07em;
+      font-weight:950;
+      text-transform:uppercase;
+      text-shadow:0 0 42px rgba(255,45,149,.16);
+    }
+    h1 .vice{background:linear-gradient(115deg,#fff 0%,#ff82c2 28%,var(--pink) 68%,#fe61b7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1 .overlay{background:linear-gradient(105deg,#e4fbff 0%,var(--cyan) 48%,#70a8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .tagline{font-size:clamp(17px,2vw,21px);font-weight:560;margin:20px 0 8px;color:#f5edf7}
+    .subtag{max-width:650px;margin:0 auto;color:var(--muted);font-size:15px}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-width:152px;
+      padding:12px 22px;
+      border-radius:9px;
+      font-size:14px;
+      font-weight:750;
+      transition:transform .2s,box-shadow .2s,border-color .2s;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(105deg,#ff2d95,#d925bc);color:#fff;box-shadow:0 8px 28px rgba(255,45,149,.32)}
+    .btn-secondary{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#eee}
+    .btn-secondary:hover{border-color:var(--cyan);box-shadow:0 0 22px rgba(34,224,255,.16)}
+    .hero-note{
+      margin-top:24px;
+      color:#9f92a6;
+      font-size:11px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .hero-note strong{color:var(--cyan)}
+
+    /* Sections */
+    section{padding:78px 0}
+    .section-head{margin-bottom:30px}
+    .kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .section-title{font-size:clamp(28px,4.6vw,44px);letter-spacing:-.045em;line-height:1.12;margin:9px 0 9px}
+    .section-copy{color:var(--muted);max-width:660px;margin:0;font-size:14px}
+
+    /* Features */
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{
+      position:relative;
+      border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.014));
+      border-radius:13px;
+      padding:19px;
+      overflow:hidden;
+      transition:transform .24s,border-color .24s,box-shadow .24s;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(34,224,255,.38);
+      box-shadow:0 12px 35px rgba(0,0,0,.25),0 0 24px rgba(34,224,255,.07);
+    }
+    .feature-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+    .icon{
+      width:36px;
+      height:36px;
+      display:grid;
+      place-items:center;
+      border-radius:9px;
+      border:1px solid rgba(255,45,149,.26);
+      background:rgba(255,45,149,.09);
+      color:#ff8cc6;
+      font-size:16px;
+    }
+    .badge{
+      border:1px solid rgba(34,224,255,.28);
+      color:var(--cyan);
+      border-radius:999px;
+      padding:2px 8px;
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+    }
+    .badge.new{
+      border-color:rgba(255,45,149,.45);
+      background:rgba(255,45,149,.12);
+      color:#ff8cc6;
+    }
+    .card h3{font-size:14px;margin:0 0 6px;letter-spacing:-.01em}
+    .card p{font-size:12px;color:#b2a7b8;margin:0;line-height:1.56}
+
+    /* Changelog */
+    .changelog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .cl-card{
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:13px;
+      padding:20px;
+      background:linear-gradient(145deg,rgba(25,15,34,.84),rgba(14,8,21,.74));
+    }
+    .cl-card h3{font-size:14px;margin:0 0 8px;color:#fff;display:flex;align-items:center;gap:8px}
+    .cl-tag{
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:2px 7px;
+      border-radius:999px;
+      background:rgba(141,255,207,.1);
+      border:1px solid rgba(141,255,207,.32);
+      color:var(--mint);
+    }
+    .cl-card p{font-size:12.5px;color:#b4a8ba;margin:0;line-height:1.58}
+
+    /* Compatibility */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+    .glass{
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;
+      padding:26px;
+      background:linear-gradient(145deg,rgba(25,15,34,.88),rgba(15,9,22,.82));
+      box-shadow:0 16px 55px rgba(0,0,0,.18);
+    }
+    .glass h3{font-size:18px;margin:0 0 16px;letter-spacing:-.025em}
+    .compat-list{display:grid;gap:0}
+    .compat-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      padding:12px 0;
+      border-bottom:1px solid rgba(255,255,255,.075);
+      font-size:13px;
+    }
+    .compat-row:last-child{border-bottom:0}
+    .compat-row span:first-child{color:#b6aaba}
+    .compat-row strong{font-size:13px;color:#fff;text-align:right}
+    .supported{color:var(--mint)!important}
+    .planned{color:var(--gold)!important}
+    .note{color:#9d909f;font-size:12px;margin:16px 0 0}
+    .requirements{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+    .requirements li{font-size:13px;color:#c9bdd0;display:flex;align-items:flex-start;gap:10px}
+    .check{color:var(--cyan);font-weight:900;font-size:14px;line-height:1.4}
+
+    /* Callout boxes */
+    .callout{
+      margin-top:20px;
+      border:1px solid rgba(34,224,255,.28);
+      border-left:3px solid var(--cyan);
+      background:rgba(34,224,255,.055);
+      border-radius:10px;
+      padding:16px 18px;
+      color:#d9edf4;
+      font-size:13px;
+    }
+    .callout strong{color:#fff}
+
+    /* Install */
+    .install{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .step{
+      padding:23px 21px;
+      border-radius:13px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(255,255,255,.025);
+    }
+    .step-num{font-size:11px;font-weight:850;letter-spacing:.13em;color:var(--pink)}
+    .step h3{font-size:15px;margin:12px 0 6px}
+    .step p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+
+    /* Releases / Download */
+    .release-list{display:grid;gap:14px}
+    .release-card{
+      border:1px solid rgba(255,45,149,.25);
+      border-radius:16px;
+      padding:24px;
+      background:linear-gradient(115deg,rgba(255,45,149,.07),rgba(34,224,255,.035) 78%),#100a17;
+    }
+    .release-card.bundle-card{
+      border-color:rgba(255,45,149,.62);
+      background:linear-gradient(115deg,rgba(255,45,149,.16),rgba(34,224,255,.075) 78%),#100a17;
+      box-shadow:0 10px 35px rgba(255,45,149,.14);
+    }
+    .release-card.bundle-card .release-text{font-size:16px;font-weight:850}
+    .release-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white);margin:0 0 10px}
+    .release-date{font-size:12px;color:var(--muted);margin-bottom:14px}
+    .release-links{display:flex;flex-wrap:wrap;gap:10px}
+    .release-link{
+      display:inline-flex;
+      max-width:min(100%,360px);
+      align-items:center;
+      border:1px solid rgba(34,224,255,.32);
+      border-radius:9px;
+      padding:9px 13px;
+      color:var(--cyan);
+      font-weight:700;
+      font-size:13px;
+      text-decoration:none;
+      background:rgba(34,224,255,.06);
+    }
+    .release-link:hover{border-color:var(--cyan);background:rgba(34,224,255,.12)}
+    .release-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .release-status{color:var(--muted);margin:0;padding:24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+    .release-status.error{color:#d7bccd}
+    .release-sync{font-size:11px;color:#897e8e;margin:10px 2px 0}
+
+    .disclaimer{
+      border:1px solid rgba(255,45,149,.26);
+      border-left:3px solid var(--pink);
+      background:rgba(255,45,149,.055);
+      border-radius:8px;
+      padding:15px 18px;
+      color:#ddcbd9;
+      font-size:13px;
+    }
+    .disclaimer strong{color:#fff}
+
+    .footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0 36px;color:#897e8e;font-size:11px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer p{margin:3px 0}
+    .footer strong{color:#d6c9d9;font-weight:600}
+
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @media(max-width:960px){
+      .feature-grid{grid-template-columns:repeat(3,1fr)}
+      .changelog-grid{grid-template-columns:repeat(2,1fr)}
+      .hero{min-height:640px}
+    }
+    @media(max-width:720px){
+      .wrap{width:min(var(--max),calc(100% - 34px))}
+      .nav-inner{height:64px}
+      .ver-pill{display:none}
+      .nav-links{gap:14px;font-size:11.5px}
+      .nav-links .nav-cta{padding:7px 10px}
+      .brand{font-size:13px}
+      .brand-icon{width:30px;height:30px;border-radius:8px}
+      .hero{min-height:600px;padding:74px 0 82px}
+      .hero-emblem{width:104px;height:104px;border-radius:22px}
+      .hero-emblem img{border-radius:19px}
+      h1{font-size:clamp(46px,13vw,82px)}
+      .feature-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+      .changelog-grid{grid-template-columns:1fr}
+      .card{padding:15px}
+      .card h3{font-size:13px}
+      section{padding:58px 0}
+      .split,.install{grid-template-columns:1fr}
+      .step{padding:18px}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+    }
+    @media(max-width:420px){
+      .nav-links a:not(.nav-cta):nth-child(2),
+      .nav-links a:not(.nav-cta):nth-child(4){display:none}
+      .feature-grid{grid-template-columns:1fr}
+      .btn{min-width:136px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*:before,*:after{transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="ViceOverlay home">
+        <img class="brand-icon" src="icon.png" alt="ViceOverlay icon" width="36" height="36">
+        <span>VICE <b>OVERLAY</b></span>
+        <span class="ver-pill">v1.1 beta</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#changelog">v1.1 Notes</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#install">Install</a>
+        <a class="nav-cta" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <div class="hero-emblem">
+          <img src="icon.png" alt="ViceOverlay Emblem" width="124" height="124">
+        </div>
+        <div class="eyebrow"><span class="dot"></span> v1.1 beta live · PS5 FW 14.42 · GTA VI 01.003.001</div>
+        <h1><span class="vice">VICE</span><br><span class="overlay">OVERLAY</span></h1>
+        <p class="tagline">Native in-game HUD mod menu overlay for GTA VI on PS5.</p>
+        <p class="subtag">Built for PPSA38500 (01.003.001) on FW 14.42 AniketosHEN with live hot-reload, full vehicle &amp; paint customization, cosmetic vehicle god mode, infinite focus, consumables, money, world chaos, and 3D ESP.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download">Download v1.1 beta <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="https://discord.gg/pDCDJYMs4y" aria-label="Join the ViceOverlay Discord" target="_blank" rel="noopener">Discord <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#features">Explore Features</a>
+        </div>
+        <div class="hero-note">PPSA38500 · 01.003.001 · OPEN WITH <strong>L3 + SQUARE</strong> · BY SMRFOFDOOM</div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">10 Menu Categories</div>
+          <h2 class="section-title">Built directly for Leonida.</h2>
+          <p class="section-copy">Everything inside ViceOverlay v1.1 beta runs natively inside GTA VI's HUD with smooth D-pad navigation, instant feedback tickers, and live payload hot-reload.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">◉</span><span class="badge new">Updated</span></div>
+            <h3>Player, Focus &amp; Consumables</h3>
+            <p>God Mode, Infinite Focus &amp; Sensing, Stamina, Breath, No Ragdoll, Fast Run, Super Jump, Superman, Spidey Swing, NoClip, plus 14 verified Item Wheel consumables.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">✧</span><span class="badge new">Updated</span></div>
+            <h3>Weapons &amp; Combat</h3>
+            <p>Give All or Individual Weapons with components &amp; ammo, Infinite Ammo &amp; Clip, Rapid Fire, Explosive/Bullet Modifiers, configurable Aimbot, and Fun Guns.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">▱</span><span class="badge">327+ Cars</span></div>
+            <h3>Vehicle Spawner &amp; Flight</h3>
+            <p>Browse and spawn 327+ vehicles by class right ahead or seated inside, Fly Car &amp; Hover, Drift, Nitro, Boost, Auto-Flip, and Remove / Auto-Untrack trackers.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">◈</span><span class="badge new">v1.1</span></div>
+            <h3>Cosmetic Car God Mode</h3>
+            <p>Complete physical &amp; visual invincibility: bulletproof tires, visible-damage &amp; hit-counter detection with instant repair, deformation fix, and wash polish.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">✦</span><span class="badge new">Overhauled</span></div>
+            <h3>Vehicle Upgrade &amp; Paint Studio</h3>
+            <p>One-click Max Performance, Max All, Randomize, and Reset to Stock, Live Preview on Scroll, [ON] markers, Performance-first groups, Quick Paint Presets &amp; RGB Mixer.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">⌁</span><span class="badge">Map</span></div>
+            <h3>Teleport &amp; Story Progression</h3>
+            <p>Teleport to Waypoint, curated Leonida locations &amp; secrets, Saved Position, Forward/Up hops, Full Minimap FOW Reveal, and Story / Chapter controls.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">★</span><span class="badge new">Fixed</span></div>
+            <h3>Police, Wanted &amp; Criminal Profile</h3>
+            <p>Set or clear 0–6 Wanted Stars cleanly, Never Wanted, Freeze Wanted, Max Wanted clamp, and Jason / Lucia Criminal Profile level control without mission interference.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">＄</span><span class="badge new">Fixed</span></div>
+            <h3>Money &amp; Cash Lock</h3>
+            <p>Add +$1,000 up to +$10,000,000, remove or clear cash through native inventory transactions with wallet/bank support, live balance display, and Cash Lock.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">♙</span><span class="badge">50m Radius</span></div>
+            <h3>Peds, Animals &amp; Physics</h3>
+            <p>Spawn 12 live animals &amp; pets, continuously Freeze/Unfreeze, Calm, Bring, Launch, or Delete nearby peds within 50m, plus enhanced impact &amp; physics modifiers.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">◫</span><span class="badge">16 Props</span></div>
+            <h3>Objects &amp; Prop Spooner</h3>
+            <p>Spawn 16 verified world objects and props in front of your character, Clone Nearest world object, and toggle prop freeze directly in-game.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">☼</span><span class="badge">Sandbox</span></div>
+            <h3>World, Weather &amp; Chaos</h3>
+            <p>Weather, Wind &amp; Clouds, Time of Day &amp; Freeze Clock, Blackout, Water Flood &amp; Waves, Walk on Water, IPL Loader, Whirlwind, Black Hole, Magnet &amp; Dancing Cars.</p>
+          </article>
+          <article class="card reveal">
+            <div class="feature-top"><span class="icon">▤</span><span class="badge">Hot-Reload</span></div>
+            <h3>ESP, Visuals &amp; Wardrobe</h3>
+            <p>3D Ped ESP (boxes, bones, lines, distance), Free Camera &amp; FOV, Coords HUD, Vignette / DoF / Lens Flare toggles, Outfits &amp; Wardrobe, and zero-restart hot-reload.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Release Highlights</div>
+          <h2 class="section-title">What's new in v1.1 beta.</h2>
+          <p class="section-copy">Major stability fixes, rebuilt native inventory &amp; ability paths, full cosmetic vehicle protection, and an overhauled vehicle customization experience.</p>
+        </div>
+        <div class="changelog-grid">
+          <article class="cl-card reveal">
+            <h3>Money System Rebuilt <span class="cl-tag">Fixed</span></h3>
+            <p>Switched add, remove, and clear to native inventory transactions with wallet/bank slot-aware fallbacks, working cleanly even from $0, plus inventory sync and fixed Lock Cash.</p>
+          </article>
+          <article class="cl-card reveal">
+            <h3>Cosmetic Car God Mode <span class="cl-tag">New</span></h3>
+            <p>Added bulletproof tires, periodic invincibility re-assertion, visible-damage &amp; hit-counter polling every 4 frames for instant dent/scratch/glass repair, plus continuous wash polish.</p>
+          </article>
+          <article class="cl-card reveal">
+            <h3>Upgrade &amp; Paint Overhaul <span class="cl-tag">New</span></h3>
+            <p>Added Max Performance, Max All, Randomize, Reset to Stock, Live Preview on Scroll, [ON] installed badges, Remove/Stock rows, part counts, and one-click Quick Paint Presets.</p>
+          </article>
+          <article class="cl-card reveal">
+            <h3>Infinite Focus &amp; Sensing <span class="cl-tag">Fixed</span></h3>
+            <p>Rebuilt on the real special ability component using native no-drain and charge refill handlers without interfering with NPC weakspot targeting or aiming.</p>
+          </article>
+          <article class="cl-card reveal">
+            <h3>14 Verified Item Wheel Items <span class="cl-tag">Fixed</span></h3>
+            <p>Replaced stash-only hashes with all 14 real Item Wheel consumables (Adrenaline, Trauma Kit, First Aid Kit, Energy Bar, Manifesticks, Pet Snacks &amp; more) with max-stack clamping.</p>
+          </article>
+          <article class="cl-card reveal">
+            <h3>Wanted &amp; Criminal Profile <span class="cl-tag">Fixed</span></h3>
+            <p>Stopped unwanted Criminal Profile re-linking during story missions, removed the 30-frame wanted lock loop so stars clear naturally, and synced clear/never-wanted heat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compatibility">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Check your setup</div>
+          <h2 class="section-title">Compatibility &amp; requirements.</h2>
+          <p class="section-copy">Built specifically for PS5 GTA VI single-player on firmware 14.42 using ps5debug-NG.</p>
+        </div>
+        <div class="split">
+          <div class="glass reveal">
+            <h3>Target Environment</h3>
+            <div class="compat-list">
+              <div class="compat-row"><span>Game Title &amp; Build</span><strong class="supported">GTA VI 01.003.001 (PPSA38500)</strong></div>
+              <div class="compat-row"><span>PS5 Firmware</span><strong class="supported">14.42 (AniketosHEN)</strong></div>
+              <div class="compat-row"><span>Required Debug Payload</span><strong class="supported">ps5debug-NG v1.3.4 (TCP 744)</strong></div>
+              <div class="compat-row"><span>Open / Close Hotkey</span><strong class="supported">L3 + Square</strong></div>
+              <div class="compat-row"><span>Live Hot-Reload</span><strong class="supported">Supported</strong></div>
+              <div class="compat-row"><span>Future Game Builds</span><strong class="planned">Planned</strong></div>
+            </div>
+          </div>
+          <div class="glass reveal">
+            <h3>Requirements</h3>
+            <ul class="requirements">
+              <li><span class="check">✓</span> PS5 running FW 14.42 with AniketosHEN</li>
+              <li><span class="check">✓</span> GTA VI version 01.003.001 (PPSA38500)</li>
+              <li><span class="check">✓</span> <code>ps5debug-NG.elf</code> loaded before injecting ViceOverlay</li>
+              <li><span class="check">✓</span> Payload Manager (<code>pldmgr</code>), <code>nexHEN</code>, or <code>elfldr</code> (port 9021)</li>
+              <li><span class="check">✓</span> Loader logs available at <code>/data/viceoverlay.log</code></li>
+            </ul>
+            <p class="note">Re-sending the payload while GTA VI is running hot-reloads the menu cleanly without restarting the game.</p>
+          </div>
+        </div>
+        <div class="callout reveal">
+          <strong>Important Note — Story Unlocks:</strong> Several mods rely on in-game mechanics that are locked early in the story (such as Aiming Focus / weakspot targeting, the Item Wheel / inventory pockets, weapons / holster slots, and Wanted / Criminal Profile systems). Unlock those mechanics in-game first before their corresponding menu options will take effect.
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Quick start</div>
+          <h2 class="section-title">Three steps on PS5.</h2>
+        </div>
+        <div class="install">
+          <article class="step reveal">
+            <div class="step-num">01 / DOWNLOAD</div>
+            <h3>Get the release bundle</h3>
+            <p>Download <code>viceoverlay.zip</code> below — it includes <code>ViceOverlay_v1.1_beta.elf</code>, <code>meta.json</code>, and <code>ps5debug-NG.elf</code>.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">02 / LOAD &amp; DEPLOY</div>
+            <h3>Run ps5debug-NG &amp; place files</h3>
+            <p>Load <code>ps5debug-NG.elf</code> first. Copy <code>ViceOverlay.elf</code> + <code>meta.json</code> to <code>/data/pldmgr/payloads/local/viceoverlay/</code> (or <code>/data/nexHEN/payloads/</code>), or inject directly to port <code>9021</code>.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">03 / LAUNCH IN-GAME</div>
+            <h3>Open with L3 + Square</h3>
+            <p>Launch GTA VI <code>01.003.001</code>, load into gameplay, run ViceOverlay, and press <strong>L3 + Square</strong> to toggle the HUD overlay.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Get the latest</div>
+          <h2 class="section-title">Download</h2>
+          <p class="section-copy">The latest ViceOverlay builds synced automatically from Discord. If iOS refuses an <code>.elf</code>, grab <code>viceoverlay.zip</code> or unzip on PC.</p>
+        </div>
+        <div id="releases" class="release-list reveal" aria-live="polite">
+          <p class="release-status">Checking for releases…</p>
+        </div>
+        <p id="release-sync" class="release-sync">Synced from Discord · checking…</p>
+        <dialog id="discord-modal" aria-labelledby="discord-modal-title" style="border:1px solid rgba(255,45,149,.35);border-radius:16px;padding:24px;background:#100a17;color:#f9f4ff;max-width:420px;width:calc(100% - 48px)">
+          <p id="discord-modal-title">Want updates, changelogs, and new builds first? Join the Discord.</p>
+          <div class="release-links">
+            <a class="release-link" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener"><span>Join Discord</span></a>
+            <button type="button" id="discord-close" class="release-link" style="cursor:pointer">Close</button>
+          </div>
+        </dialog>
+        <div style="margin-top:22px" class="disclaimer reveal">
+          <strong>Single-player use only.</strong> No online play. Do not use this menu in multiplayer.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>ViceOverlay by SMRFOFDOOM — not affiliated with Rockstar Games or Take-Two Interactive.</strong></p>
+        <p>For single-player / story mode only on PS5 FW 14.42 (GTA VI 01.003.001). No online use.</p>
+      </div>
+      <p>© 2026 ViceOverlay. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (async()=>{const container=document.getElementById('releases'),sync=document.getElementById('release-sync'),dialog=document.getElementById('discord-modal'),close=document.getElementById('discord-close');if(close&&dialog)close.addEventListener('click',()=>dialog.close());const status=(text,kind='')=>{container.replaceChildren();const p=document.createElement('p');p.className='release-status'+(kind?' '+kind:'');p.textContent=text;container.append(p)};const setSync=d=>{const date=new Date(d);sync.textContent='Synced from Discord · '+(Number.isNaN(date.getTime())?'just now':date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))};const formatSize=bytes=>{const n=Number(bytes);if(!Number.isFinite(n)||n<0)return 'size unavailable';if(n>=1048576)return (n/1048576).toFixed(2)+' MiB';if(n>=1024)return (n/1024).toFixed(1)+' KiB';return n+' B'};const popup=a=>{if(dialog)a.addEventListener('click',()=>{setTimeout(()=>{if(!dialog.open)dialog.showModal()},200)})};try{const response=await fetch('releases.json',{cache:'no-store'});if(!response.ok)throw new Error('fetch');const data=await response.json();setSync(data.generatedAt||new Date().toISOString());const releases=Array.isArray(data.releases)?data.releases:[];if(!releases.length&&!data.bundle){status('No releases posted yet.');return}container.replaceChildren();if(data.bundle){const card=document.createElement('article');card.className='release-card bundle-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent='Bundle · ViceOverlay + meta.json + ps5debug-NG';card.append(heading);const meta=document.createElement('div');meta.className='release-date';meta.textContent='viceoverlay.zip · '+formatSize(data.bundle.size);card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href='./viceoverlay.zip';a.download='viceoverlay.zip';a.rel='noopener';const span=document.createElement('span');span.textContent='Download viceoverlay.zip';a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}for(const release of releases){const filename=release.filename||'Release',name=filename.toLowerCase(),isMain=name.startsWith('viceoverlay')&&name.endsWith('.elf'),isLoader=name.startsWith('ps5debug')&&name.endsWith('.elf'),isMeta=name==='meta.json';const card=document.createElement('article');card.className='release-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent=isMeta?'Metadata · meta.json':(isMain?'Main download':isLoader?'Loader':'Release')+' · '+filename;card.append(heading);const meta=document.createElement('div');meta.className='release-date';const parsed=new Date(release.timestamp);meta.textContent='Size: '+formatSize(release.size)+(Number.isNaN(parsed.getTime())?'':' · '+parsed.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}));card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href=release.url;a.download=filename;a.rel='noopener';const span=document.createElement('span');span.textContent='Download '+filename;a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}}catch(e){setSync(new Date().toISOString());status("Couldn't load releases right now.",'error')}})();
+    (()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('visible'));return}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -24px 0px'});items.forEach(el=>observer.observe(el))})();
+  </script>
+</body>
 </html>
