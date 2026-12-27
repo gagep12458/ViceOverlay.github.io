@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="eKqv-itWDzBUy-Qy3sre-zUEc7_mGJoK3aTA1ATYpSY" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0510">
+  <meta name="description" content="ViceOverlay v1.1 beta help page — full PS5 installation guide, troubleshooting, ViceOverlayDiag.elf download, and Discord support.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ViceOverlay v1.1 beta — Help, Install Guide &amp; Diagnostics">
+  <meta property="og:description" content="Step-by-step PS5 install instructions (pldmgr, nexHEN, elfldr :9021), common fixes, ViceOverlayDiag.elf read-only diagnostic payload, and Discord support.">
+  <meta property="og:image" content="https://viceoverlay.netlify.app/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <title>ViceOverlay Help, Install Guide &amp; Diagnostics</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#0a0510;
+      --panel:#0d051a;
+      --panel2:#160d20;
+      --hdr:#4a0e5c;
+      --ftr:#380b4e;
+      --pink:#ff2d95;
+      --cyan:#38e8ff;
+      --gold:#ffbe6b;
+      --mint:#8dffcf;
+      --white:#f9f4ff;
+      --muted:#a99bae;
+      --line:rgba(255,255,255,.1);
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--white);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.62;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:-1;
+      background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+      background-size:56px 56px;
+      mask-image:linear-gradient(to bottom,black,transparent 88%);
+    }
+    a{color:inherit;text-decoration:none}
+    code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:.88em;
+      padding:2px 6px;
+      border-radius:6px;
+      background:rgba(56,232,255,.08);
+      border:1px solid rgba(56,232,255,.22);
+      color:#b8f6ff;
+      overflow-wrap:anywhere;
+    }
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:30;background:rgba(10,5,16,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:900;letter-spacing:.13em;color:#fff;white-space:nowrap}
+    .brand-icon{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,45,149,.45);box-shadow:0 0 18px rgba(255,45,149,.28)}
+    .brand b{color:var(--pink)}
+    .ver-pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(56,232,255,.1);border:1px solid rgba(56,232,255,.32);color:var(--cyan)}
+    .nav-links{display:flex;align-items:center;gap:22px;color:#c7b9ca;font-size:13px;font-weight:650}
+    .nav-links a{transition:color .2s;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+    .nav-links .nav-cta{padding:8px 15px;border:1px solid rgba(255,45,149,.58);border-radius:8px;color:#fff;background:rgba(255,45,149,.12);box-shadow:0 0 18px rgba(255,45,149,.16)}
+
+    /* Hero */
+    .hero{
+      position:relative;text-align:center;padding:64px 0 54px;isolation:isolate;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;z-index:-3;
+      background:url('og-banner.jpg') center 35%/cover no-repeat;
+      opacity:.14;filter:blur(5px) saturate(1.1);transform:scale(1.04);
+    }
+    .hero:before{
+      content:"";position:absolute;inset:0;z-index:-2;
+      background:
+        radial-gradient(ellipse at 50% 34%,rgba(255,45,149,.24),transparent 46%),
+        radial-gradient(ellipse at 52% 48%,rgba(56,232,255,.14),transparent 58%),
+        linear-gradient(180deg,rgba(10,5,16,.58) 0%,rgba(10,5,16,.86) 72%,var(--bg) 100%);
+    }
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.14);background:rgba(14,8,21,.76);border-radius:999px;padding:6px 14px;color:#e6d9ea;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+    .dot{height:7px;width:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+    h1{margin:16px 0 10px;font-size:clamp(34px,6.2vw,62px);line-height:1.03;letter-spacing:-.045em;font-weight:950}
+    .subtag{max-width:680px;margin:0 auto;color:var(--muted);font-size:15px}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:146px;padding:11px 20px;border-radius:9px;font-size:13.5px;font-weight:750;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(105deg,#ff2d95,#d925bc);color:#fff;box-shadow:0 8px 28px rgba(255,45,149,.3)}
+    .btn-cyan{background:rgba(56,232,255,.12);border:1px solid rgba(56,232,255,.45);color:#fff}
+    .btn-cyan:hover{background:rgba(56,232,255,.22)}
+    .btn-secondary{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.045);color:#eee}
+    .btn-secondary:hover{border-color:var(--cyan)}
+
+    section{padding:56px 0}
+    .section-head{margin-bottom:24px}
+    .kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .section-title{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;line-height:1.15;margin:8px 0 8px}
+    .section-copy{color:var(--muted);max-width:720px;margin:0;font-size:14px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;
+      padding:22px;
+      background:linear-gradient(145deg,rgba(25,15,34,.86),rgba(13,5,26,.82));
+      box-shadow:0 14px 40px rgba(0,0,0,.22);
+    }
+    .card.highlight{
+      border-color:rgba(56,232,255,.42);
+      background:linear-gradient(125deg,rgba(56,232,255,.08),rgba(255,45,149,.07) 75%),#100a17;
+    }
+    .card.discord{
+      border-color:rgba(255,45,149,.55);
+      background:linear-gradient(115deg,rgba(255,45,149,.16),rgba(56,232,255,.08) 80%),#100a17;
+      display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+    }
+    .step-tag{font-size:10.5px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--pink);margin-bottom:8px;display:inline-block}
+    .tag-mint{color:var(--mint)}
+    .card h3{font-size:17px;margin:0 0 10px;color:#fff;letter-spacing:-.02em}
+    .card p{font-size:13.5px;color:#c5b8cd;margin:0 0 10px}
+    .card p:last-child{margin-bottom:0}
+    .steps{margin:0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;color:#cec2d6}
+    .steps li strong{color:#fff}
+    .checklist{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13.5px;color:#cec2d6}
+    .checklist li{display:flex;gap:10px;align-items:flex-start}
+    .ck{color:var(--cyan);font-weight:900;flex-shrink:0}
+    .callout{
+      margin-top:18px;
+      border:1px solid rgba(56,232,255,.28);
+      border-left:3px solid var(--cyan);
+      background:rgba(56,232,255,.055);
+      border-radius:10px;
+      padding:15px 18px;
+      color:#d9edf4;
+      font-size:13px;
+    }
+    .callout.warn{
+      border-color:rgba(255,190,107,.35);
+      border-left-color:var(--gold);
+      background:rgba(255,190,107,.06);
+      color:#f4e6cf;
+    }
+    .callout strong{color:#fff}
+
+    .faq{display:grid;gap:12px}
+    .faq-item{
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:12px;
+      padding:18px 20px;
+      background:rgba(17,9,27,.76);
+    }
+    .faq-item h3{font-size:15px;margin:0 0 6px;color:#fff}
+    .faq-item p{font-size:13.5px;color:#beb0c7;margin:0}
+
+    .diag-meta{
+      display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0 18px;font-size:12.5px;color:#c7b8d1;
+    }
+    .diag-meta strong{color:#fff}
+    .hash-box{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:12px;
+      padding:9px 12px;
+      border-radius:8px;
+      background:#090412;
+      border:1px solid rgba(56,232,255,.25);
+      color:#a8f3ff;
+      overflow-wrap:anywhere;
+      margin:8px 0 16px;
+    }
+
+    .footer{border-top:1px solid rgba(255,255,255,.08);padding:26px 0 34px;color:#897e8e;font-size:11px;margin-top:20px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer p{margin:3px 0}
+    .footer strong{color:#d6c9d9;font-weight:600}
+
+    @media(max-width:900px){
+      .grid-3,.grid-2{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      .wrap{width:min(var(--max),calc(100% - 30px))}
+      .nav-inner{height:64px}
+      .ver-pill{display:none}
+      .nav-links{gap:12px;font-size:11.5px}
+      .nav-links a:nth-child(2){display:none}
+      section{padding:44px 0}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:10px}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="ViceOverlay home">
+        <img class="brand-icon" src="icon.png" alt="ViceOverlay icon" width="36" height="36">
+        <span>VICE <b>OVERLAY</b></span>
+        <span class="ver-pill">v1.1 beta</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#menu-explorer">Menu Explorer</a>
+        <a class="active" href="help.html">Help &amp; Diag</a>
+        <a class="nav-cta" href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot"></span> PS5 FW 14.42 (AniketosHEN) · GTA VI 01.003.001 (PPSA38500)</div>
+        <h1>Help, Install Guide &amp; Diagnostics</h1>
+        <p class="subtag">Step-by-step PS5 setup instructions, common troubleshooting fixes, the read-only <code>ViceOverlayDiag.elf</code> diagnostic payload, and direct Discord support.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install-guide">Install Guide ↓</a>
+          <a class="btn btn-cyan" href="#diagnostics">ViceOverlayDiag.elf ↓</a>
+          <a class="btn btn-secondary" href="#troubleshooting">Troubleshooting</a>
+          <a class="btn btn-secondary" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener">Join Discord ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="install-guide">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">PS5 Setup</div>
+          <h2 class="section-title">How to install &amp; launch ViceOverlay.</h2>
+          <p class="section-copy">Choose whichever payload loader you use on FW <code>14.42</code> (<code>AniketosHEN</code>). Always load <code>ps5debug-NG.elf</code> first so port <code>744</code> is active before ViceOverlay runs.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card highlight">
+            <span class="step-tag tag-mint">Method 1 · Recommended</span>
+            <h3>Payload Manager (<code>pldmgr</code>)</h3>
+            <ol class="steps">
+              <li>Download <code>viceoverlay.zip</code> from the <a href="index.html#download" style="color:var(--cyan);text-decoration:underline">Download page</a> and extract it.</li>
+              <li>Rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code> so it matches <code>meta.json</code>.</li>
+              <li>Copy <code>ViceOverlay.elf</code> and <code>meta.json</code> to:<br><code>/data/pldmgr/payloads/local/viceoverlay/</code></li>
+              <li>Load <code>ps5debug-NG.elf</code> first, then launch GTA VI <code>01.003.001</code> and enter gameplay.</li>
+              <li>Run <strong>ViceOverlay</strong> from Payload Manager.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <span class="step-tag">Method 2</span>
+            <h3><code>nexHEN</code> Payloads</h3>
+            <ol class="steps">
+              <li>Extract <code>viceoverlay.zip</code> and rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code>.</li>
+              <li>Copy the file to:<br><code>/data/nexHEN/payloads/ViceOverlay.elf</code></li>
+              <li>Ensure <code>ps5debug-NG.elf</code> is loaded and running on TCP port <code>744</code>.</li>
+              <li>Launch GTA VI <code>01.003.001</code> and load fully into gameplay.</li>
+              <li>Trigger <code>ViceOverlay.elf</code> from your nexHEN payload list.</li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <span class="step-tag">Method 3</span>
+            <h3>Direct Injection (<code>elfldr :9021</code>)</h3>
+            <ol class="steps">
+              <li>Load <code>ps5debug-NG.elf</code> on your PS5 first (TCP <code>744</code>).</li>
+              <li>Launch GTA VI <code>01.003.001</code> and enter active gameplay (not the title screen).</li>
+              <li>From PC or mobile, send <code>ViceOverlay_v1.1_beta.elf</code> directly to <code>&lt;PS5_IP&gt;:9021</code> via your payload sender / elfldr tool.</li>
+              <li>Check <code>/data/viceoverlay.log</code> if the overlay doesn't confirm immediately.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>In-Game Controls</h3>
+            <ul class="checklist">
+              <li><span class="ck">▸</span> <span><strong>Open / Close Overlay:</strong> <code>L3 + Square</code></span></li>
+              <li><span class="ck">▸</span> <span><strong>Navigate Rows:</strong> <code>D-Pad Up / Down</code></span></li>
+              <li><span class="ck">▸</span> <span><strong>Adjust Sliders / Lists:</strong> <code>D-Pad Left / Right</code></span></li>
+              <li><span class="ck">▸</span> <span><strong>Select / Open / Toggle:</strong> <code>Cross (✕)</code></span></li>
+              <li><span class="ck">▸</span> <span><strong>Back / Close:</strong> <code>Circle (○)</code></span></li>
+              <li><span class="ck">▸</span> <span><strong>Vehicle Specials:</strong> <code>L3</code> triggers Nitro Boost, Vehicle Jump, or Horn Clears Way when toggled ON.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Live Hot-Reload &amp; Logs</h3>
+            <p>You do <strong>not</strong> need to restart GTA VI to update ViceOverlay. Re-sending a newer <code>ViceOverlay.elf</code> while the game is already running hot-reloads the menu cleanly and preserves active patches.</p>
+            <p>Every injection appends status lines to:</p>
+            <div class="hash-box">/data/viceoverlay.log</div>
+            <p>A healthy load ends with: <code>ViceOverlay installed: L3 + Square</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Common Fixes</div>
+          <h2 class="section-title">Troubleshooting</h2>
+          <p class="section-copy">Check these quick fixes before asking for help in Discord.</p>
+        </div>
+
+        <div class="faq">
+          <div class="faq-item">
+            <h3>Log says: <code>ps5debug not reachable on 744 - load ps5debug first</code></h3>
+            <p>ViceOverlay requires <code>ps5debug-NG.elf</code> running on TCP port <code>744</code>. Load <code>ps5debug-NG.elf</code> before launching ViceOverlay. If you rebooted your PS5, load <code>ps5debug-NG</code> again after HEN starts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Menu doesn't open when pressing <code>L3 + Square</code></h3>
+            <p>Make sure you are fully inside active gameplay (not on the main menu or loading screen) and running GTA VI <code>01.003.001</code> (<code>PPSA38500</code>) on FW <code>14.42</code>. Open <code>/data/viceoverlay.log</code> and confirm it ends with <code>ViceOverlay installed: L3 + Square</code>. If it fails, run <code>ViceOverlayDiag.elf</code> below and send both logs in Discord.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Payload Manager doesn't show ViceOverlay</h3>
+            <p><code>meta.json</code> specifically expects the filename <code>ViceOverlay.elf</code>. Rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code> and keep both <code>ViceOverlay.elf</code> and <code>meta.json</code> inside <code>/data/pldmgr/payloads/local/viceoverlay/</code>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Focus, Consumables, Weapons, or Wanted mods aren't doing anything</h3>
+            <p>Several mods rely on in-game mechanics that are locked early in the story (Aiming Focus / weakspot targeting, Item Wheel pockets, weapon/holster slots, Wanted / Criminal Profile). Unlock those mechanics through story progression first, then retry the option.</p>
+          </div>
+          <div class="faq-item">
+            <h3>iOS / Safari blocks downloading <code>.elf</code> files</h3>
+            <p>Download <code>viceoverlay.zip</code> from the <a href="index.html#download" style="color:var(--cyan);text-decoration:underline">Download section</a> instead, or grab the files on a PC and transfer them to your PS5 via FTP / Web File Manager.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Mission fails for bringing cops / Wanted feels stuck</h3>
+            <p>Make sure you are on <strong>v1.1 beta</strong> or newer and keep <strong>Lock Profile</strong> turned <code>OFF</code> inside <em>Police &amp; Wanted</em> during story missions (for example, collecting rent from Mandy). Use <em>Clear Wanted Stars</em> or <em>Never Wanted</em> if you want heat suppressed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostics">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Read-Only Diagnostic Tool</div>
+          <h2 class="section-title">ViceOverlayDiag.elf</h2>
+          <p class="section-copy">Having trouble loading ViceOverlay? Run this safe, <strong>100% read-only</strong> diagnostic payload — it makes zero patches or writes to GTA VI memory and creates a full report at <code>/data/viceoverlay_diag.txt</code>.</p>
+        </div>
+
+        <div class="card highlight">
+          <span class="step-tag tag-mint">Read-Only Diagnostic Payload</span>
+          <h3>Download <code>ViceOverlayDiag.elf</code></h3>
+          <div class="diag-meta">
+            <span><strong>File:</strong> ViceOverlayDiag.elf</span>
+            <span><strong>Size:</strong> 111,896 bytes (109.3 KiB)</span>
+            <span><strong>Target:</strong> PS5 FW 14.42 · PPSA38500 01.003.001</span>
+            <span><strong>Output:</strong> <code>/data/viceoverlay_diag.txt</code></span>
+          </div>
+          <div class="hash-box">SHA-256: 1bfaa45de5e0a41a746ab0ef59106563c3c0adeeb3ada66dec504413ed2830b5</div>
+          <div class="actions" style="justify-content:flex-start;margin-top:0">
+            <a class="btn btn-primary" href="./ViceOverlayDiag.elf" download="ViceOverlayDiag.elf">Download ViceOverlayDiag.elf ↓</a>
+            <a class="btn btn-cyan" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener">Open Support Discord ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card">
+            <h3>How to run <code>ViceOverlayDiag.elf</code></h3>
+            <ol class="steps">
+              <li>Make sure <strong><code>ps5debug-NG.elf</code></strong> is loaded on your PS5 (TCP <code>744</code>).</li>
+              <li>Launch GTA VI <code>01.003.001</code> and enter gameplay.</li>
+              <li>Send <code>ViceOverlayDiag.elf</code> to your PS5 via <code>elfldr</code> (port <code>9021</code>) or run it from your payload manager.</li>
+              <li>Wait <strong>2–3 seconds</strong> for it to finish writing the report.</li>
+              <li>Copy both <strong><code>/data/viceoverlay_diag.txt</code></strong> and <strong><code>/data/viceoverlay.log</code></strong> off your PS5 using FTP or PS5 Web File Manager.</li>
+              <li>Join the <a href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">ViceOverlay Discord</a> and attach both files so we can diagnose your setup fast.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>What it checks (read-only)</h3>
+            <ul class="checklist">
+              <li><span class="ck">✓</span> PS5 firmware version and running non-Sce processes (finds <code>eboot.bin</code> PID)</li>
+              <li><span class="ck">✓</span> <code>ps5debug-NG</code> connection on <code>127.0.0.1:744</code> and <code>CMD_PROC_MAPS</code> ASLR base</li>
+              <li><span class="ck">✓</span> <code>CTRL_ADDR</code> (<code>0x9200000000</code>) magic, base, image size, and HUD pointer</li>
+              <li><span class="ck">✓</span> Hook slot checks (<code>pad_slot</code>, <code>onacq_slot</code>, <code>ppid</code> trampoline scan, native lock bytes)</li>
+              <li><span class="ck">✓</span> Dynamic symbol resolution checks (<code>sceKernelUsleep</code>, time functions)</li>
+              <li><span class="ck">✓</span> Tails of <code>autoload.txt</code>, <code>plugins.ini</code>, <code>payloads.ini</code>, and <code>/data/viceoverlay.log</code></li>
+            </ul>
+            <div class="callout warn">
+              <strong>Privacy note:</strong> <code>ViceOverlayDiag.elf</code> never modifies your game or saves, and does not collect PSN credentials. Review <code>viceoverlay_diag.txt</code> anytime before sharing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="discord-support">
+      <div class="wrap">
+        <div class="card discord">
+          <div style="max-width:650px">
+            <span class="step-tag" style="color:var(--cyan)">Need Help?</span>
+            <h3>Go to the ViceOverlay Discord for support &amp; updates.</h3>
+            <p>If ViceOverlay still isn't working after following this guide, hop into the official Discord and attach both <code>/data/viceoverlay_diag.txt</code> and <code>/data/viceoverlay.log</code> along with your firmware and game version.</p>
+          </div>
+          <a class="btn btn-primary" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener">Join Discord ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>ViceOverlay by SMRFOFDOOM — not affiliated with Rockstar Games or Take-Two Interactive.</strong></p>
+        <p>Built for single-player / story mode on PS5 FW 14.42 (GTA VI 01.003.001 / PPSA38500). No online use.</p>
+      </div>
+      <p>© 2026 ViceOverlay. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

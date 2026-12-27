@@ -499,6 +499,7 @@
         <a href="#changelog">v1.1 Notes</a>
         <a href="#compatibility">Compatibility</a>
         <a href="#install">Install</a>
+        <a href="help.html">Help &amp; Diag</a>
         <a class="nav-cta" href="#download">Download</a>
       </nav>
     </div>
@@ -736,13 +737,14 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div class="kicker">Quick start</div>
-          <h2 class="section-title">Three steps on PS5.</h2>
+          <h2 class="section-title">Install instructions on PS5.</h2>
+          <p class="section-copy">Load <code>ps5debug-NG.elf</code> first so TCP port <code>744</code> is active before running ViceOverlay. Need full troubleshooting or diagnostics? Open the <a href="help.html" style="color:var(--cyan);text-decoration:underline">Help &amp; Diag page</a>.</p>
         </div>
         <div class="install">
           <article class="step reveal">
-            <div class="step-num">01 / DOWNLOAD</div>
+            <div class="step-num">01 / DOWNLOAD &amp; RENAME</div>
             <h3>Get the release bundle</h3>
-            <p>Download <code>viceoverlay.zip</code> below — it contains <code>ViceOverlay_v1.1_beta.elf</code>, <code>meta.json</code>, and <code>ps5debug-NG.elf</code>.</p>
+            <p>Download <code>viceoverlay.zip</code> below — it contains <code>ViceOverlay_v1.1_beta.elf</code>, <code>meta.json</code>, and <code>ps5debug-NG.elf</code>. Rename <code>ViceOverlay_v1.1_beta.elf</code> to <code>ViceOverlay.elf</code> so it matches <code>meta.json</code>.</p>
           </article>
           <article class="step reveal">
             <div class="step-num">02 / DEPLOY &amp; LOAD</div>
@@ -752,8 +754,12 @@
           <article class="step reveal">
             <div class="step-num">03 / OPEN IN-GAME</div>
             <h3>Press L3 + Square</h3>
-            <p>Load into GTA VI <code>01.003.001</code> gameplay, run ViceOverlay, and press <strong>L3 + Square</strong> to open the native HUD overlay.</p>
+            <p>Load into active GTA VI <code>01.003.001</code> gameplay, run ViceOverlay, and press <strong>L3 + Square</strong> to open the native HUD overlay. Re-inject anytime to hot-reload without restarting.</p>
           </article>
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin-top:20px">
+          <a class="btn btn-secondary" href="help.html#install-guide">Full Install Guide &amp; Controls →</a>
+          <a class="btn btn-secondary" href="help.html#troubleshooting">Troubleshooting &amp; FAQ →</a>
         </div>
       </div>
     </section>
@@ -769,6 +775,16 @@
           <p class="release-status">Checking for releases…</p>
         </div>
         <p id="release-sync" class="release-sync">Synced from Discord · checking…</p>
+        <div class="release-card" style="margin-top:18px;border-color:rgba(56,232,255,.35)">
+          <p class="release-text" style="font-weight:850">Diagnostics &amp; Support · ViceOverlayDiag.elf</p>
+          <div class="release-date">Read-only PS5 diagnostic payload · 109.3 KiB (111,896 B) · writes <code>/data/viceoverlay_diag.txt</code></div>
+          <p style="font-size:13px;color:#c3b6cc;margin:0 0 14px">Having trouble loading the menu? Run <code>ViceOverlayDiag.elf</code> in gameplay with <code>ps5debug-NG</code> active, then join the <strong>ViceOverlay Discord</strong> and attach both <code>/data/viceoverlay_diag.txt</code> and <code>/data/viceoverlay.log</code> for help.</p>
+          <div class="release-links">
+            <a class="release-link" href="./ViceOverlayDiag.elf" download="ViceOverlayDiag.elf"><span>Download ViceOverlayDiag.elf</span></a>
+            <a class="release-link" href="help.html#diagnostics"><span>Help &amp; Diag Instructions</span></a>
+            <a class="release-link" href="https://discord.gg/pDCDJYMs4y" target="_blank" rel="noopener"><span>Join Discord Support ↗</span></a>
+          </div>
+        </div>
         <dialog id="discord-modal" aria-labelledby="discord-modal-title" style="border:1px solid rgba(255,45,149,.35);border-radius:16px;padding:24px;background:#100a17;color:#f9f4ff;max-width:420px;width:calc(100% - 48px)">
           <p id="discord-modal-title">Want updates, changelogs, and new builds first? Join the Discord.</p>
           <div class="release-links">
