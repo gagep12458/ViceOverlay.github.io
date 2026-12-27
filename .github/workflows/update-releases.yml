@@ -2,55 +2,57 @@ name: Update Discord releases
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
-  workflow_dispatch:
+      - cron: "*/15 * * * *"
+        workflow_dispatch:
 
-permissions:
-  contents: write
+        permissions:
+          contents: write
 
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+          jobs:
+            update:
+                runs-on: ubuntu-latest
+                    steps:
+                      - name: Checkout
+                                uses: actions/checkout@v4
 
-      - name: Fetch Discord release messages
-        env:
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-        run: |
-          set +x
-          status=$(curl --silent --show-error --output discord-messages.json --write-out '%{http_code}' \
-            --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" \
-            'https://discord.com/api/v10/channels/1586170976108945449/messages?limit=50')
-          echo "STATUS: $status"
-          if [ "$status" != "200" ]; then
-            head -c 600 discord-messages.json
-            exit 1
-          fi
+                              - name: Fetch Discord release messages
+                                env:
+                                  DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+                                          run: |
+                                              set +x
+                                                        status=$(curl --silent --show-error --output discord-messages.json --write-out '%{http_code}' \
+                                                          --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" \
+                                                          'https://discord.com/api/v10/channels/1586170976108945449/messages?limit=50')
+                                                        echo "STATUS: $status"
+                                                        if [ "$status" != "200" ]; then
+                                                          head -c 600 discord-messages.json
+                                                          exit 1
+                                                        fi
 
-      - name: Build releases.json
-        run: |
-          jq --arg ch "1586170976108945449" '
-            [ .[] | {m: ., a: ((.attachments // [])[]?)} ] as $p
-            | [ ($p | map(select(.a.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not))) | sort_by(.m.timestamp) | last),
-                ($p | map(select(.a.filename | test("ps5debug";"i"))) | sort_by(.m.timestamp) | last) ]
-            | map(select(. != null) | {
-                id: .m.id,
-                timestamp: .m.timestamp,
-                author: (.m.author.global_name // .m.author.username // ""),
-                filename: .a.filename, "url": .a.url,
-                size: .a.size,
-                channel: $ch
-              })
-            | { generatedAt: (now | todate), invite: "https://discord.gg/pDCDJYMs4y", releases: . }
-          ' discord-messages.json > releases.json
-          cat releases.json
+                                                    - name: Build releases.json
+                                                      run: |
+                                                        jq --arg ch "1586170976108945449" '
+                                                          [ .[] | {m: ., a: ((.attachments // [])[]?)} ] as $p
+                                                          | [ ($p | map(select(.a.filename | test("^ViceOverlay.*\\.elf$";"i") and (test("diag";"i")|not))) | sort_by(.m.timestamp) | last),
+                                                              ($p | map(select(.a.filename | test("ps5debug";"i"))) | sort_by(.m.timestamp) | last),
+                                                              ($p | map(select(.a.filename | test("^meta\\.json$";"i"))) | sort_by(.m.timestamp) | last) ]
+                                                          | map(select(. != null) | {
+                                                              id: .m.id,
+                                                              timestamp: .m.timestamp,
+                                                              author: (.m.author.global_name // .m.author.username // ""),
+                                                              filename: .a.filename, "url": .a.url,
+                                                              size: .a.size,
+                                                              channel: $ch
+                                                            })
+                                                          | { generatedAt: (now | todate), invite: "https://discord.gg/pDCDJYMs4y", releases: . }
+                                                        ' discord-messages.json > releases.json
+                                                        cat releases.json
 
-      - name: Commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add releases.json
-          git diff --quiet --staged || git commit -m "Update releases.json"
-          git push
+                                                    - name: Commit
+                                                      run: |
+                                                        git config user.name "github-actions[bot]"
+                                                        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                                                        git add releases.json
+                                                        git diff --quiet --staged || git commit -m "Update releases.json"
+                                                        git push
+                                              
