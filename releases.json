@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T02:09:37Z",
+  "generatedAt": "2026-12-27T07:30:08Z",
   "invite": "https://discord.gg/pDCDJYMs4y",
   "releases": [
     {
@@ -25,7 +25,7 @@
       "timestamp": "2026-12-26T17:45:36.760000+00:00",
       "author": "Andy327",
       "filename": "meta.json",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586439857646080140/meta.json?ex=6b314ec0&is=6b2ffd40&hm=44c0ae85ae03e1a8b3608e60db30ae943e2fabe65e0ff2a683d79e79efc843dc&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586439857646080140/meta.json?ex=6b31f780&is=6b30a600&hm=4a8441fe01761cb068a08e0abf81eed3d9cc24069677d8679d4870fda7568af2&",
       "size": 220,
       "channel": "1586170976108945449"
     }
