@@ -3,6 +3,7 @@ name: Update Discord releases
 on:
   schedule:
     - cron: '*/15 * * * *'
+
   workflow_dispatch:
 
 concurrency:
@@ -16,6 +17,17 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      - name: Identify bot token
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          set +x
+          echo "BOT IDENTITY:"
+          curl --silent --show-error --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" https://discord.com/api/v10/users/@me
+          echo ""
+          echo "CHANNEL LOOKUP:"
+          curl --silent --show-error --header "Authorization: Bot ${DISCORD_BOT_TOKEN}" https://discord.com/api/v10/channels/1586170976108945449
+
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -32,6 +44,11 @@ jobs:
             echo "Discord API request failed with status code $status" >&2
             exit 1
           fi
+          echo "STATUS: $status"
+          echo "BODY:"
+          head -c 600 discord-messages.json
+          echo ""
+          echo "COUNT: $(jq 'length' discord-messages.json)"
 
       - name: Build releases.json
         run: |
@@ -42,6 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           if [ -z "$(git status --porcelain releases.json)" ]; then
             echo "No release changes to commit."
           else
