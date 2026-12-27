@@ -39,7 +39,7 @@ jobs:
                 id: .m.id,
                 timestamp: .m.timestamp,
                 author: (.m.author.global_name // .m.author.username // ""),
-                filename: .a.filename,
+                filename: .a.filename, "url": .a.url,
                 size: .a.size,
                 channel: $ch
               })
