@@ -1,38 +1,38 @@
 {
-  "generatedAt": "2026-12-27T20:21:55Z",
+  "generatedAt": "2026-12-27T20:41:31Z",
   "invite": "https://discord.gg/pDCDJYMs4y",
   "releases": [
     {
-      "id": "1586841359946612766",
-      "timestamp": "2026-12-27T20:21:02.298000+00:00",
+      "id": "1586846316359590018",
+      "timestamp": "2026-12-27T20:40:43.999000+00:00",
       "author": "Andy327",
       "filename": "ViceOverlay_v1.1.1_beta.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586841358574813284/ViceOverlay_v1.1.1_beta.elf?ex=6b32c4ad&is=6b31732d&hm=2ba8d2de0a9aeefe87910288ef9291efbd2c8b54a7b525baf7bb632f003c2422&",
-      "size": 1275712,
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586846315277586525/ViceOverlay_v1.1.1_beta.elf?ex=6b32c94b&is=6b3177cb&hm=54518567b976e93c927fc5a903c503eb598f64142c8cd9fdd5a51b6c2201dc24&",
+      "size": 1259328,
       "channel": "1586170976108945449"
     },
     {
-      "id": "1586841359946612766",
-      "timestamp": "2026-12-27T20:21:02.298000+00:00",
+      "id": "1586846316359590018",
+      "timestamp": "2026-12-27T20:40:43.999000+00:00",
       "author": "Andy327",
       "filename": "ps5debug-NG_v1.3.4.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586841358856093879/ps5debug-NG_v1.3.4.elf?ex=6b32c4ae&is=6b31732e&hm=7b0199b4685bbe902dfaadd65ee4d7c086c697bc83e60559794d14f973e4b53c&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586846315562803360/ps5debug-NG_v1.3.4.elf?ex=6b32c94b&is=6b3177cb&hm=20dc8252874b32fba7c6a9ea5f69c9222768f33e0d352295e5b072bd3b29da3e&",
       "size": 4076072,
       "channel": "1586170976108945449"
     },
     {
-      "id": "1586841359946612766",
-      "timestamp": "2026-12-27T20:21:02.298000+00:00",
+      "id": "1586846316359590018",
+      "timestamp": "2026-12-27T20:40:43.999000+00:00",
       "author": "Andy327",
       "filename": "meta.json",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586841359317340263/meta.json?ex=6b32c4ae&is=6b31732e&hm=459e105a249ce861f79f700eb524cfc37a39882136ce827381fb9c7290657b92&",
-      "size": 559,
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586846315818782850/meta.json?ex=6b32c94b&is=6b3177cb&hm=5a8a7b827739eae98d097ef6ca6c0b3c8a310a082890ba0329205a89323b0975&",
+      "size": 615,
       "channel": "1586170976108945449"
     }
   ],
   "bundle": {
     "filename": "viceoverlay.zip",
     "url": "viceoverlay.zip",
-    "size": 1627244
+    "size": 1618636
   }
 }
