@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-27T01:23:01Z",
+  "generatedAt": "2026-12-27T02:09:37Z",
   "invite": "https://discord.gg/pDCDJYMs4y",
   "releases": [
     {
-      "id": "1586485545910145116",
-      "timestamp": "2026-12-26T20:47:09.621000+00:00",
-      "author": "Andy327",
-      "filename": "ViceOverlay_v1.0_beta.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586485545368948899/ViceOverlay_v1.0_beta.elf?ex=6b31794d&is=6b3027cd&hm=ebcc98728f96a6d7d7fbf4f275e768ac95f68166c2d86e260300a1dbbedfc8bf&",
-      "size": 1242856,
+      "id": "1586565406632452208",
+      "timestamp": "2026-12-27T02:04:29.901000+00:00",
+      "author": "zen_maypole_98944",
+      "filename": "ViceOverlay_v1.1_beta.elf",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586565406368338085/ViceOverlay_v1.1_beta.elf?ex=6b31c3ad&is=6b30722d&hm=485d52f5a7a69145d01f3a3dd2e53d4bfbdcf9ca09845a78a07479685e837f15&",
+      "size": 1259328,
       "channel": "1586170976108945449"
     },
     {
@@ -33,6 +33,6 @@
   "bundle": {
     "filename": "viceoverlay.zip",
     "url": "viceoverlay.zip",
-    "size": 1598386
+    "size": 1609225
   }
 }
