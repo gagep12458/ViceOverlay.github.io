@@ -38,14 +38,14 @@
       --max:1180px;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    html{scroll-behavior:smooth;scroll-padding-top:86px;overflow-x:clip}
     body{
       margin:0;
       background:var(--bg);
       color:var(--white);
       font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
       line-height:1.6;
-      overflow-x:hidden;
+      overflow-x:clip;
     }
     body:before{
       content:"";
@@ -67,6 +67,7 @@
       background:rgba(56,232,255,.08);
       border:1px solid rgba(56,232,255,.22);
       color:#b8f6ff;
+      overflow-wrap:anywhere;
     }
     button{font:inherit;color:inherit}
     .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
@@ -87,6 +88,13 @@
     .nav-links a{transition:color .2s;white-space:nowrap}
     .nav-links a:hover{color:var(--cyan)}
     .nav-links .nav-cta{padding:8px 15px;border:1px solid rgba(255,45,149,.58);border-radius:8px;color:#fff;background:rgba(255,45,149,.12);box-shadow:0 0 18px rgba(255,45,149,.16)}
+    .nav-toggle{
+      display:none;align-items:center;justify-content:center;
+      width:40px;height:40px;border-radius:9px;
+      border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+      color:#fff;font-size:20px;line-height:1;cursor:pointer;flex-shrink:0;
+    }
+    .nav-toggle:hover,.nav-toggle[aria-expanded="true"]{border-color:var(--cyan);background:rgba(56,232,255,.12)}
 
     /* Hero */
     .hero{
@@ -163,6 +171,7 @@
       gap:22px;
       align-items:start;
     }
+    .explorer-shell > *,.vo-inspector,.card,.glass,.release-card{min-width:0}
     .vo-hud{
       border-radius:14px;
       overflow:hidden;
@@ -458,32 +467,80 @@
       .feature-grid{grid-template-columns:repeat(3,1fr)}
     }
     @media(max-width:900px){
-      .explorer-shell{grid-template-columns:1fr}
+      .explorer-shell{grid-template-columns:minmax(0,1fr)}
       .vo-list{max-height:360px}
       .changelog-grid{grid-template-columns:repeat(2,1fr)}
     }
+    @media(max-width:860px){
+      .nav-toggle{display:inline-flex}
+      .nav-links{
+        display:none;position:absolute;left:0;right:0;top:100%;
+        flex-direction:column;align-items:stretch;gap:4px;
+        padding:12px 15px 16px;
+        background:rgba(10,5,16,.97);
+        backdrop-filter:blur(18px);
+        border-bottom:1px solid rgba(255,255,255,.12);
+        box-shadow:0 18px 40px rgba(0,0,0,.6);
+      }
+      .nav.open .nav-links{display:flex}
+      .nav-links a{padding:11px 14px;border-radius:9px;font-size:14.5px;border:1px solid transparent}
+      .nav-links a:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+      .nav-links .nav-cta{text-align:center;margin-top:6px;padding:11px 14px}
+    }
     @media(max-width:720px){
-      .wrap{width:min(var(--max),calc(100% - 30px))}
+      .wrap{width:min(var(--max),calc(100% - 28px))}
       .nav-inner{height:64px}
       .ver-pill{display:none}
-      .nav-links{gap:12px;font-size:11.5px}
-      .nav-links a:nth-child(4),.nav-links a:nth-child(5){display:none}
+      .hero{padding:44px 0 42px}
+      .hero-emblem{width:84px;height:84px;border-radius:20px;margin-bottom:16px}
+      .hero-emblem img{border-radius:17px}
+      .eyebrow{max-width:100%;flex-wrap:wrap;justify-content:center;line-height:1.4;font-size:10.5px;padding:6px 12px}
       .stats-strip{grid-template-columns:repeat(2,1fr)}
       .feature-grid{grid-template-columns:repeat(2,1fr)}
       .changelog-grid,.split,.install{grid-template-columns:1fr}
-      section{padding:52px 0}
+      .vo-banner{height:112px}
+      .vo-row{min-height:42px;padding:8px 12px}
+      .vo-opt,.vo-inf{max-width:110px}
+      .insp-search{font-size:16px}
+      .insp-body{padding:16px}
+      .insp-title{font-size:20px}
+      .glass,.release-card,.step{padding:16px}
+      section{padding:46px 0}
       .footer-inner{align-items:flex-start;flex-direction:column;gap:10px}
+    }
+    @media(max-width:520px){
+      .vo-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+      .vo-ctrl{min-height:40px;min-width:0;padding:7px 4px;font-size:11.5px}
+      .compat-row{flex-wrap:wrap;gap:4px 12px}
+      .compat-row strong{text-align:left}
+    }
+    @media(max-width:480px){
+      .actions .btn{width:100%;min-width:0}
+      .release-link{max-width:100%;width:100%;justify-content:center}
     }
     @media(max-width:440px){
       .feature-grid{grid-template-columns:1fr}
-      .nav-links a:nth-child(3){display:none}
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *,*:before,*:after{transition:none!important}
       .reveal{opacity:1;transform:none}
     }
-  html{width:100%;max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:clip}img,svg,canvas{max-width:100%}body:before,.hero-bg,.hero:before,.vo-banner:after{max-width:100%}.glass{min-width:0;max-width:100%;box-sizing:border-box}.compat-row{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere;word-break:break-word}.compat-row>*{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;word-break:break-word}code,pre{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;word-break:break-word}.stats-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.changelog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:repeat(2,minmax(0,1fr))}.install{grid-template-columns:repeat(3,minmax(0,1fr))}.explorer-shell{grid-template-columns:minmax(320px,430px) minmax(0,1fr)}@media(max-width:1040px){.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.explorer-shell{grid-template-columns:minmax(0,1fr)}.changelog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.changelog-grid,.split,.install{grid-template-columns:minmax(0,1fr)}.nav-inner{height:auto;min-height:64px;flex-wrap:wrap}.nav-links{flex:1 1 100%;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}}@media(max-width:440px){.feature-grid{grid-template-columns:minmax(0,1fr)}}</style>
+    img,svg,canvas{max-width:100%}
+    body:before,.hero-bg,.hero:before,.vo-banner:after{max-width:100%}
+    .glass,.compat-row,.compat-row>*{min-width:0;max-width:100%}
+    .compat-row,.compat-row>*,code,pre{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+    .stats-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .feature-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .changelog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .install{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .explorer-shell{grid-template-columns:minmax(320px,430px) minmax(0,1fr)}
+    @media(max-width:1040px){.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:900px){.explorer-shell{grid-template-columns:minmax(0,1fr)}.changelog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:720px){.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.changelog-grid,.split,.install{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:440px){.feature-grid{grid-template-columns:minmax(0,1fr)}}
+  </style>
 </head>
 <body>
   <header class="nav">
@@ -493,7 +550,8 @@
         <span>VICE <b>OVERLAY</b></span>
         <span class="ver-pill">v1.1.2 beta</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
         <a href="#menu-explorer">Menu Explorer</a>
         <a href="#features">Categories</a>
         <a href="#changelog">v1.1.2 Notes</a>
@@ -1729,6 +1787,7 @@
     /* ================= Synced Discord Releases ================= */
     (async()=>{const container=document.getElementById('releases'),sync=document.getElementById('release-sync'),dialog=document.getElementById('discord-modal'),close=document.getElementById('discord-close');if(close&&dialog)close.addEventListener('click',()=>dialog.close());const status=(text,kind='')=>{container.replaceChildren();const p=document.createElement('p');p.className='release-status'+(kind?' '+kind:'');p.textContent=text;container.append(p)};const setSync=d=>{const date=new Date(d);sync.textContent='Synced from Discord · '+(Number.isNaN(date.getTime())?'just now':date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))};const formatSize=bytes=>{const n=Number(bytes);if(!Number.isFinite(n)||n<0)return 'size unavailable';if(n>=1048576)return (n/1048576).toFixed(2)+' MiB';if(n>=1024)return (n/1024).toFixed(1)+' KiB';return n+' B'};const popup=a=>{if(dialog)a.addEventListener('click',()=>{setTimeout(()=>{if(!dialog.open)dialog.showModal()},200)})};try{const response=await fetch('releases.json',{cache:'no-store'});if(!response.ok)throw new Error('fetch');const data=await response.json();setSync(data.generatedAt||new Date().toISOString());const releases=Array.isArray(data.releases)?data.releases:[];if(!releases.length&&!data.bundle){status('No releases posted yet.');return}container.replaceChildren();if(data.bundle){const card=document.createElement('article');card.className='release-card bundle-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent='Bundle · ViceOverlay + meta.json + ps5debug-NG';card.append(heading);const meta=document.createElement('div');meta.className='release-date';meta.textContent='viceoverlay.zip · '+formatSize(data.bundle.size);card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href='./viceoverlay.zip';a.download='viceoverlay.zip';a.rel='noopener';const span=document.createElement('span');span.textContent='Download viceoverlay.zip';a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}for(const release of releases){const filename=release.filename||'Release',name=filename.toLowerCase(),isMain=name.startsWith('viceoverlay')&&name.endsWith('.elf'),isLoader=name.startsWith('ps5debug')&&name.endsWith('.elf'),isMeta=name==='meta.json';const card=document.createElement('article');card.className='release-card';const heading=document.createElement('p');heading.className='release-text';heading.textContent=isMeta?'Metadata · meta.json':(isMain?'Main download':isLoader?'Loader':'Release')+' · '+filename;card.append(heading);const meta=document.createElement('div');meta.className='release-date';const parsed=new Date(release.timestamp);meta.textContent='Size: '+formatSize(release.size)+(Number.isNaN(parsed.getTime())?'':' · '+parsed.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}));card.append(meta);const links=document.createElement('div');links.className='release-links';const a=document.createElement('a');a.className='release-link';a.href=release.url;a.download=filename;a.rel='noopener';const span=document.createElement('span');span.textContent='Download '+filename;a.append(span);links.append(a);card.append(links);container.append(card);popup(a)}}catch(e){setSync(new Date().toISOString());status("Couldn't load releases right now.",'error')}})();
     (()=>{const items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(el=>el.classList.add('visible'));return}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});items.forEach(el=>observer.observe(el))})();
+    (()=>{const nav=document.querySelector('.nav'),btn=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(!nav||!btn||!links)return;const setOpen=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.textContent=o?'✕':'☰'};btn.addEventListener('click',()=>setOpen(!nav.classList.contains('open')));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false)})})();
   </script>
 </body>
 </html>

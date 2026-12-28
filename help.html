@@ -32,14 +32,14 @@
       --max:1120px;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    html{scroll-behavior:smooth;scroll-padding-top:86px;overflow-x:clip}
     body{
       margin:0;
       background:var(--bg);
       color:var(--white);
       font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
       line-height:1.62;
-      overflow-x:hidden;
+      overflow-x:clip;
     }
     body:before{
       content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:-1;
@@ -71,6 +71,13 @@
     .nav-links a{transition:color .2s;white-space:nowrap}
     .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
     .nav-links .nav-cta{padding:8px 15px;border:1px solid rgba(255,45,149,.58);border-radius:8px;color:#fff;background:rgba(255,45,149,.12);box-shadow:0 0 18px rgba(255,45,149,.16)}
+    .nav-toggle{
+      display:none;align-items:center;justify-content:center;
+      width:40px;height:40px;border-radius:9px;
+      border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+      color:#fff;font-size:20px;line-height:1;cursor:pointer;flex-shrink:0;
+    }
+    .nav-toggle:hover,.nav-toggle[aria-expanded="true"]{border-color:var(--cyan);background:rgba(56,232,255,.12)}
 
     /* Hero */
     .hero{
@@ -110,6 +117,7 @@
     .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
     .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
     .card{
+      min-width:0;
       border:1px solid rgba(255,255,255,.1);
       border-radius:14px;
       padding:22px;
@@ -155,6 +163,7 @@
 
     .faq{display:grid;gap:12px}
     .faq-item{
+      min-width:0;
       border:1px solid rgba(255,255,255,.1);
       border-radius:12px;
       padding:18px 20px;
@@ -187,16 +196,44 @@
     @media(max-width:900px){
       .grid-3,.grid-2{grid-template-columns:1fr}
     }
+    @media(max-width:860px){
+      .nav-toggle{display:inline-flex}
+      .nav-links{
+        display:none;position:absolute;left:0;right:0;top:100%;
+        flex-direction:column;align-items:stretch;gap:4px;
+        padding:12px 15px 16px;
+        background:rgba(10,5,16,.97);
+        backdrop-filter:blur(18px);
+        border-bottom:1px solid rgba(255,255,255,.12);
+        box-shadow:0 18px 40px rgba(0,0,0,.6);
+      }
+      .nav.open .nav-links{display:flex}
+      .nav-links a{padding:11px 14px;border-radius:9px;font-size:14.5px;border:1px solid transparent}
+      .nav-links a:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+      .nav-links .nav-cta{text-align:center;margin-top:6px;padding:11px 14px}
+    }
     @media(max-width:720px){
-      .wrap{width:min(var(--max),calc(100% - 30px))}
+      .wrap{width:min(var(--max),calc(100% - 28px))}
       .nav-inner{height:64px}
       .ver-pill{display:none}
-      .nav-links{gap:12px;font-size:11.5px}
-      .nav-links a:nth-child(2){display:none}
-      section{padding:44px 0}
+      .hero{padding:42px 0 36px}
+      .eyebrow{max-width:100%;flex-wrap:wrap;justify-content:center;line-height:1.4;font-size:10.5px;padding:6px 12px}
+      .card{padding:16px}
+      .faq-item{padding:14px 16px}
+      section{padding:42px 0}
       .footer-inner{align-items:flex-start;flex-direction:column;gap:10px}
     }
-  html{width:100%;max-width:100%;overflow-x:clip}body{width:100%;max-width:100%;overflow-x:hidden}img,svg,canvas{max-width:100%}body:before,.hero-bg,.hero:before{max-width:100%}.grid-2,.grid-3,.card,.steps,.steps li{min-width:0;max-width:100%;box-sizing:border-box}code,pre,.hash-box{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;word-break:break-word}.checklist li{display:block;position:relative;padding-left:28px}.checklist li>span:first-child{position:absolute;left:0;top:0}@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){.nav-inner{height:auto;min-height:64px;flex-wrap:wrap}.nav-links{flex:1 1 100%;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}}</style>
+    @media(max-width:480px){
+      .actions .btn{width:100%;min-width:0}
+    }
+    img,svg,canvas{max-width:100%}
+    body:before,.hero-bg,.hero:before{max-width:100%}
+    .grid-2,.grid-3,.card,.steps,.steps li{min-width:0;max-width:100%}
+    code,pre,.hash-box{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+    .checklist li{display:block;position:relative;padding-left:28px}
+    .checklist li>span:first-child{position:absolute;left:0;top:0}
+    @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}}
+  </style>
 </head>
 <body>
   <header class="nav">
@@ -206,7 +243,8 @@
         <span>VICE <b>OVERLAY</b></span>
         <span class="ver-pill">v1.1.2 beta</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="index.html#menu-explorer">Menu Explorer</a>
         <a class="active" href="help.html">Help &amp; Diag</a>
@@ -419,5 +457,8 @@
       <p>© 2026 ViceOverlay. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    (()=>{const nav=document.querySelector('.nav'),btn=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');if(!nav||!btn||!links)return;const setOpen=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.textContent=o?'✕':'☰'};btn.addEventListener('click',()=>setOpen(!nav.classList.contains('open')));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setOpen(false)})})();
+  </script>
 </body>
 </html>
