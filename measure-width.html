@@ -15,7 +15,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 <iframe id="help" src="/help.html?layout-check=before"></iframe>
 <iframe id="index" src="/index.html?layout-check=before"></iframe>
 <script>
-const ids=["help","index"],output=document.getElementById("output");
+const ids=["help","index"],output=document.getElementById("output"),tag=new URLSearchParams(location.search).get("tag")||"baseline";for(const id of ids)document.getElementById(id).src="/"+id+".html?layout-check="+encodeURIComponent(tag);
 function measure(id){const f=document.getElementById(id),w=f.contentWindow,d=w.document;const offenders=[...d.querySelectorAll("*")].map(el=>{const r=el.getBoundingClientRect();return{tag:el.tagName.toLowerCase(),class:typeof el.className==="string"?el.className:"",width:+r.width.toFixed(1),left:+r.left.toFixed(1),right:+r.right.toFixed(1),scrollWidth:el.scrollWidth}}).filter(e=>e.width>0&&(e.right>w.innerWidth+.5||e.left<-.5));return{innerWidth:w.innerWidth,documentElementScrollWidth:d.documentElement.scrollWidth,bodyScrollWidth:d.body.scrollWidth,outOfBounds:offenders}}
 window.addEventListener("load",()=>setTimeout(()=>{const results={};for(const id of ids)results[id]=measure(id);output.textContent=JSON.stringify(results,null,2)},1500));
 </script>
