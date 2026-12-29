@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:46:44Z",
+  "generatedAt": "2026-12-29T03:39:02Z",
   "invite": "https://discord.gg/pDCDJYMs4y",
   "releases": [
     {
@@ -7,7 +7,7 @@
       "timestamp": "2026-12-27T23:50:21.789000+00:00",
       "author": "Andy327",
       "filename": "ViceOverlay_v1.1.2_beta.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894035853770773/ViceOverlay_v1.1.2_beta.elf?ex=6b339e7d&is=6b324cfd&hm=a915f86a95f04654f1f9287bbdb56d9c6503c062331ebea5ef594177c4ec5044&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894035853770773/ViceOverlay_v1.1.2_beta.elf?ex=6b34473d&is=6b32f5bd&hm=9d7e6821fcef2b7bb0188b998f970971e955cb4b1f9aae6dac48630c7b2af54d&",
       "size": 1275896,
       "channel": "1586170976108945449"
     },
@@ -16,7 +16,7 @@
       "timestamp": "2026-12-27T23:50:21.789000+00:00",
       "author": "Andy327",
       "filename": "ps5debug-NG_v1.3.4.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036466405406/ps5debug-NG_v1.3.4.elf?ex=6b339e7d&is=6b324cfd&hm=0a02c40ad4d9975ecaebe36047e4202759208bb9bac691b53cf59fbc919cc88c&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036466405406/ps5debug-NG_v1.3.4.elf?ex=6b34473d&is=6b32f5bd&hm=29b35c1a5fd4764e7b007da777157904efa860a1692a3947f9db076d1ee03da5&",
       "size": 4076072,
       "channel": "1586170976108945449"
     },
@@ -25,7 +25,7 @@
       "timestamp": "2026-12-27T23:50:21.789000+00:00",
       "author": "Andy327",
       "filename": "meta.json",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036101238846/meta.json?ex=6b339e7d&is=6b324cfd&hm=ebbb2f7039523ea4e7492559389fb2760089382e1be98a41f88b4b0d6066497d&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036101238846/meta.json?ex=6b34473d&is=6b32f5bd&hm=0e239330ca87b431018fd7d8c60e74ba6ed605fa227eec786890df879790bea8&",
       "size": 615,
       "channel": "1586170976108945449"
     }
