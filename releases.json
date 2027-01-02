@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T07:40:59Z",
+  "generatedAt": "2027-01-02T15:16:12Z",
   "invite": "https://discord.gg/pDCDJYMs4y",
   "releases": [
     {
@@ -7,7 +7,7 @@
       "timestamp": "2026-12-27T23:50:21.789000+00:00",
       "author": "Smrfofdoom",
       "filename": "ViceOverlay_v1.1.2_beta.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894035853770773/ViceOverlay_v1.1.2_beta.elf?ex=6b398d3d&is=6b383bbd&hm=91cacc4c54384f39f11a54a697aabfa6e22384654cfe36b0caf4d0aca89b09e1&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894035853770773/ViceOverlay_v1.1.2_beta.elf?ex=6b3a35fd&is=6b38e47d&hm=9267473ddf49b891a069e86373d5be8e6435888dfe9b36190b825959b4a0a834&",
       "size": 1275896,
       "channel": "1586170976108945449"
     },
@@ -16,7 +16,7 @@
       "timestamp": "2026-12-27T23:50:21.789000+00:00",
       "author": "Smrfofdoom",
       "filename": "ps5debug-NG_v1.3.4.elf",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036466405406/ps5debug-NG_v1.3.4.elf?ex=6b398d3d&is=6b383bbd&hm=fac41b53c84e1fc0a92210167e327f27ba14e03a6934097c9ed14a3aad5ce610&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036466405406/ps5debug-NG_v1.3.4.elf?ex=6b3a35fd&is=6b38e47d&hm=f85677ffb655e9f292b0692a9bb080aa02272e51d2b0ee3faa5428c58604a2d4&",
       "size": 4076072,
       "channel": "1586170976108945449"
     },
@@ -25,7 +25,7 @@
       "timestamp": "2026-12-27T23:50:21.789000+00:00",
       "author": "Smrfofdoom",
       "filename": "meta.json",
-      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036101238846/meta.json?ex=6b398d3d&is=6b383bbd&hm=44505baf82d96ccdd4ce007ca3017aeff432da742d7cd2be1b0084c61d6add80&",
+      "url": "https://cdn.discordapp.com/attachments/1586170976108945449/1586894036101238846/meta.json?ex=6b3a35fd&is=6b38e47d&hm=bac790aac4ae5e6ae9ef860e7bdff7c443063309d4bedf530d11a68e370df71e&",
       "size": 615,
       "channel": "1586170976108945449"
     }
